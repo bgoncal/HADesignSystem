@@ -50,10 +50,14 @@ public struct HAAlarmPanelCard: View {
                         .font(DesignSystem.Font.title2)
                         .foregroundStyle(stateColor)
                 }
-                HStack(spacing: DesignSystem.Spaces.one) {
+                // The frontend's `.actions` wrap (`flex-wrap: wrap`, centred): a label is never
+                // broken, a button that does not fit goes to the next line.
+                FlowLayout(spacing: DesignSystem.Spaces.one, centersRows: true) {
                     ForEach(modes) { mode in
                         Button(mode.label) { onMode(mode) }
                             .buttonStyle(.outlinedButton)
+                            .lineLimit(1)
+                            .fixedSize()
                     }
                 }
                 if showsKeypad {

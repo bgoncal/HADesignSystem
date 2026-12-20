@@ -9,7 +9,7 @@ public struct HAButtonCard: View {
     private let icon: MaterialDesignIcons?
     private let color: Color
     private let state: String?
-    @State private var width: CGFloat = 0
+    @Environment(\.haCardFillsHeight) private var fillsHeight
     private let action: () -> Void
 
     /// - Parameters:
@@ -30,18 +30,17 @@ public struct HAButtonCard: View {
         self.action = action
     }
 
-    /// The icon is two fifths of the card's width, as in the frontend, within what still reads as
-    /// an icon on a card a column wide and on one as wide as the screen.
-    private var iconSize: CGFloat {
-        min(max(width * 0.4, 40), 96)
-    }
-
     public var body: some View {
         Button(action: action) {
             HACard {
-                VStack(spacing: DesignSystem.Spaces.one) {
+                HAButtonCardLayout(hasIcon: icon != nil, fillsHeight: fillsHeight) {
                     if let icon {
-                        HAStateGlyph(icon: icon, size: iconSize, color: color)
+                        // Drawn at the square the layout gives it, which a card a number of rows
+                        // tall shrinks to leave its words room.
+                        GeometryReader { proxy in
+                            HAStateGlyph(icon: icon, size: min(proxy.size.width, proxy.size.height), color: color)
+                                .frame(width: proxy.size.width, height: proxy.size.height)
+                        }
                     }
                     if let name {
                         Text(name)
@@ -56,21 +55,23 @@ public struct HAButtonCard: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
-                .padding(DesignSystem.Spaces.two)
             }
         }
         .buttonStyle(.plain)
-        .onGeometryChange(for: CGFloat.self) { proxy in
-            proxy.size.width
-        } action: { width in
-            self.width = width
-        }
         .accessibilityLabel(optional: name)
     }
 }
 
 #Preview {
     VStack(spacing: DesignSystem.Spaces.two) {
+        HADashboardGrid(columns: 12) {
+            HAButtonCard(name: "Bed light", icon: .lightbulbOffIcon, state: "Off") {}
+                .environment(\.haCardFillsHeight, true)
+                .haDashboardGridCell(columns: 4, rows: 2)
+            HAButtonCard(icon: .lockIcon, color: .haSuccessColor) {}
+                .environment(\.haCardFillsHeight, true)
+                .haDashboardGridCell(columns: 3, rows: 1)
+        }
         HAButtonCard(name: "Ceiling light", icon: .lightbulbIcon) {}
         HAButtonCard(name: "Ceiling light", icon: .lightbulbOnIcon, color: .haWarningColor, state: "On") {}
         HAButtonCard(icon: .powerIcon) {}

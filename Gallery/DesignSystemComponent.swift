@@ -1728,6 +1728,20 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                 },
                 .init("Icon only") { HAButtonCard(icon: .powerIcon) {} },
                 .init("Name only") { HAButtonCard(name: "No icon") {} },
+                .init("In grid rows") {
+                    // Two rows and one: the icon gives the words room rather than the card growing.
+                    HADashboardGrid(columns: 12) {
+                        HAButtonCard(name: "Bed light", icon: .lightbulbOffIcon, state: "Off") {}
+                            .environment(\.haCardFillsHeight, true)
+                .haDashboardGridCell(columns: 4, rows: 2)
+                        HAButtonCard(name: "Movie", icon: .movieOpenIcon) {}
+                            .environment(\.haCardFillsHeight, true)
+                .haDashboardGridCell(columns: 4, rows: 2)
+                        HAButtonCard(icon: .lockIcon, color: .haSuccessColor) {}
+                            .environment(\.haCardFillsHeight, true)
+                .haDashboardGridCell(columns: 3, rows: 1)
+                    }
+                },
             ]
         case .glanceCard:
             [
@@ -1889,6 +1903,17 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                         name: "Alarm",
                         state: "Disarmed",
                         modes: [.init(id: "home", label: "Home"), .init(id: "away", label: "Away")],
+                        onMode: { _ in }
+                    )
+                },
+                .init("Every mode") {
+                    // More buttons than fit on a line: they wrap whole, never breaking a label.
+                    HAAlarmPanelCard(
+                        name: "Alarm",
+                        state: "Disarmed",
+                        modes: ["Home", "Away", "Night", "Vacation", "Custom bypass"].map {
+                            .init(id: $0, label: $0)
+                        },
                         onMode: { _ in }
                     )
                 },
