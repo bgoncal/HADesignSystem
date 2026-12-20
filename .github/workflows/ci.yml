@@ -12,7 +12,7 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-# The same Xcode and simulator as the Home Assistant iOS app's CI, where this package is developed: the
+# The same Xcode and simulator as the Home Assistant iOS app's CI, the app this package is made for: the
 # snapshot references are recorded on an iPhone 17 running iOS 27.0, and another device or OS draws text
 # slightly differently.
 env:
@@ -38,5 +38,5 @@ jobs:
 
       - name: Test
         run: |
-          xcodebuild test -scheme HADesignSystem-Package -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
+          xcodebuild test -scheme HADesignSystemKit-Package -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
             -parallel-testing-enabled NO -skipPackagePluginValidation -skipMacroValidation

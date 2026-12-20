@@ -1,5 +1,5 @@
 import Combine
-import HADesignSystem
+import HADesignSystemKit
 
 /// The appearance and theme the demo draws in.
 ///

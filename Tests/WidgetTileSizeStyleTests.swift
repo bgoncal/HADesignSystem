@@ -1,4 +1,4 @@
-import HADesignSystem
+import HADesignSystemKit
 import Testing
 
 /// A tile icon with no circle behind it is drawn half as large again, so it carries the tile on its

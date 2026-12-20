@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// One cell of an ``HAGlanceCard``, mirroring the frontend's `GlanceConfigEntity`.

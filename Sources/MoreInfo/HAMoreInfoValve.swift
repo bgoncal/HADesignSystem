@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A valve's more-info dialog: its position slider, or its open/stop/close buttons, with a switch

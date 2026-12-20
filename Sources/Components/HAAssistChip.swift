@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A chip offering an action alongside the content it relates to. The SwiftUI counterpart of the

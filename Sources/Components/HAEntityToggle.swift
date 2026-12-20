@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The control that turns an entity on and off beside its name: a switch, or two buttons where

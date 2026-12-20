@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A row of a map's overview drawer: a person, a device or a zone.

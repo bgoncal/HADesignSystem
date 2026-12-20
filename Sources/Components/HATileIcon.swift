@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The round, tinted icon a tile leads with. The SwiftUI counterpart of the frontend's

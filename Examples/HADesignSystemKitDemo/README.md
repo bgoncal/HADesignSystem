@@ -1,6 +1,6 @@
-# HADesignSystem demo
+# HADesignSystemKit demo
 
-A small iOS app that shows every HADesignSystem component outside the Home Assistant app. It opens
+A small iOS app that shows every HADesignSystemKit component outside the Home Assistant app. It opens
 `ComponentsLibraryView` from the `HADesignSystemGallery` product: each category lists its components
 with all their variants, and the Widgets entry draws the widgets at the sizes the system gives them.
 
@@ -13,14 +13,14 @@ The palette button in the toolbar switches between:
 
 ## Running it
 
-Open `HADesignSystemDemo.xcodeproj` and run the `HADesignSystemDemo` scheme on an iOS 16 or later
+Open `HADesignSystemKitDemo.xcodeproj` and run the `HADesignSystemKitDemo` scheme on an iOS 16 or later
 simulator. No signing set-up is needed for the simulator; to run on a device, pick a team in the
 target's Signing & Capabilities.
 
 From the command line:
 
 ```sh
-xcodebuild build -project HADesignSystemDemo.xcodeproj -scheme HADesignSystemDemo \
+xcodebuild build -project HADesignSystemKitDemo.xcodeproj -scheme HADesignSystemKitDemo \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 

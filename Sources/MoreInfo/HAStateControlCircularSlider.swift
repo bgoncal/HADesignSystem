@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The large dial a climate-style more-info dialog is built around: ``HAControlCircularSlider`` with

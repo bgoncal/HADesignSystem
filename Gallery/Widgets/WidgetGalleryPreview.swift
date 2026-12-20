@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HADesignSystem
+import HADesignSystemKit
 import SwiftUI
 import WidgetKit
 

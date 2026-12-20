@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A badge over an ``HAAreaCard``'s picture — "2 windows open", "motion detected".

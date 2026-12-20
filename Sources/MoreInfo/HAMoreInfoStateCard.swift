@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The entity's own row at the top of a more-info dialog for a domain without a dedicated design:

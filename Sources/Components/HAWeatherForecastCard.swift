@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// Current conditions over a row of forecast columns. The SwiftUI counterpart of the frontend's

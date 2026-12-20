@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HADesignSystem
+import HADesignSystemKit
 import SwiftUI
 
 /// Browsable index of every component, grouped by category.

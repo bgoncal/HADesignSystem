@@ -1,4 +1,4 @@
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import Testing
 
 /// `ha-duration-input`'s `_durationChanged` carries overflow between the boxes, and does it

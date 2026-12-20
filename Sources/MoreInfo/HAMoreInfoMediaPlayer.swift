@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A media player's more-info dialog: the artwork, what is playing, the track position, the

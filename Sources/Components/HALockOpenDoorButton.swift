@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A lock's "Open door" button as a card feature draws it: a button as wide as the card, that

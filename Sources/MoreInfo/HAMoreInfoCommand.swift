@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// One command a more-info dialog offers as a button: start, stop, return to dock, locate.

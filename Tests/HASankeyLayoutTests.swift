@@ -1,5 +1,5 @@
 import CoreGraphics
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import Testing
 
 /// The sankey's arithmetic. A diagram of plausible shapes looks right whether or not the flows add

@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A quietly-filled button naming a setting and its value, opening a menu of the choices. The

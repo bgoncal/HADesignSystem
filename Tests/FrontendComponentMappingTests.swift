@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import HADesignSystemGallery
 import Testing
 

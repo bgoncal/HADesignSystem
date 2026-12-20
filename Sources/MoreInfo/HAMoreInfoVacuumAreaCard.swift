@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// One area a vacuum can be sent to: its icon over its name, and where it comes in the order

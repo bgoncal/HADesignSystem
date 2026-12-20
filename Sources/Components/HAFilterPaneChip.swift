@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The chip that opens the sources and filters of a page: "Sources", or "Sources: 3" once some

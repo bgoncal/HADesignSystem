@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// One of the buttons under a cover's drawing: open, stop or close, with the word under its icon.

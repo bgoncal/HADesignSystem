@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The message of a view with nothing in it: an icon, a title, a line or two and the buttons

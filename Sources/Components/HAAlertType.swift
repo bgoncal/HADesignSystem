@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The severity of an ``HAAlertView``, mirroring the frontend's `ha-alert` `alert-type`.

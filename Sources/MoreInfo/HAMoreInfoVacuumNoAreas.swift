@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// What the clean-areas screen says for a vacuum with no area mapped to it, and the button that

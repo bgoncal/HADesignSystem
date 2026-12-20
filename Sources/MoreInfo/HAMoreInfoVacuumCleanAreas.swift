@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The areas a vacuum can be sent to clean, to pick from in an order and start: the SwiftUI

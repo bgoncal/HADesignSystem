@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A button that reports the outcome of what it started: a spinner while the work runs, then a check

@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The legend under the frontend's charts (`ha-chart-base`): a centred, wrapping row of series,

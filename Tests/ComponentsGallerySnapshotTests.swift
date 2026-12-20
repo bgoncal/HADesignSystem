@@ -1,5 +1,5 @@
 #if os(iOS)
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import HADesignSystemGallery
 import SnapshotTesting
 import SwiftUI

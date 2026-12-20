@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The more-info dialog of an `input_text` or a `text`: the entity's row with a field holding its

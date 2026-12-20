@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 
 /// One switchable thing on an ``HAAreaCard`` — the room's lights, its fan, its blinds.
 ///

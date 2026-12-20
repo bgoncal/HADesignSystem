@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 
 /// One choice in an ``HAControlSelect``, mirroring the frontend's `ControlSelectOption`.
 public struct HAControlSelectOption: Identifiable {

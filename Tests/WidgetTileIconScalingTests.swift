@@ -1,5 +1,5 @@
 import Foundation
-import HADesignSystem
+import HADesignSystemKit
 import Testing
 
 /// A tile's icon is sized from the row it lands in rather than from a number fixed per size style.

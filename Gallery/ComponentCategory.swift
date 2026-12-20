@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HADesignSystem
+import HADesignSystemKit
 
 /// How ``ComponentsLibraryView`` groups its components.
 ///

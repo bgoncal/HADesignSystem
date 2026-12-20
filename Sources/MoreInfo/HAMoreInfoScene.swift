@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A scene's more-info dialog: the scene's row with an "Activate" button, or its state while it is

@@ -21,7 +21,7 @@ Every port is the same four steps, and the fourth is free:
    all of its variants. Adding a case to `variants` extends the recorded image.
 
 Colours come from `Color+Semantic.swift`, which spells out the frontend token it mirrors. The full
-CSS custom-property table is generated into `FrontendColors.swift` by `Tools/BuildFrontendColors.py`
+CSS custom-property table is generated into `FrontendColors.swift` by `Scripts/BuildFrontendColors.py`
 — check there first before hardcoding a value.
 
 ## Triage

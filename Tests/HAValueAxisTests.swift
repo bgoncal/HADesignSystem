@@ -1,4 +1,4 @@
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import Testing
 
 /// The value axis of a chart, against what the frontend's charts draw for the same readings.

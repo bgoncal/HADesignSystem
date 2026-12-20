@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 
 /// One reading on an ``HAPlantStatusCard`` — moisture, battery, temperature and so on.
 ///

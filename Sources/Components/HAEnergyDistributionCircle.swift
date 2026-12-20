@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// One node of the energy distribution diagram: an 80pt ring with a glyph over its figures. The

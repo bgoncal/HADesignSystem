@@ -1,4 +1,4 @@
-import HADesignSystem
+import HADesignSystemKit
 
 /// The themes the demo can draw the components in: the frontend's defaults, and two example
 /// palettes built by hand the way a Home Assistant theme would set its variables.

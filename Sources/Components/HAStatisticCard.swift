@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A statistic over a period — a month's energy, a day's mean temperature — rather than a reading

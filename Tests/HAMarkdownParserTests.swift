@@ -1,4 +1,4 @@
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import Testing
 
 /// The block layer `AttributedString` drops. Inline syntax is not tested here — Foundation owns it.

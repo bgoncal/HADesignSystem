@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A cover's more-info dialog: a drawing of the cover that is dragged to where it should go, a

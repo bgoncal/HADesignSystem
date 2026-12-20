@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// Something drawn on an ``HAMap``: an entity's pin, or a zone's marker with its radius.

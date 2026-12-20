@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// An inline alert: a tinted strip carrying an icon, an optional bold title, a message and an

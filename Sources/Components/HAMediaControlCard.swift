@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// What is playing, with transport controls. The SwiftUI counterpart of the frontend's

@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HADesignSystem
+import HADesignSystemKit
 import Testing
 
 /// The words ``HARelativeTime`` draws, measured against a `now` it is given rather than the clock.

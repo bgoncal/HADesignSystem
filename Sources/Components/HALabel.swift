@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A rounded chip naming something the user has organised — a label, a category, a tag. The SwiftUI

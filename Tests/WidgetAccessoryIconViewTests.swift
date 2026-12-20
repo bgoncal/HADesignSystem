@@ -1,5 +1,5 @@
-import HADesignSystem
-import HAIconic
+import HADesignSystemKit
+import HAIconicKit
 import Testing
 import UIKit
 

@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// An icon button that stays pressed, filling a circle behind its glyph while it is on. The SwiftUI

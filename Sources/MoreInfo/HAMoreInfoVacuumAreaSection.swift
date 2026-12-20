@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 
 /// The areas of one floor a vacuum can be sent to, or the ones on no floor.
 public struct HAMoreInfoVacuumAreaSection: Identifiable {

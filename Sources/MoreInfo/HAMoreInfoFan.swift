@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A fan's more-info dialog: its speed as named steps or a percentage, or a plain on/off switch for

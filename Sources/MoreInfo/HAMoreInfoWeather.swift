@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A weather entity's more-info dialog: the condition and the temperature now, a few readings,

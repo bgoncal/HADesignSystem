@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The tall on/off switch a more-info dialog shows for an entity with nothing finer to set: a light

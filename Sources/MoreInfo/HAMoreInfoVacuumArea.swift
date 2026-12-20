@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 
 /// An area a vacuum can be sent to clean.
 public struct HAMoreInfoVacuumArea: Identifiable, Equatable {

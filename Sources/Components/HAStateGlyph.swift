@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A glyph that stands for a state: a bulb that is on or off, a lock that is open or shut.

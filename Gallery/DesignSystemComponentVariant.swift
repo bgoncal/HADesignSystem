@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HADesignSystem
+import HADesignSystemKit
 import SwiftUI
 
 /// One capability of a component, as shown in `ComponentsLibraryView` and captured by the gallery

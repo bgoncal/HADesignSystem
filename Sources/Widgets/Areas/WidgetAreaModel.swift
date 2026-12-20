@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 
 /// One area of a Home Assistant server, as a widget tile draws it.
 ///

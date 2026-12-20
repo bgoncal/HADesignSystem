@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A light's more-info dialog: the brightness slider, the colour wheel or the colour-temperature

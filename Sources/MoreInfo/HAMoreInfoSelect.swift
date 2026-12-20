@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// One mode picker under a more-info dialog's main control: "Mode · Heat", "Fan mode · Low".

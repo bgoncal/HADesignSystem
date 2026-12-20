@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The dashboard's chunky switch: a half-width block that slides across a tinted track. The SwiftUI

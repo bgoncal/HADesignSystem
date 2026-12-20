@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 
 /// The areas of one floor, in the order Home Assistant lists them.
 ///

@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// One line of an ``HALogbookCard``: something that happened, when, and to what.

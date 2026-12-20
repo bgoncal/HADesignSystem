@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// An update's more-info dialog: the entity's row, the install progress, the installed and latest

@@ -1,4 +1,4 @@
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import Testing
 
 /// When a slider is felt while it is dragged.

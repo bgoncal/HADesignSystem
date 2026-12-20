@@ -1,5 +1,5 @@
 import CoreGraphics
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import Testing
 
 /// The curve `get-path.ts` builds. A sparkline of plausible shape looks right whether or not it is

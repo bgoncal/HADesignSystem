@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A square, quietly-filled icon button sized to sit beside a slider or a switch in a tile. The

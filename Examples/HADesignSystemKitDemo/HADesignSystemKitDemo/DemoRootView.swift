@@ -1,4 +1,4 @@
-import HADesignSystem
+import HADesignSystemKit
 import HADesignSystemGallery
 import SwiftUI
 

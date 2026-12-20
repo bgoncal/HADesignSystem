@@ -1,5 +1,5 @@
 import CoreGraphics
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import Testing
 
 /// The column arithmetic of a sections view, against what `hui-sections-view` lays out for the same

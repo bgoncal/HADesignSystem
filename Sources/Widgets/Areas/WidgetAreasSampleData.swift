@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 import WidgetKit
 
 /// A two-floor home with a couple of areas that belong to no floor, for previews, the gallery and

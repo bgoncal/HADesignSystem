@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// How much room a single tile has, which is what decides its typography and icon size.

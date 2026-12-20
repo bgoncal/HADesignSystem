@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A round icon button drawn as an outline: the minus and plus under a thermostat dial, the fan's

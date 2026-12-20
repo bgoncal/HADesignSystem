@@ -1,6 +1,6 @@
 #if !os(watchOS)
-import HADesignSystem
-import HAIconic
+import HADesignSystemKit
+import HAIconicKit
 import SwiftUI
 import WidgetKit
 

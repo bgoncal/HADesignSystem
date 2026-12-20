@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 
 /// One option in an ``HAButtonToggleGroup``, mirroring the frontend's `ToggleButton` type.
 ///

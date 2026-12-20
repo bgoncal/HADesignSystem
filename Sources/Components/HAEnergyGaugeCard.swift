@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// One of the energy dashboard's gauge cards — grid neutrality, self-consumed solar,

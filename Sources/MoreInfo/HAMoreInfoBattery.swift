@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The battery level beside a vacuum's or mower's last-changed time: the percentage and a battery

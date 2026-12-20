@@ -1,8 +1,8 @@
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import SwiftUI
 import XCTest
 
-final class HADesignSystemTests: XCTestCase {
+final class HADesignSystemKitTests: XCTestCase {
     func testSpacingScale() {
         XCTAssertEqual(DesignSystem.Spaces.one, 8)
         XCTAssertEqual(DesignSystem.Spaces.two, 16)

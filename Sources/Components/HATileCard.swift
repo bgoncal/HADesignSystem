@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The dashboard's tile: an icon, a name and a state on a card, optionally with controls under it.

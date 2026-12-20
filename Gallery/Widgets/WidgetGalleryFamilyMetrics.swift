@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HADesignSystem
+import HADesignSystemKit
 import WidgetKit
 
 /// How big each widget family is on screen, and what to call it.

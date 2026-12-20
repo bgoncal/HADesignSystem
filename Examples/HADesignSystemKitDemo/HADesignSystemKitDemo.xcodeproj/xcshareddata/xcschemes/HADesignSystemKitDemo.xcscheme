@@ -16,10 +16,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "88086EB55D2639A9A5C331C6"
-               BuildableName = "HADesignSystemDemo.app"
-               BlueprintName = "HADesignSystemDemo"
-               ReferencedContainer = "container:HADesignSystemDemo.xcodeproj">
+               BlueprintIdentifier = "C391497DFDA3A8518411768D"
+               BuildableName = "HADesignSystemKitDemo.app"
+               BlueprintName = "HADesignSystemKitDemo"
+               ReferencedContainer = "container:HADesignSystemKitDemo.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,10 +33,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "88086EB55D2639A9A5C331C6"
-            BuildableName = "HADesignSystemDemo.app"
-            BlueprintName = "HADesignSystemDemo"
-            ReferencedContainer = "container:HADesignSystemDemo.xcodeproj">
+            BlueprintIdentifier = "C391497DFDA3A8518411768D"
+            BuildableName = "HADesignSystemKitDemo.app"
+            BlueprintName = "HADesignSystemKitDemo"
+            ReferencedContainer = "container:HADesignSystemKitDemo.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -58,10 +58,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "88086EB55D2639A9A5C331C6"
-            BuildableName = "HADesignSystemDemo.app"
-            BlueprintName = "HADesignSystemDemo"
-            ReferencedContainer = "container:HADesignSystemDemo.xcodeproj">
+            BlueprintIdentifier = "C391497DFDA3A8518411768D"
+            BuildableName = "HADesignSystemKitDemo.app"
+            BlueprintName = "HADesignSystemKitDemo"
+            ReferencedContainer = "container:HADesignSystemKitDemo.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -77,10 +77,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "88086EB55D2639A9A5C331C6"
-            BuildableName = "HADesignSystemDemo.app"
-            BlueprintName = "HADesignSystemDemo"
-            ReferencedContainer = "container:HADesignSystemDemo.xcodeproj">
+            BlueprintIdentifier = "C391497DFDA3A8518411768D"
+            BuildableName = "HADesignSystemKitDemo.app"
+            BlueprintName = "HADesignSystemKitDemo"
+            ReferencedContainer = "container:HADesignSystemKitDemo.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>

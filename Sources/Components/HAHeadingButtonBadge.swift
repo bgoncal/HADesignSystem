@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A small pill button at the trailing edge of a section heading, such as the "On" that turns a

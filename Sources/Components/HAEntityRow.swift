@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// One line of an ``HAEntitiesCard``: a tinted icon, a name, and whatever control belongs on the

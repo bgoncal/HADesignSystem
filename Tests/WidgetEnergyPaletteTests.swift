@@ -1,6 +1,6 @@
 #if os(iOS)
 import Foundation
-import HADesignSystem
+import HADesignSystemKit
 import SwiftUI
 import Testing
 import WidgetKit

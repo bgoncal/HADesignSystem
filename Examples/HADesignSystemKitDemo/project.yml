@@ -1,31 +1,31 @@
-name: HADesignSystemDemo
+name: HADesignSystemKitDemo
 options:
   bundleIdPrefix: io.home-assistant
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
 packages:
-  HADesignSystem:
+  HADesignSystemKit:
     path: ../..
   SFSafeSymbols:
     url: https://github.com/SFSafeSymbols/SFSafeSymbols
     from: 7.0.0
 targets:
-  HADesignSystemDemo:
+  HADesignSystemKitDemo:
     type: application
     platform: iOS
     sources:
-      - HADesignSystemDemo
+      - HADesignSystemKitDemo
     dependencies:
-      - package: HADesignSystem
-        product: HADesignSystem
-      - package: HADesignSystem
+      - package: HADesignSystemKit
+        product: HADesignSystemKit
+      - package: HADesignSystemKit
         product: HADesignSystemGallery
       - package: SFSafeSymbols
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.home-assistant.hadesignsystem.demo
-        PRODUCT_NAME: HADesignSystemDemo
+        PRODUCT_NAME: HADesignSystemKitDemo
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"

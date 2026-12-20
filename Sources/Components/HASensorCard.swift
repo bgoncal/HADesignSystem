@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A sensor's current reading with its recent history sketched underneath. The SwiftUI counterpart

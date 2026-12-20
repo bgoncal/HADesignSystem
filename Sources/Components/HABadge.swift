@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A pill sitting above a dashboard view: an icon, an optional small label and a value. The SwiftUI

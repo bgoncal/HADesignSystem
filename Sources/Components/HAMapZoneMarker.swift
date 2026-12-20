@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A zone's marker on a map: a 36-point disc in its colour, with its icon or its initials. The

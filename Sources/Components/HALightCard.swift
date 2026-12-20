@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A light as a single large bulb: the icon tinted by the light's own colour, the name beneath, and

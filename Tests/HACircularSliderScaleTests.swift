@@ -1,4 +1,4 @@
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import Testing
 
 /// The dial's angle maths and its dual-handle bounds, neither of which a snapshot can check — an arc

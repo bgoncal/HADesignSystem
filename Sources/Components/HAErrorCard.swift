@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The card a dashboard shows in place of one it could not build. The SwiftUI counterpart of the

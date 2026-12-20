@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A lock's more-info dialog: a tall switch between locked and unlocked, a two-tap "Open door"

@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 
 /// What the weather is, as a weather entity's state says it.
 ///

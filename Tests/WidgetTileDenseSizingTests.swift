@@ -1,5 +1,5 @@
 import Foundation
-import HADesignSystem
+import HADesignSystemKit
 import Testing
 
 /// A compact tile is an icon circle beside two or three lines of text. A grid with more rows than

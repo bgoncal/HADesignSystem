@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Charts
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A line chart of one or more numeric histories over time. The SwiftUI counterpart of the

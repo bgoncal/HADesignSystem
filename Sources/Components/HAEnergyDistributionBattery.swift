@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 
 /// What the battery circle of an ``HAEnergyDistributionCard`` reads, already formatted.
 public struct HAEnergyDistributionBattery: Equatable {

@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A room: its picture, its name, what is worth knowing about it, and what can be switched from

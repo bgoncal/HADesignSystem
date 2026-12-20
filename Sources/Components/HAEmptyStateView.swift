@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The centred placeholder for a surface with nothing to show: an icon, a heading, an optional

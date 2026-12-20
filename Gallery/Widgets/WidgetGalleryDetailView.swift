@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HADesignSystem
+import HADesignSystemKit
 import SwiftUI
 
 /// One widget at every family it supports, so a change to a component can be read against all the

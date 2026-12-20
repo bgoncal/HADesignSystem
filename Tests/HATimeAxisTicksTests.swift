@@ -1,5 +1,5 @@
 import Foundation
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import Testing
 
 /// Where a chart's time axis puts its marks.

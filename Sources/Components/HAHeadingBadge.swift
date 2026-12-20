@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A small reading set beside a heading — the temperature next to a room's name. The SwiftUI

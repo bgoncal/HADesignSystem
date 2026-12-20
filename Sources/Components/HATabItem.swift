@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 
 /// One tab in an ``HATabGroup``, mirroring the frontend's `ha-tab`.
 public struct HATabItem: Identifiable {

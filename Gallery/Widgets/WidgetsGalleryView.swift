@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HADesignSystem
+import HADesignSystemKit
 import SwiftUI
 
 /// Every widget the app ships, drawn from the design system's own components with mocked data, at

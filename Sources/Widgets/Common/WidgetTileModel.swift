@@ -1,6 +1,6 @@
 #if !os(watchOS)
 import Foundation
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// Everything a single widget tile needs to draw itself.

@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The stretch of time a page shows, with arrows to the one before and after: one pill of three

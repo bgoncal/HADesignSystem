@@ -1,4 +1,4 @@
-@testable import HADesignSystem
+@testable import HADesignSystemKit
 import Testing
 
 /// The slider's value maths, which a snapshot cannot check: a bar of a given length looks the same

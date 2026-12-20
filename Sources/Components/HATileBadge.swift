@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The small marker pinned to a tile's icon — a battery warning, an unavailable mark. The SwiftUI

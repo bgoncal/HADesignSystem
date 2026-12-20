@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A thermostat's more-info dialog: the room's readings, the temperature dial, a switch to the

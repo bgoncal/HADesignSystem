@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The energy dashboard's sticky footer: the frontend's `hui-energy-date-selection-card` holding

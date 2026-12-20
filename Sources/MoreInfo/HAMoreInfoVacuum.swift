@@ -1,5 +1,5 @@
 #if !os(watchOS)
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// A robot vacuum's more-info dialog: its state and battery, the illustrated status, its commands
