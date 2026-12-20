@@ -78,6 +78,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case clockCard
     case thermostatCard
     case todoListCard
+    case todoItemRow
     case weatherForecastCard
     case pictureCard
     case alarmPanelCard
@@ -282,6 +283,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .clockCard: HAClockCard.frontendComponentName
         case .thermostatCard: HAThermostatCard<AnyView>.frontendComponentName
         case .todoListCard: HATodoListCard.frontendComponentName
+        case .todoItemRow: HATodoItemRow.frontendComponentName
         case .weatherForecastCard: HAWeatherForecastCard.frontendComponentName
         case .pictureCard: HAPictureCard<AnyView>.frontendComponentName
         case .alarmPanelCard: HAAlarmPanelCard.frontendComponentName
@@ -484,6 +486,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .clockCard: HAClockCard.frontendComponentVersion
         case .thermostatCard: HAThermostatCard<AnyView>.frontendComponentVersion
         case .todoListCard: HATodoListCard.frontendComponentVersion
+        case .todoItemRow: HATodoItemRow.frontendComponentVersion
         case .weatherForecastCard: HAWeatherForecastCard.frontendComponentVersion
         case .pictureCard: HAPictureCard<AnyView>.frontendComponentVersion
         case .alarmPanelCard: HAAlarmPanelCard.frontendComponentVersion
@@ -687,6 +690,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .clockCard: "Clock Card"
         case .thermostatCard: "Thermostat Card"
         case .todoListCard: "To-do List Card"
+        case .todoItemRow: "To-do Item Row"
         case .weatherForecastCard: "Weather Forecast Card"
         case .pictureCard: "Picture Card"
         case .alarmPanelCard: "Alarm Panel Card"
@@ -846,7 +850,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
             .inputs
         case .card, .floatingPanel, .sectionTitle, .settingsRow, .faded, .collapsible,
              .haCard, .tileCard, .entityCard, .buttonCard, .glanceCard, .gaugeCard, .markdownCard,
-             .headingCard, .clockCard, .thermostatCard, .todoListCard, .weatherForecastCard, .dialogHeader,
+             .headingCard, .clockCard, .thermostatCard, .todoListCard, .todoItemRow, .weatherForecastCard,
+             .dialogHeader,
              .pictureCard, .alarmPanelCard, .statisticCard, .humidifierCard, .pictureGlanceCard,
              .historyGraphCard, .statisticsGraphCard, .energyDistributionCard, .energySourcesTable,
              .energyPeriodSelector, .energyGridBalance, .energyGaugeCard, .energyGraphCard, .energyDevicesChart,
@@ -1872,6 +1877,23 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                 .init("Completed hidden") {
                     HATodoListCard(items: DesignSystemComponent.sampleTodoItems, hidesCompleted: true)
                 },
+            ]
+        case .todoItemRow:
+            [
+                .init("Summary") { HATodoItemRow(summary: "Milk", onToggle: {}) },
+                .init("Description and due date") {
+                    HATodoItemRow(
+                        summary: "Take out the bins",
+                        description: "Paper and plastic this week",
+                        due: "Dec 21, 2026",
+                        onToggle: {}
+                    )
+                },
+                .init("Overdue") {
+                    HATodoItemRow(summary: "Water the monstera", due: "Dec 20, 2026, 6:00 PM", isOverdue: true) {}
+                },
+                .init("Completed") { HATodoItemRow(summary: "Vacuum the stairs", isCompleted: true, onToggle: {}) },
+                .init("Read-only") { HATodoItemRow(summary: "Book boiler service") },
             ]
         case .weatherForecastCard:
             [

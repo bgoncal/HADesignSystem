@@ -1,5 +1,4 @@
 #if !os(watchOS)
-import SFSafeSymbols
 import SwiftUI
 
 /// A to-do list on a card, completed items struck through under the rest. The SwiftUI counterpart of
@@ -35,34 +34,18 @@ public struct HATodoListCard: View {
         HACard(header: title) {
             VStack(spacing: .zero) {
                 ForEach(orderedItems) { item in
-                    HStack(alignment: .top, spacing: DesignSystem.Spaces.one) {
-                        Image(systemSymbol: item.isCompleted ? .checkmarkCircleFill : .circle)
-                            .foregroundStyle(item.isCompleted ? Color.haPrimary : .secondary)
-                        VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
-                            Text(item.summary)
-                                .font(DesignSystem.Font.body)
-                                .strikethrough(item.isCompleted)
-                                .foregroundStyle(item.isCompleted ? .secondary : Color(uiColor: .label))
-                            if let description = item.description {
-                                Text(description)
-                                    .font(.system(size: 12))
-                                    .foregroundStyle(.secondary)
-                            }
-                            if let dueDate = item.dueDate {
-                                // Formatted in the environment's zone: a due date stored at midnight UTC is a
-                                // different calendar day either side of it, so the process zone
-                                // would show the wrong day and make snapshots machine-dependent.
-                                Text(dueDate.formatted(
-                                    Date.FormatStyle(locale: locale, timeZone: timeZone)
-                                        .day().month(.abbreviated)
-                                ))
-                                .font(.system(size: 12))
-                                .foregroundStyle(.secondary)
-                            }
-                        }
-                        Spacer(minLength: .zero)
-                    }
-                    .padding(.vertical, DesignSystem.Spaces.one)
+                    HATodoItemRow(
+                        summary: item.summary,
+                        description: item.description,
+                        // Formatted in the environment's zone: a due date stored at midnight UTC is a
+                        // different calendar day either side of it, so the process zone would show the
+                        // wrong day and make snapshots machine-dependent.
+                        due: item.dueDate?.formatted(
+                            Date.FormatStyle(locale: locale, timeZone: timeZone).day().month(.abbreviated)
+                        ),
+                        isCompleted: item.isCompleted,
+                        onToggle: onToggle.map { toggle in { toggle(item) } }
+                    )
                     .contentShape(Rectangle())
                     .onTapGesture { onToggle?(item) }
                     .accessibilityElement(children: .combine)
@@ -70,8 +53,7 @@ public struct HATodoListCard: View {
                     .accessibilityAddTraits(onToggle == nil ? [] : .isButton)
                 }
             }
-            .padding(.horizontal, DesignSystem.Spaces.two)
-            .padding(.bottom, DesignSystem.Spaces.two)
+            .padding(.horizontal, HATodoItemRow.horizontalPadding)
         }
     }
 }

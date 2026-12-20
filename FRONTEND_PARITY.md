@@ -163,7 +163,8 @@ way twice; the same trick suits anything else time-dependent. `HAMarkdownCard` u
 `AttributedString`'s Markdown parser, which handles inline syntax but not block structure — headings
 and lists arrive as plain lines, which is a smaller subset than the frontend renders.
 
-Also done: `hui-thermostat-card` (composes `HAControlCircularSlider`), `hui-todo-list-card`,
+Also done: `hui-thermostat-card` (composes `HAControlCircularSlider`), `hui-todo-list-card` (its rows
+are `HATodoItemRow`, which the native to-do lists page draws too),
 `hui-weather-forecast-card`, `hui-alarm-panel-card`, and `hui-picture-card` — which covers
 `hui-picture-entity-card` too, since they differ only in whether the picture is captioned. It takes a
 resolved `Image`, as `HASelectBox` does, since the package fetches nothing.
