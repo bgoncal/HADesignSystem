@@ -159,6 +159,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case webFrameCard
     case map
     case calendarMonth
+    case calendarMonthGrid
     case dateRangeNav
     case filterPaneChip
     case logbookList
@@ -208,6 +209,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case moreInfoLogbook
     case moreInfoVacuumCleanAreas
     case moreInfoSettingsButtons
+    case moreInfoSiren
+    case moreInfoAlarmStatus
+    case moreInfoCalendar
 
     /// The `home-assistant/frontend` element this component is the counterpart of, or `nil` when it
     /// has none and is the app's own.
@@ -364,6 +368,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .webFrameCard: HAWebFrameCard<AnyView>.frontendComponentName
         case .map: "ha-map"
         case .calendarMonth: HACalendarMonthView.frontendComponentName
+        case .calendarMonthGrid: HACalendarMonthGrid.frontendComponentName
         case .dateRangeNav: HADateRangeNav.frontendComponentName
         case .filterPaneChip: HAFilterPaneChip.frontendComponentName
         case .logbookList: HALogbookList.frontendComponentName
@@ -413,6 +418,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoLogbook: HAMoreInfoLogbook.frontendComponentName
         case .moreInfoVacuumCleanAreas: HAMoreInfoVacuumCleanAreas.frontendComponentName
         case .moreInfoSettingsButtons: HAMoreInfoSettingsButtons.frontendComponentName
+        case .moreInfoSiren: HAMoreInfoSirenControls.frontendComponentName
+        case .moreInfoAlarmStatus: HAMoreInfoAlarmStatus.frontendComponentName
+        case .moreInfoCalendar: HAMoreInfoCalendar.frontendComponentName
         }
     }
 
@@ -567,6 +575,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .webFrameCard: HAWebFrameCard<AnyView>.frontendComponentVersion
         case .map: "2026-11-25"
         case .calendarMonth: HACalendarMonthView.frontendComponentVersion
+        case .calendarMonthGrid: HACalendarMonthGrid.frontendComponentVersion
         case .dateRangeNav: HADateRangeNav.frontendComponentVersion
         case .filterPaneChip: HAFilterPaneChip.frontendComponentVersion
         case .logbookList: HALogbookList.frontendComponentVersion
@@ -616,6 +625,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoLogbook: HAMoreInfoLogbook.frontendComponentVersion
         case .moreInfoVacuumCleanAreas: HAMoreInfoVacuumCleanAreas.frontendComponentVersion
         case .moreInfoSettingsButtons: HAMoreInfoSettingsButtons.frontendComponentVersion
+        case .moreInfoSiren: HAMoreInfoSirenControls.frontendComponentVersion
+        case .moreInfoAlarmStatus: HAMoreInfoAlarmStatus.frontendComponentVersion
+        case .moreInfoCalendar: HAMoreInfoCalendar.frontendComponentVersion
         }
     }
 
@@ -771,6 +783,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .webFrameCard: "Web Frame Card"
         case .map: "Map"
         case .calendarMonth: "Calendar Month"
+        case .calendarMonthGrid: "Calendar Month Grid"
         case .dateRangeNav: "Date Range Nav"
         case .filterPaneChip: "Filter Pane Chip"
         case .logbookList: "Logbook List"
@@ -820,6 +833,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoLogbook: "Activity"
         case .moreInfoVacuumCleanAreas: "Vacuum Clean Areas"
         case .moreInfoSettingsButtons: "Settings Buttons"
+        case .moreInfoSiren: "Siren Controls"
+        case .moreInfoAlarmStatus: "Alarm Status"
+        case .moreInfoCalendar: "Calendar"
         }
     }
 
@@ -833,7 +849,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .moreInfoLock, .moreInfoLawnMower, .moreInfoVacuum, .moreInfoLight, .moreInfoScene,
              .moreInfoMediaPlayer, .moreInfoNumber, .moreInfoText, .moreInfoTimer, .moreInfoUpdate,
              .moreInfoAutomation, .moreInfoCounter, .moreInfoPerson, .moreInfoSun, .moreInfoScript, .moreInfoLogbook,
-             .moreInfoVacuumCleanAreas, .moreInfoSettingsButtons:
+             .moreInfoVacuumCleanAreas, .moreInfoSettingsButtons, .moreInfoSiren,
+             .moreInfoAlarmStatus, .moreInfoCalendar:
             .moreInfo
         case .controlSelectMenu, .outlinedIconButton, .entityToggle, .lockOpenDoorButton:
             .controls
@@ -860,7 +877,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .distributionCard, .groupedList, .listItemValue, .listItemButton, .listItemSwitch,
              .pictureEntityCard, .analogClockCard, .cardTitleBar, .entitiesSectionRow, .groupedListNote,
              .listItemNavigation, .sectionPanel, .messageCard, .picture, .cardWash,
-             .webFrameCard, .map, .calendarMonth, .logbookList, .logbookChain,
+             .webFrameCard, .map, .calendarMonth, .calendarMonthGrid, .logbookList, .logbookChain,
              .logbookDetails, .mapOverview:
             .containers
         case .progressView, .fullScreenLoader, .pill, .bar, .progressRing, .progressBar,
@@ -3476,6 +3493,33 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                     .frame(height: 300)
                 },
             ]
+        case .calendarMonthGrid:
+            [
+                .init("Days with events, today and a day picked") {
+                    HACalendarMonthGrid(
+                        selection: .constant(DateComponents(year: 2026, month: 12, day: 18)),
+                        visibleMonth: .constant(DateComponents(year: 2026, month: 12)),
+                        dots: [
+                            DateComponents(year: 2026, month: 12, day: 18): [.blue, .orange],
+                            DateComponents(year: 2026, month: 12, day: 21): [.green],
+                            DateComponents(year: 2026, month: 12, day: 24): [.green, .blue, .orange, .purple],
+                        ],
+                        calendar: Self.utcCalendar,
+                        locale: Locale(identifier: "en_US"),
+                        today: Self.calendarToday
+                    )
+                },
+                .init("Four weeks, from Monday") {
+                    HACalendarMonthGrid(
+                        selection: .constant(DateComponents(year: 2027, month: 2, day: 9)),
+                        visibleMonth: .constant(DateComponents(year: 2027, month: 2)),
+                        dots: [DateComponents(year: 2027, month: 2, day: 14): [.red]],
+                        calendar: Self.utcCalendar,
+                        locale: Locale(identifier: "en_GB"),
+                        today: Self.calendarToday
+                    )
+                },
+            ]
         case .calendarMonth:
             [
                 .init("Days with events") {
@@ -3689,7 +3733,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .moreInfoLock, .moreInfoLawnMower, .moreInfoVacuum, .moreInfoLight, .moreInfoScene,
              .moreInfoMediaPlayer, .moreInfoNumber, .moreInfoText, .moreInfoTimer, .moreInfoUpdate,
              .moreInfoAutomation, .moreInfoCounter, .moreInfoPerson, .moreInfoSun, .moreInfoScript, .moreInfoLogbook,
-             .moreInfoVacuumCleanAreas, .moreInfoSettingsButtons:
+             .moreInfoVacuumCleanAreas, .moreInfoSettingsButtons, .moreInfoSiren,
+             .moreInfoAlarmStatus, .moreInfoCalendar:
             moreInfoVariants
         case .assistVoiceOrb:
             // The orb animates, so every variant pins its timeline — otherwise the recorded image
@@ -3903,6 +3948,16 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
 
     /// 2026-08-29 09:41:07 UTC, pinned so the clock records the same time on every run.
     static let sampleDate = Date(timeIntervalSince1970: 1_787_996_467)
+
+    /// 21 December 2026, noon UTC: the day the month grid marks as today.
+    static let calendarToday = Date(timeIntervalSince1970: 1_797_854_400)
+
+    /// The Gregorian calendar in UTC, so that the month grid's days do not move with the machine.
+    static var utcCalendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC") ?? .gmt
+        return calendar
+    }
 
     /// 2026-08-29 10:09:37 UTC — a time whose three hands sit at clearly different angles, so a
     /// wrongly-driven hand is visible in the recording rather than hiding behind another.

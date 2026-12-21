@@ -1000,6 +1000,67 @@ extension DesignSystemComponent {
                     )
                 },
             ]
+        case .moreInfoCalendar:
+            [
+                .init("Upcoming events") {
+                    HAMoreInfoCalendar(
+                        title: "Upcoming events",
+                        showMoreTitle: "Show more",
+                        days: [
+                            .init(id: "today", title: "Today", events: [
+                                .init(id: "bins", time: "All day", title: "Bins out", color: .green),
+                                .init(id: "football", time: "18:30", title: "Football practice", color: .green),
+                            ]),
+                            .init(id: "wednesday", title: "Wednesday 23 December", events: [
+                                .init(id: "dentist", time: "09:00", title: "Dentist", color: .green),
+                            ]),
+                        ],
+                        emptyText: "No events in the next 7 days",
+                        onShowMore: {}
+                    )
+                },
+                .init("Nothing on") {
+                    HAMoreInfoCalendar(
+                        title: "Upcoming events",
+                        showMoreTitle: "Show more",
+                        days: [],
+                        emptyText: "No events in the next 7 days",
+                        onShowMore: {}
+                    )
+                },
+            ]
+        case .moreInfoAlarmStatus:
+            [
+                .init("Triggered") {
+                    HAMoreInfoAlarmStatus(icon: .bellRingIcon, color: .red, label: "Triggered", isPulsing: false)
+                },
+            ]
+        case .moreInfoSiren:
+            [
+                .init("Tones, volume and duration") {
+                    HAMoreInfoSirenControls(
+                        tones: [
+                            HASelectOption(id: "fire", title: "Fire"),
+                            HASelectOption(id: "doorbell", title: "Doorbell"),
+                        ],
+                        tone: .constant("doorbell"),
+                        volume: .constant("80"),
+                        duration: .constant(""),
+                        onTurnOn: {},
+                        onTurnOff: {}
+                    )
+                },
+                .init("Volume only") {
+                    HAMoreInfoSirenControls(
+                        tones: [],
+                        tone: .constant(""),
+                        volume: .constant(""),
+                        duration: nil,
+                        onTurnOn: {},
+                        onTurnOff: {}
+                    )
+                },
+            ]
         case .moreInfoScript:
             [
                 .init("Idle, never ran") {
