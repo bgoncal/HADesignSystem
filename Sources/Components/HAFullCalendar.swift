@@ -372,11 +372,15 @@ public struct HAFullCalendar: View {
                         HStack(alignment: .firstTextBaseline, spacing: DesignSystem.Spaces.oneAndHalf) {
                             Text(time(of: event, on: day))
                                 .foregroundStyle(.secondary)
+                                // A range wraps under its start rather than being cut, as the
+                                // frontend's narrow list does.
+                                .fixedSize(horizontal: false, vertical: true)
                                 .frame(width: 96, alignment: .leading)
                             Circle()
                                 .fill(event.color)
                                 .frame(width: Self.largeDotSize, height: Self.largeDotSize)
                             Text(event.title)
+                                .fixedSize(horizontal: false, vertical: true)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .font(.system(size: 14))
