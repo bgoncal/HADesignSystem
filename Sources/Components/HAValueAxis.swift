@@ -11,6 +11,9 @@ public struct HAValueAxis: Equatable {
     public let lowerBound: Double
     public let upperBound: Double
     public let step: Double
+    /// Whether the axis counts in powers of ten: its marks are then the powers of ten between its
+    /// bounds, and ``step`` is not used.
+    public private(set) var isLogarithmic = false
 
     /// - Parameter values: The readings the axis has to hold.
     public init(values: [Double], approximateSteps: Int = 5) {
@@ -32,9 +35,76 @@ public struct HAValueAxis: Equatable {
         self.upperBound = (high / step).rounded(.up) * step
     }
 
+    /// An axis a chart's configuration bounds: the frontend's `min_y_axis`, `max_y_axis`,
+    /// `fit_y_data` and `logarithmic_scale`, as its line charts apply them.
+    ///
+    /// - Parameters:
+    ///   - minimum: Where the axis starts, in place of a round number under the readings.
+    ///   - maximum: Where the axis ends, in place of a round number over them.
+    ///   - fitsValues: Moves a bound out to the readings that cross it, rather than cutting them.
+    ///   - isLogarithmic: Counts in powers of ten, a little wider than the readings, never down to
+    ///     zero or under it.
+    public init(
+        values: [Double],
+        minimum: Double?,
+        maximum: Double?,
+        fitsValues: Bool = false,
+        isLogarithmic: Bool = false,
+        approximateSteps: Int = 5
+    ) {
+        let natural = HAValueAxis(values: values, approximateSteps: approximateSteps)
+        let low = values.min() ?? natural.lowerBound
+        let high = values.max() ?? natural.upperBound
+        var lower: Double
+        var upper: Double
+        if let minimum {
+            lower = fitsValues ? Swift.min(Self.rounded(low, .down), minimum) : minimum
+        } else if isLogarithmic {
+            lower = Self.rounded(low > 0 ? low * 0.95 : low * 1.05, .down)
+        } else {
+            lower = natural.lowerBound
+        }
+        if let maximum {
+            upper = fitsValues ? Swift.max(Self.rounded(high, .up), maximum) : maximum
+        } else if isLogarithmic {
+            upper = Self.rounded(high > 0 ? high * 1.05 : high * 0.95, .up)
+        } else {
+            upper = natural.upperBound
+        }
+        if isLogarithmic {
+            // `log(0)` is minus infinity: the axis stops just over zero.
+            lower = Swift.max(lower, Double.ulpOfOne)
+            upper = Swift.max(upper, lower * 10)
+        }
+        if upper <= lower {
+            upper = lower + 1
+        }
+        self.lowerBound = lower
+        self.upperBound = upper
+        self.step = Self.roundStep((upper - lower) / Double(Swift.max(approximateSteps, 1)))
+        self.isLogarithmic = isLogarithmic
+    }
+
+    /// The frontend's `_roundYAxis`: a reading under one keeps its decimals.
+    private static func rounded(_ value: Double, _ rule: FloatingPointRoundingRule) -> Double {
+        abs(value) < 1 ? value : value.rounded(rule)
+    }
+
     /// The values the axis marks, the bounds among them.
     public var marks: [Double] {
+        if isLogarithmic {
+            let first = Int(log10(lowerBound).rounded(.up))
+            let last = Int(log10(upperBound).rounded(.down))
+            return first <= last ? (first ... last).map { pow(10, Double($0)) } : [lowerBound, upperBound]
+        }
         guard step > 0 else { return [] }
+        if (lowerBound / step).rounded() * step != lowerBound || (upperBound / step).rounded() * step != upperBound {
+            // Bounds the configuration set: the round steps between them, and the bounds.
+            let first = (lowerBound / step).rounded(.up)
+            let last = (upperBound / step).rounded(.down)
+            let inner = first <= last ? (Int(first) ... Int(last)).map { Double($0) * step } : []
+            return ([lowerBound] + inner.filter { $0 > lowerBound && $0 < upperBound } + [upperBound])
+        }
         let count = Int(((upperBound - lowerBound) / step).rounded())
         return (0 ... Swift.max(count, 0)).map { lowerBound + Double($0) * step }
     }

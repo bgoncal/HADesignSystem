@@ -40,12 +40,13 @@ struct ComponentsGallerySnapshotTests {
     /// capture used here comes back with only its glyph on a transparent background. Its light
     /// appearance also shifts between OS versions by more than the comparison tolerance allows.
     ///
-    /// `HAMap` and the person details, which embed one, draw their tiles from the network, after the
+    /// `HAMap`, the map card and the person details, which embed one, draw their tiles from the network, after the
     /// capture. The month calendar is the system's, opened on the current month, so it changes with
     /// the date the test runs on.
     private static let notCapturable: Set<DesignSystemComponent> = [
         .assistVoiceOrb,
         .map,
+        .mapCard,
         .calendarMonth,
         .moreInfoPerson,
     ]

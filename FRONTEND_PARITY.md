@@ -186,9 +186,9 @@ out the entity's name.
 
 The layout cards — `hui-grid-card`, `hui-horizontal-stack-card`, `hui-vertical-stack-card` — need no
 types: they are `LazyVGrid`, `HStack` and `VStack`. `hui-conditional-card` and
-`hui-entity-filter-card` are behaviour, not drawing. `hui-iframe-card` is web-only, `hui-map-card`
-wants MapKit, and `hui-picture-elements-card` is absolute positioning over an image — all **Skip**
-or app work.
+`hui-entity-filter-card` are behaviour, not drawing. `hui-iframe-card` is web-only (`HAWebFrameCard`
+frames the caller's web view), `hui-map-card` is `HAMapCard` over `HAMap` (MapKit; the history paths
+are not drawn yet), and `hui-picture-elements-card` is absolute positioning over an image.
 
 ### 7 — Charts ✅ (partly)
 
@@ -202,6 +202,15 @@ carries both — a history panel mixes them, since a temperature makes a line an
 
 Give each history a `series:` value in its `LineMark`. Without it the marks merge into one series,
 which joins the end of one reading to the start of the next and paints them all one colour.
+
+`HAHistoryGraphCard` is the frame `hui-history-graph-card` and `hui-statistics-graph-card` share: the
+title with its `ha-icon-next` link to the history page, and the caller's charts under it, 16 points
+either side. `HAHistoryChart` takes the cards' `min_y_axis`, `max_y_axis`, `fit_y_data` and
+`logarithmic_scale` (`HAValueAxis(values:minimum:maximum:fitsValues:isLogarithmic:)`), and
+`HAHistoryTimeline` writes names beside the bands (`label_position: side`, the card's default) as
+well as under them. `HAStatisticsGraphCard` is that frame with 16 points under the chart; its chart
+is `HAHistoryChart` for lines and `HAStatisticsChart` for bars (side by side unless stacked), with
+`HAEnergyChartLegend` under either, as `ha-chart-base` draws the statistics chart's legend.
 
 Also done: `chart/statistics-chart` with `hui-statistics-graph-card`, and
 `hui-energy-distribution-card`. Statistics are bars, not a line: a statistic covers a *span*, so a
