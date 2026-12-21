@@ -158,6 +158,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case cardWash
     case webFrameCard
     case map
+    case mapCard
     case calendarMonth
     case calendarMonthGrid
     case dateRangeNav
@@ -298,9 +299,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .pictureGlanceCard: HAPictureGlanceCard.frontendComponentName
         case .historyChart: HAHistoryChart.frontendComponentName
         case .historyTimeline: HAHistoryTimeline.frontendComponentName
-        case .historyGraphCard: HAHistoryGraphCard.frontendComponentName
+        case .historyGraphCard: HAHistoryGraphCard<EmptyView>.frontendComponentName
         case .statisticsChart: HAStatisticsChart.frontendComponentName
-        case .statisticsGraphCard: HAStatisticsGraphCard.frontendComponentName
+        case .statisticsGraphCard: HAStatisticsGraphCard<EmptyView>.frontendComponentName
         case .energyDistributionCard: HAEnergyDistributionCard.frontendComponentName
         case .toast: HAToast.frontendComponentName
         case .progressBar: HAProgressBar.frontendComponentName
@@ -367,6 +368,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .cardWash: HATileCard<AnyView>.frontendComponentName
         case .webFrameCard: HAWebFrameCard<AnyView>.frontendComponentName
         case .map: "ha-map"
+        case .mapCard: "hui-map-card"
         case .calendarMonth: HACalendarMonthView.frontendComponentName
         case .calendarMonthGrid: HACalendarMonthGrid.frontendComponentName
         case .dateRangeNav: HADateRangeNav.frontendComponentName
@@ -505,9 +507,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .pictureGlanceCard: HAPictureGlanceCard.frontendComponentVersion
         case .historyChart: HAHistoryChart.frontendComponentVersion
         case .historyTimeline: HAHistoryTimeline.frontendComponentVersion
-        case .historyGraphCard: HAHistoryGraphCard.frontendComponentVersion
+        case .historyGraphCard: HAHistoryGraphCard<EmptyView>.frontendComponentVersion
         case .statisticsChart: HAStatisticsChart.frontendComponentVersion
-        case .statisticsGraphCard: HAStatisticsGraphCard.frontendComponentVersion
+        case .statisticsGraphCard: HAStatisticsGraphCard<EmptyView>.frontendComponentVersion
         case .energyDistributionCard: HAEnergyDistributionCard.frontendComponentVersion
         case .toast: HAToast.frontendComponentVersion
         case .progressBar: HAProgressBar.frontendComponentVersion
@@ -574,6 +576,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .cardWash: HATileCard<AnyView>.frontendComponentVersion
         case .webFrameCard: HAWebFrameCard<AnyView>.frontendComponentVersion
         case .map: "2026-11-25"
+        case .mapCard: "2026-11-25"
         case .calendarMonth: HACalendarMonthView.frontendComponentVersion
         case .calendarMonthGrid: HACalendarMonthGrid.frontendComponentVersion
         case .dateRangeNav: HADateRangeNav.frontendComponentVersion
@@ -782,6 +785,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .cardWash: "Card Wash"
         case .webFrameCard: "Web Frame Card"
         case .map: "Map"
+        case .mapCard: "Map Card"
         case .calendarMonth: "Calendar Month"
         case .calendarMonthGrid: "Calendar Month Grid"
         case .dateRangeNav: "Date Range Nav"
@@ -877,7 +881,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .distributionCard, .groupedList, .listItemValue, .listItemButton, .listItemSwitch,
              .pictureEntityCard, .analogClockCard, .cardTitleBar, .entitiesSectionRow, .groupedListNote,
              .listItemNavigation, .sectionPanel, .messageCard, .picture, .cardWash,
-             .webFrameCard, .map, .calendarMonth, .calendarMonthGrid, .logbookList, .logbookChain,
+             .webFrameCard, .map, .mapCard, .calendarMonth, .calendarMonthGrid, .logbookList, .logbookChain,
              .logbookDetails, .mapOverview:
             .containers
         case .progressView, .fullScreenLoader, .pill, .bar, .progressRing, .progressBar,
@@ -2052,19 +2056,60 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .historyGraphCard:
             [
                 .init("Chart and timeline") {
-                    HAHistoryGraphCard(
-                        title: "Living room",
-                        series: [DesignSystemComponent.sampleTemperature],
-                        timelineRows: DesignSystemComponent.sampleTimelineRows,
-                        timeZone: DesignSystemComponent.sampleTimeZone
-                    )
+                    HAHistoryGraphCard(title: "Living room", linkLabel: "History", onOpenLink: {}) {
+                        VStack(alignment: .leading, spacing: .zero) {
+                            HAHistoryTimeline(
+                                rows: DesignSystemComponent.sampleTimelineRows,
+                                rowHeight: 20,
+                                showsSegmentLabels: true,
+                                showsAxis: true,
+                                cornerRadius: .zero,
+                                showsTrack: false,
+                                timeZone: DesignSystemComponent.sampleTimeZone,
+                                approximateTickCount: 3,
+                                namesBesideBars: true
+                            )
+                            HAHistoryChart(
+                                series: [DesignSystemComponent.sampleTemperature],
+                                timeZone: DesignSystemComponent.sampleTimeZone,
+                                unit: "°C",
+                                approximateTickCount: 3,
+                                legendValues: [DesignSystemComponent.sampleTemperature.id: "20.1 °C"]
+                            )
+                            .padding(.top, DesignSystem.Spaces.three)
+                        }
+                    }
                 },
-                .init("Chart only") {
-                    HAHistoryGraphCard(
-                        title: "Temperature",
-                        series: [DesignSystemComponent.sampleTemperature],
-                        timeZone: DesignSystemComponent.sampleTimeZone
-                    )
+                .init("Bounded value axis, no title") {
+                    HAHistoryGraphCard {
+                        HAHistoryChart(
+                            series: [DesignSystemComponent.sampleTemperature],
+                            timeZone: DesignSystemComponent.sampleTimeZone,
+                            unit: "°C",
+                            approximateTickCount: 3,
+                            legendValues: [DesignSystemComponent.sampleTemperature.id: "20.1 °C"],
+                            minimumValue: 10,
+                            maximumValue: 20
+                        )
+                    }
+                },
+                .init("Logarithmic value axis") {
+                    HAHistoryGraphCard(title: "Power") {
+                        HAHistoryChart(
+                            series: [DesignSystemComponent.sampleTemperature],
+                            timeZone: DesignSystemComponent.sampleTimeZone,
+                            approximateTickCount: 3,
+                            isLogarithmic: true
+                        )
+                    }
+                },
+                .init("Loading") {
+                    HAHistoryGraphCard(title: "Living room", linkLabel: "History", onOpenLink: {}) {
+                        Text("Loading state history…")
+                            .font(.system(size: 14))
+                            .foregroundStyle(Color(uiColor: .label))
+                            .frame(maxWidth: .infinity, minHeight: 60)
+                    }
                 },
             ]
         case .statisticsChart:
@@ -2088,13 +2133,36 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
             ]
         case .statisticsGraphCard:
             [
-                .init("Default") {
-                    HAStatisticsGraphCard(
-                        title: "Energy",
-                        bars: DesignSystemComponent.sampleStatisticsBars,
-                        colors: ["Grid": .haPrimary, "Solar": .haWarningColor],
-                        timeZone: DesignSystemComponent.sampleTimeZone
-                    )
+                .init("Bars side by side, with a legend") {
+                    HAStatisticsGraphCard(title: "Energy", linkLabel: "History", onOpenLink: {}) {
+                        HAStatisticsChart(
+                            bars: DesignSystemComponent.sampleStatisticsBars,
+                            colors: ["Grid": .haPrimary, "Solar": .haWarningColor],
+                            timeZone: DesignSystemComponent.sampleTimeZone,
+                            isOutlined: true,
+                            showsLegend: false,
+                            isStacked: false
+                        )
+                        HAEnergyChartLegend(
+                            items: [
+                                HAEnergyChartLegendItem(id: "Grid", name: "Grid", color: .haPrimary),
+                                HAEnergyChartLegendItem(id: "Solar", name: "Solar", color: .haWarningColor),
+                            ],
+                            hidden: .constant([])
+                        )
+                    }
+                },
+                .init("Lines, no title") {
+                    HAStatisticsGraphCard {
+                        HAHistoryChart(
+                            series: [DesignSystemComponent.sampleTemperature],
+                            isStepped: false,
+                            timeZone: DesignSystemComponent.sampleTimeZone,
+                            unit: "°C",
+                            approximateTickCount: 3,
+                            showsLegend: false
+                        )
+                    }
                 },
             ]
         case .energyDistributionCard:
@@ -3534,6 +3602,30 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                     )
                 },
             ]
+        case .mapCard:
+            [
+                .init("Titled, sixteen by nine") {
+                    if #available(iOS 17.0, *) {
+                        HAMapCard(
+                            title: "Family",
+                            places: [
+                                HAMapPlace(
+                                    id: "zone.home",
+                                    name: "Home",
+                                    label: "Home",
+                                    latitude: 52.3731,
+                                    longitude: 4.8922,
+                                    radius: 120,
+                                    isZone: true,
+                                    color: .orange
+                                ),
+                                HAMapPlace(id: "person.anne", name: "Anne", label: "A", latitude: 52.37, longitude: 4.895),
+                            ],
+                            heightOverWidth: 9 / 16
+                        )
+                    }
+                },
+            ]
         case .map:
             [
                 .init("A zone and a person") {
@@ -3717,11 +3809,26 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                         onToggleExpanded: {}
                     )
                 },
-                .init("Nothing recorded yet") {
+                .init("No entities") {
                     HADistributionCard(
                         title: "Energy sources",
                         segments: [],
-                        emptyMessage: "No data has been recorded yet."
+                        emptyMessage: "Add entities to display in the distribution chart"
+                    )
+                },
+                .init("Everything hidden or at nothing") {
+                    HADistributionCard(
+                        segments: DesignSystemComponent.sampleDistribution.map { segment in
+                            HABarSegment(
+                                id: segment.id,
+                                value: segment.id == "grid" ? 0 : segment.value,
+                                color: segment.color,
+                                label: segment.label,
+                                formattedValue: segment.formattedValue
+                            )
+                        },
+                        noDataMessage: "No data to display. All entities are hidden or have zero values.",
+                        hiddenSegmentIDs: Set(DesignSystemComponent.sampleDistribution.map(\.id))
                     )
                 },
             ]

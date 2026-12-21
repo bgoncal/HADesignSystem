@@ -1,169 +1,211 @@
 #if !os(watchOS)
+import HAIconicKit
 import SwiftUI
 
 /// How a total splits between its sources, as a bar with a legend. The SwiftUI counterpart of the
 /// frontend's `hui-distribution-card`.
 ///
-/// The bar itself is ``HASegmentedBar``; what the card adds is the frontend's three surrounding
-/// behaviours: an empty state when nothing has been measured yet, a legend that collapses to its
-/// first few entries, and legend entries that can be tapped to exclude a source from the total.
-///
-/// Excluding is the reason the card is worth having. One dominant source flattens every other slice
-/// into an unreadable sliver, and dropping it lets the rest be compared — which is why hiding a
-/// segment removes it from the *total* too, not just from the bar.
+/// The bar is ``HASegmentedBar``: every source with more than nothing, in proportion. The legend
+/// under it lists every source: its colour, its name and its amount. A tap on a source in the
+/// legend leaves it out of the bar, and of the total, which is what lets the smaller ones be
+/// compared next to a large one; a source at nothing is dimmed and cannot be. The legend folds to
+/// its first rows behind a "More" chip, as the frontend's does.
 public struct HADistributionCard: View {
-    /// The frontend collapses a long legend behind a "show more" chip. Five is enough to see the
-    /// shape of the split without the card growing without limit.
-    private static let collapsedLegendLimit = 5
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @State private var legendWidth: CGFloat = .zero
 
     private let title: String?
     private let segments: [HABarSegment]
     private let emptyMessage: String?
+    private let noDataMessage: String?
     private let hiddenSegmentIDs: Set<String>
     private let isExpanded: Bool
+    private let moreLabel: (Int) -> String
+    private let lessLabel: String
     private let onToggleExpanded: (() -> Void)?
     private let onLegendTap: ((HABarSegment) -> Void)?
+    private let onSegmentTap: ((HABarSegment) -> Void)?
 
     /// - Parameters:
-    ///   - hiddenSegmentIDs: Sources excluded from the bar and the total. The caller owns this, so
-    ///     it decides what tapping a legend entry does.
-    ///   - isExpanded: Whether the whole legend is shown. Passed in rather than held as state so a
-    ///     screen that already tracks it can drive the card — and so every state can be snapshotted.
+    ///   - segments: every source, in order. One at nothing or less is in the legend only.
+    ///   - emptyMessage: said with a chart icon when there are no sources at all.
+    ///   - noDataMessage: said in place of the bar when every source is hidden or at nothing.
+    ///   - hiddenSegmentIDs: the sources left out of the bar. The caller owns this, so it decides
+    ///     what tapping a legend entry does.
+    ///   - isExpanded: whether the whole legend is shown.
+    ///   - moreLabel: the chip that unfolds the legend, given how many sources it shows more.
+    ///   - lessLabel: the chip that folds it again.
+    ///   - onSegmentTap: a tap on a source's part of the bar, which the frontend answers with the
+    ///     entity's details.
     public init(
         title: String? = nil,
         segments: [HABarSegment],
         emptyMessage: String? = nil,
+        noDataMessage: String? = nil,
         hiddenSegmentIDs: Set<String> = [],
         isExpanded: Bool = false,
+        moreLabel: @escaping (Int) -> String = { "More (\($0))" },
+        lessLabel: String = "Less",
         onToggleExpanded: (() -> Void)? = nil,
-        onLegendTap: ((HABarSegment) -> Void)? = nil
+        onLegendTap: ((HABarSegment) -> Void)? = nil,
+        onSegmentTap: ((HABarSegment) -> Void)? = nil
     ) {
         self.title = title
         self.segments = segments
         self.emptyMessage = emptyMessage
+        self.noDataMessage = noDataMessage
         self.hiddenSegmentIDs = hiddenSegmentIDs
         self.isExpanded = isExpanded
+        self.moreLabel = moreLabel
+        self.lessLabel = lessLabel
         self.onToggleExpanded = onToggleExpanded
         self.onLegendTap = onLegendTap
+        self.onSegmentTap = onSegmentTap
     }
 
-    /// A source measured at zero still belongs in the legend — "the dishwasher used nothing today"
-    /// is an answer. The card is only empty when there is nothing to show at all.
-    private var isEmpty: Bool {
-        segments.isEmpty
-    }
+    /// The legend's text: `--ha-font-size-s`.
+    private static let fontSize: CGFloat = 12
+    private static let bulletSize: CGFloat = 12
+    /// Between two items of the legend: `--ha-space-3`.
+    private static let itemGap = DesignSystem.Spaces.oneAndHalf
 
-    /// Only labelled segments reach the legend, so the limit has to be applied to those rather than
-    /// to every segment: counting bar-only segments would drop labelled entries from the collapsed
-    /// legend and could offer a Show more button that reveals nothing.
-    private var legendSegments: [HABarSegment] {
-        segments.filter { $0.label != nil }
-    }
-
-    private var canCollapse: Bool {
-        legendSegments.count > Self.collapsedLegendLimit
-    }
-
-    private var shownSegments: [HABarSegment] {
-        guard canCollapse, !isExpanded else {
-            return legendSegments
-        }
-        return Array(legendSegments.prefix(Self.collapsedLegendLimit))
+    /// The sources the bar draws: those with more than nothing.
+    private var barSegments: [HABarSegment] {
+        segments.filter { $0.value > 0 }
     }
 
     public var body: some View {
         HACard(header: title) {
-            VStack(alignment: .leading, spacing: DesignSystem.Spaces.two) {
-                if isEmpty {
+            VStack(alignment: .leading, spacing: .zero) {
+                if segments.isEmpty {
                     emptyState
                 } else {
-                    // The bar draws every segment; only the legend collapses, so a folded-up card
-                    // never misrepresents the split itself.
-                    //
-                    // The legend is the card's own rather than `HASegmentedBar`'s, because this one
-                    // carries each source's amount — which is exactly the split the frontend makes.
-                    HASegmentedBar(
-                        segments: segments,
-                        showsLegend: false,
-                        hiddenSegmentIDs: hiddenSegmentIDs
-                    )
-                    legend
-                    if canCollapse, let onToggleExpanded {
-                        expandButton(onToggleExpanded)
-                    }
-                }
-            }
-            .padding(DesignSystem.Spaces.two)
-        }
-    }
-
-    /// One row per source: its colour, its name, and how much it accounted for. A hidden source is
-    /// struck through and dimmed rather than removed, so tapping it again to bring it back is an
-    /// obvious move.
-    private var legend: some View {
-        VStack(spacing: DesignSystem.Spaces.one) {
-            ForEach(shownSegments) { segment in
-                let isHidden = hiddenSegmentIDs.contains(segment.id)
-                HStack(spacing: DesignSystem.Spaces.one) {
-                    Circle()
-                        .fill(segment.color)
-                        .frame(width: 12, height: 12)
-                    Text(segment.label ?? "")
-                        .font(DesignSystem.Font.body)
-                        .strikethrough(isHidden)
-                    Spacer(minLength: DesignSystem.Spaces.one)
-                    if let value = segment.formattedValue {
-                        Text(value)
+                    if barSegments.allSatisfy({ hiddenSegmentIDs.contains($0.id) }) {
+                        Text(noDataMessage ?? "")
                             .font(DesignSystem.Font.body)
-                            .foregroundStyle(.secondary)
-                            .strikethrough(isHidden)
+                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, DesignSystem.Spaces.two)
+                    } else {
+                        HASegmentedBar(
+                            segments: barSegments,
+                            showsLegend: false,
+                            hiddenSegmentIDs: hiddenSegmentIDs,
+                            onSegmentTap: onSegmentTap
+                        )
                     }
+                    legend
+                        .padding(.top, Self.itemGap)
                 }
-                .opacity(isHidden ? 0.5 : 1)
-                .contentShape(Rectangle())
-                .onTapGesture { onLegendTap?(segment) }
-                .accessibilityElement(children: .combine)
             }
+            // `.card-content`: 16 points, 8 on a phone.
+            .padding(horizontalSizeClass == .compact ? DesignSystem.Spaces.one : DesignSystem.Spaces.two)
         }
     }
 
+    /// How many sources the folded legend shows.
+    private var fit: Int {
+        guard legendWidth > 0 else {
+            return segments.count
+        }
+        let font = UIFont.systemFont(ofSize: Self.fontSize)
+        func width(_ text: String) -> CGFloat {
+            ceil((text as NSString).size(withAttributes: [.font: font]).width)
+        }
+        let widths = segments.map { segment in
+            Self.bulletSize + DesignSystem.Spaces.half + width(segment.label ?? "")
+                + (segment.formattedValue.map { DesignSystem.Spaces.one + width($0) } ?? 0)
+        }
+        // The chip: its label, its chevron and its sides.
+        let moreWidth = width(moreLabel(segments.count)) + 18 + 3 * DesignSystem.Spaces.one
+        return HALegendFit.fit(
+            widths: widths,
+            moreWidth: moreWidth,
+            rowWidth: legendWidth,
+            gap: Self.itemGap,
+            maxRows: HALegendFit.maxRows(forWidth: legendWidth)
+        )
+    }
+
+    private var legend: some View {
+        let fit = fit
+        let shown = isExpanded ? segments : Array(segments.prefix(fit))
+        return FlowLayout(spacing: Self.itemGap) {
+            ForEach(shown) { segment in
+                legendItem(segment)
+            }
+            if fit < segments.count, let onToggleExpanded {
+                HAAssistChip(
+                    isExpanded ? lessLabel : moreLabel(segments.count - fit),
+                    trailingIcon: isExpanded ? .chevronUpIcon : .chevronDownIcon,
+                    filled: true,
+                    action: onToggleExpanded
+                )
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .onGeometryChange(for: CGFloat.self, of: \.size.width) { legendWidth = $0 }
+    }
+
+    /// A source: dimmed and struck through once hidden, dimmed and still at nothing.
+    private func legendItem(_ segment: HABarSegment) -> some View {
+        let isHidden = hiddenSegmentIDs.contains(segment.id)
+        let isDisabled = segment.value <= 0
+        return HStack(spacing: DesignSystem.Spaces.half) {
+            Circle()
+                .fill(segment.color)
+                .frame(width: Self.bulletSize, height: Self.bulletSize)
+            Text(segment.label ?? "")
+                .foregroundStyle(Color(uiColor: .label))
+                .strikethrough(isHidden)
+                .lineLimit(1)
+            if let value = segment.formattedValue {
+                Text(value)
+                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .lineLimit(1)
+                    .padding(.leading, DesignSystem.Spaces.half)
+            }
+        }
+        .font(.system(size: Self.fontSize))
+        .opacity(isHidden || isDisabled ? 0.5 : 1)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            if !isDisabled {
+                onLegendTap?(segment)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isDisabled ? [] : (isHidden ? .isButton : [.isButton, .isSelected]))
+    }
+
+    /// `.empty-state`: a faint chart icon over the message, in the middle.
     private var emptyState: some View {
-        HStack(spacing: DesignSystem.Spaces.one) {
-            MaterialDesignIconsImage(icon: .chartBoxIcon, size: 24)
-                .foregroundStyle(.secondary)
+        VStack(spacing: DesignSystem.Spaces.one) {
+            MaterialDesignIconsImage(icon: .chartBoxIcon, size: 48)
+                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .opacity(0.3)
             Text(emptyMessage ?? "")
                 .font(DesignSystem.Font.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: .zero)
         }
-    }
-
-    private func expandButton(_ action: @escaping () -> Void) -> some View {
-        HAAssistChip(
-            isExpanded
-                ? HADesignSystemEnvironment.current.strings.showLess
-                : HADesignSystemEnvironment.current.strings.showMore,
-            trailingIcon: isExpanded ? .chevronUpIcon : .chevronDownIcon,
-            action: action
-        )
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, DesignSystem.Spaces.two)
     }
 }
 
 private let sampleSegments: [HABarSegment] = [
     .init(id: "solar", value: 12.4, color: .haWarningColor, label: "Solar", formattedValue: "12.4 kWh"),
     .init(id: "grid", value: 8.1, color: .haPrimary, label: "Grid", formattedValue: "8.1 kWh"),
-    .init(id: "battery", value: 3.2, color: .haSuccessColor, label: "Battery", formattedValue: "3.2 kWh"),
+    .init(id: "battery", value: 0, color: .haSuccessColor, label: "Battery", formattedValue: "0 kWh"),
 ]
 
 #Preview {
     VStack(spacing: DesignSystem.Spaces.two) {
-        HADistributionCard(title: "Energy sources", segments: sampleSegments)
-        HADistributionCard(
-            title: "Energy sources",
-            segments: [],
-            emptyMessage: "No data has been recorded yet."
-        )
+        HADistributionCard(title: "Energy sources", segments: sampleSegments, hiddenSegmentIDs: ["grid"])
+        HADistributionCard(segments: [], emptyMessage: "Add entities to display in the distribution chart")
     }
     .padding()
     .background(Color.haNeutralQuietFill)
@@ -171,6 +213,6 @@ private let sampleSegments: [HABarSegment] = [
 
 extension HADistributionCard: FrontendComponent {
     public static var frontendComponentName: String { "hui-distribution-card" }
-    public static var frontendComponentVersion: String { "2026-08-28" }
+    public static var frontendComponentVersion: String { "2026-11-25" }
 }
 #endif

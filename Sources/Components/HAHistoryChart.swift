@@ -23,6 +23,11 @@ public struct HAHistoryChart: View {
     private let approximateTickCount: Int
     private let legendValues: [String: String]?
     private let onLegendLabel: ((HAChartSeries) -> Void)?
+    private let minimumValue: Double?
+    private let maximumValue: Double?
+    private let fitsValues: Bool
+    private let isLogarithmic: Bool
+    private let showsLegend: Bool
     /// The series the user switched off in the legend.
     @State private var hiddenSeries: Set<String> = []
 
@@ -48,6 +53,11 @@ public struct HAHistoryChart: View {
     ///     series.
     ///   - onLegendLabel: A tap on a series' name in that legend, which the frontend answers with
     ///     the entity's details.
+    ///   - minimumValue: Where the value axis starts, a card's `min_y_axis`.
+    ///   - maximumValue: Where the value axis ends, a card's `max_y_axis`.
+    ///   - fitsValues: Moves those bounds out to readings that cross them, a card's `fit_y_data`.
+    ///   - isLogarithmic: Counts the value axis in powers of ten, a card's `logarithmic_scale`.
+    ///   - showsLegend: Leaves the legend out when `false`, a card's `show_names: false`.
     public init(
         series: [HAChartSeries],
         isStepped: Bool = true,
@@ -60,8 +70,18 @@ public struct HAHistoryChart: View {
         domain: ClosedRange<Date>? = nil,
         approximateTickCount: Int = 5,
         legendValues: [String: String]? = nil,
-        onLegendLabel: ((HAChartSeries) -> Void)? = nil
+        onLegendLabel: ((HAChartSeries) -> Void)? = nil,
+        minimumValue: Double? = nil,
+        maximumValue: Double? = nil,
+        fitsValues: Bool = false,
+        isLogarithmic: Bool = false,
+        showsLegend: Bool = true
     ) {
+        self.showsLegend = showsLegend
+        self.minimumValue = minimumValue
+        self.maximumValue = maximumValue
+        self.fitsValues = fitsValues
+        self.isLogarithmic = isLogarithmic
         self.legendValues = legendValues
         self.onLegendLabel = onLegendLabel
         self.domain = domain
@@ -89,9 +109,17 @@ public struct HAHistoryChart: View {
 
     /// The value axis: round bounds around the readings and a mark at each round step.
     private var valueAxis: HAValueAxis {
-        HAValueAxis(
-            values: visibleSeries.flatMap(\.points).map(\.value)
-                + visibleSeries.flatMap(\.ranges).flatMap { [$0.low, $0.high] }
+        let values = visibleSeries.flatMap(\.points).map(\.value)
+            + visibleSeries.flatMap(\.ranges).flatMap { [$0.low, $0.high] }
+        guard minimumValue != nil || maximumValue != nil || isLogarithmic else {
+            return HAValueAxis(values: values)
+        }
+        return HAValueAxis(
+            values: values,
+            minimum: minimumValue,
+            maximum: maximumValue,
+            fitsValues: fitsValues,
+            isLogarithmic: isLogarithmic
         )
     }
 
@@ -141,7 +169,13 @@ public struct HAHistoryChart: View {
             }
             // The frontend's value axis starts near the readings, not at zero, and is on the
             // leading side; its grid is drawn in full lines.
-            .chartYScale(domain: valueAxis.lowerBound ... valueAxis.upperBound)
+            .modify { chart in
+                if isLogarithmic {
+                    chart.chartYScale(domain: valueAxis.lowerBound ... valueAxis.upperBound, type: .log)
+                } else {
+                    chart.chartYScale(domain: valueAxis.lowerBound ... valueAxis.upperBound)
+                }
+            }
             .chartYAxis {
                 AxisMarks(position: .leading, values: valueAxis.marks) { _ in
                     AxisGridLine(stroke: StrokeStyle(lineWidth: 1))
@@ -169,7 +203,15 @@ public struct HAHistoryChart: View {
                 }
             }
             .chartPlotStyle { plot in
+                // A bound the configuration sets cuts what crosses it.
                 plot.border(Self.gridLine, width: 1)
+                    .modify { plot in
+                        if minimumValue != nil || maximumValue != nil {
+                            plot.clipped()
+                        } else {
+                            plot
+                        }
+                    }
             }
             .frame(height: height)
             .overlay(alignment: .topLeading) {
@@ -186,7 +228,9 @@ public struct HAHistoryChart: View {
 
             // Its own legend rather than the chart's, so a single series can omit it entirely and
             // the swatches match the line colours exactly.
-            if legendValues != nil {
+            if !showsLegend {
+                EmptyView()
+            } else if legendValues != nil {
                 panelLegend
             } else if series.count > 1 {
                 FlowLayout(spacing: DesignSystem.Spaces.oneAndHalf) {

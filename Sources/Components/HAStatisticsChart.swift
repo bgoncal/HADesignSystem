@@ -20,6 +20,7 @@ public struct HAStatisticsChart: View {
     private let valueUnit: String?
     private let isOutlined: Bool
     private let showsLegend: Bool
+    private let isStacked: Bool
 
     /// - Parameters:
     ///   - colors: Colour per contribution name, so a source keeps its colour across every bar.
@@ -34,6 +35,8 @@ public struct HAStatisticsChart: View {
     ///   - isOutlined: Draws a bar lighter, as the frontend's energy charts fill theirs at half
     ///     their colour inside a line of the full colour.
     ///   - showsLegend: Leave it out for a caller that draws its own, as the energy cards do.
+    ///   - isStacked: Piles a period's contributions into one bar. Without it they stand side by
+    ///     side, as a statistics graph of `chart_type: bar` draws several statistics.
     public init(
         bars: [HAStatisticsBar],
         colors: [String: Color] = [:],
@@ -44,8 +47,10 @@ public struct HAStatisticsChart: View {
         axisLabel: ((Date) -> String)? = nil,
         valueUnit: String? = nil,
         isOutlined: Bool = false,
-        showsLegend: Bool = true
+        showsLegend: Bool = true,
+        isStacked: Bool = true
     ) {
+        self.isStacked = isStacked
         self.valueUnit = valueUnit
         self.isOutlined = isOutlined
         self.showsLegend = showsLegend
@@ -74,12 +79,21 @@ public struct HAStatisticsChart: View {
             Chart {
                 ForEach(bars) { bar in
                     ForEach(bar.contributions) { contribution in
-                        BarMark(
-                            x: .value("Period", bar.date, unit: unit),
-                            y: .value("Value", contribution.value)
-                        )
-                        // Swift Charts draws no line around a bar: the half fill stands for both.
-                        .foregroundStyle(color(for: contribution.name).opacity(isOutlined ? 0.6 : 1))
+                        if isStacked {
+                            BarMark(
+                                x: .value("Period", bar.date, unit: unit),
+                                y: .value("Value", contribution.value)
+                            )
+                            // Swift Charts draws no line around a bar: the half fill stands for both.
+                            .foregroundStyle(color(for: contribution.name).opacity(isOutlined ? 0.6 : 1))
+                        } else {
+                            BarMark(
+                                x: .value("Period", bar.date, unit: unit),
+                                y: .value("Value", contribution.value)
+                            )
+                            .foregroundStyle(color(for: contribution.name).opacity(isOutlined ? 0.6 : 1))
+                            .position(by: .value("Source", contribution.name))
+                        }
                     }
                 }
             }

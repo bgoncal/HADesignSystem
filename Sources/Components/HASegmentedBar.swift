@@ -13,6 +13,8 @@ public struct HASegmentedBar: View {
     private let description: String?
     private let showsLegend: Bool
     private let hiddenSegmentIDs: Set<String>
+    /// A tap on a segment of the bar: `bar-clickable`.
+    private let onSegmentTap: ((HABarSegment) -> Void)?
     private let onLegendTap: ((HABarSegment) -> Void)?
 
     /// - Parameters:
@@ -26,8 +28,10 @@ public struct HASegmentedBar: View {
         description: String? = nil,
         showsLegend: Bool = true,
         hiddenSegmentIDs: Set<String> = [],
-        onLegendTap: ((HABarSegment) -> Void)? = nil
+        onLegendTap: ((HABarSegment) -> Void)? = nil,
+        onSegmentTap: ((HABarSegment) -> Void)? = nil
     ) {
+        self.onSegmentTap = onSegmentTap
         self.segments = segments
         self.heading = heading
         self.description = description
@@ -65,6 +69,9 @@ public struct HASegmentedBar: View {
                         Rectangle()
                             .fill(segment.color)
                             .frame(width: total > 0 ? proxy.size.width * (segment.value / total) : 0)
+                            .contentShape(Rectangle())
+                            .onTapGesture { onSegmentTap?(segment) }
+                            .allowsHitTesting(onSegmentTap != nil)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

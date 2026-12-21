@@ -34,6 +34,7 @@ public struct HAHistoryTimeline: View {
     private let domain: ClosedRange<Date>?
     private let approximateTickCount: Int
     private let namesBelowBars: Bool
+    private let namesBesideBars: Bool
 
     @Environment(\.locale) private var locale
 
@@ -42,6 +43,10 @@ public struct HAHistoryTimeline: View {
     private static let axisMarkSpacing: CGFloat = 3
     private static let axisHeight: CGFloat = 22
     private static let labelledRowHeight: CGFloat = 64
+    /// The widest a name beside the bands gets on a narrow card: `maxInternalLabelWidth`.
+    private static let maximumSideNameWidth: CGFloat = 105
+    /// Between a name beside the bands and the bands: the axis label's `margin`.
+    private static let sideNameMargin: CGFloat = 5
 
     /// - Parameters:
     ///   - showsNames: Names each row over its band. A timeline of one entity under a heading
@@ -61,6 +66,9 @@ public struct HAHistoryTimeline: View {
     ///   - approximateTickCount: About how many round times the axis marks.
     ///   - namesBelowBars: Writes each row's name under its band, in a row 64 points tall, as the
     ///     frontend's history panel draws its timeline (`inside-labels`).
+    ///   - namesBesideBars: Writes each row's name before its band, cut to the width of the
+    ///     longest of them up to 105 points, as a history graph card draws its timeline (its
+    ///     `label_position: side`).
     public init(
         rows: [Row],
         rowHeight: CGFloat = 28,
@@ -74,9 +82,11 @@ public struct HAHistoryTimeline: View {
         isAxisLabelEmphasized: ((Date) -> Bool)? = nil,
         domain: ClosedRange<Date>? = nil,
         approximateTickCount: Int = 5,
-        namesBelowBars: Bool = false
+        namesBelowBars: Bool = false,
+        namesBesideBars: Bool = false
     ) {
         self.namesBelowBars = namesBelowBars
+        self.namesBesideBars = namesBesideBars
         self.domain = domain
         self.approximateTickCount = approximateTickCount
         self.rows = rows
@@ -124,14 +134,33 @@ public struct HAHistoryTimeline: View {
         totalDuration > 0 ? segment.duration / totalDuration : 0
     }
 
+    /// How wide the names beside the bands are: the longest of them, up to the most they get.
+    private var sideNameWidth: CGFloat? {
+        guard showsNames, namesBesideBars, !namesBelowBars else {
+            return nil
+        }
+        let font = UIFont.systemFont(ofSize: 12)
+        let widest = rows.map { ($0.name as NSString).size(withAttributes: [.font: font]).width }.max() ?? .zero
+        return Swift.min(ceil(widest), Self.maximumSideNameWidth)
+    }
+
     public var body: some View {
         VStack(alignment: .leading, spacing: namesBelowBars ? .zero : DesignSystem.Spaces.one) {
             ForEach(rows) { row in
                 VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
-                    if showsNames, !namesBelowBars {
+                    if showsNames, !namesBelowBars, !namesBesideBars {
                         Text(row.name)
                             .font(.system(size: 12))
                             .foregroundStyle(.secondary)
+                    }
+                    HStack(spacing: Self.sideNameMargin) {
+                    if let sideNameWidth {
+                        Text(row.name)
+                            .font(.system(size: 12))
+                            .foregroundStyle(Color(uiColor: .label))
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                            .frame(width: sideNameWidth, alignment: .trailing)
                     }
                     GeometryReader { proxy in
                         ZStack(alignment: .leading) {
@@ -166,6 +195,7 @@ public struct HAHistoryTimeline: View {
                     .frame(height: rowHeight)
                     .background(showsTrack ? Color.haDisabled.opacity(0.2) : Color.clear)
                     .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+                    }
                     if showsNames, namesBelowBars {
                         Text(row.name)
                             .font(.system(size: 12))
@@ -197,6 +227,7 @@ public struct HAHistoryTimeline: View {
                     }
                 }
                 .frame(height: Self.axisHeight)
+                .padding(.leading, sideNameWidth.map { $0 + Self.sideNameMargin } ?? .zero)
                 // The marks start where the bands end.
                 .padding(.top, -DesignSystem.Spaces.one)
                 .accessibilityHidden(true)
