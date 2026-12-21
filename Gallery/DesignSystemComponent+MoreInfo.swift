@@ -1000,6 +1000,38 @@ extension DesignSystemComponent {
                     )
                 },
             ]
+        case .moreInfoAlarmStatus:
+            [
+                .init("Triggered") {
+                    HAMoreInfoAlarmStatus(icon: .bellRingIcon, color: .red, label: "Triggered", isPulsing: false)
+                },
+            ]
+        case .moreInfoSiren:
+            [
+                .init("Tones, volume and duration") {
+                    HAMoreInfoSirenControls(
+                        tones: [
+                            HASelectOption(id: "fire", title: "Fire"),
+                            HASelectOption(id: "doorbell", title: "Doorbell"),
+                        ],
+                        tone: .constant("doorbell"),
+                        volume: .constant("80"),
+                        duration: .constant(""),
+                        onTurnOn: {},
+                        onTurnOff: {}
+                    )
+                },
+                .init("Volume only") {
+                    HAMoreInfoSirenControls(
+                        tones: [],
+                        tone: .constant(""),
+                        volume: .constant(""),
+                        duration: nil,
+                        onTurnOn: {},
+                        onTurnOff: {}
+                    )
+                },
+            ]
         case .moreInfoScript:
             [
                 .init("Idle, never ran") {

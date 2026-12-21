@@ -62,6 +62,12 @@ public struct HADesignSystemEnvironment {
         public var submit = "Submit"
         /// How `HACalendarCard` writes an event with no time of its own.
         public var allDay = "All day"
+        /// Accessibility label for `HACalendarMonthGrid`'s back arrow.
+        public var previousMonth = "Previous month"
+        /// Accessibility label for `HACalendarMonthGrid`'s forward arrow.
+        public var nextMonth = "Next month"
+        /// What `HACalendarMonthGrid` says of a day with something on it, after its date.
+        public var calendarDayHasEvents = "Has events"
         /// Expands `HADistributionCard`'s collapsed legend.
         public var showMore = "Show more"
         /// Collapses `HADistributionCard`'s legend again.
