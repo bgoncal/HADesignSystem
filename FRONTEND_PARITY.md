@@ -57,11 +57,13 @@ existing `HAProgressView`, which is already the `ha-spinner` equivalent and draw
 `ha-expansion-panel` did not become a new type: `CollapsibleView` already was it, and gained the
 `outlined`, `leftChevron` and `noCollapse` options it was missing.
 
-Also done: `progress/ha-progress-bar` and `ha-toast`, both in the platform's idiom rather than the
-web's. `HAProgressBar` draws the determinate bar and defers to `ProgressView`'s linear style when the
-length is unknown, since an indeterminate animation cannot be snapshotted; it is distinct from
-`HABar`, which is a *reading* rather than progress. `HAToast` is the surface only — when it appears
-and when it leaves belongs to whatever presents it, which is also what keeps it snapshottable.
+Also done: `progress/ha-progress-bar` and `ha-toast`. `HAProgressBar` draws the determinate bar and,
+when the length is unknown, sweeps an indicator half its width across the track as the web's
+`indeterminate` does (iOS has no linear style for unknown lengths: `ProgressView`'s draws an empty
+track). `\.haProgressBarFixedPhase` holds the sweep still, which is what keeps it snapshottable. It is
+distinct from `HABar`, which is a *reading* rather than progress. `HAToast` is the surface only — when
+it appears and when it leaves belongs to whatever presents it, which is also what keeps it
+snapshottable.
 
 `ha-tooltip` is **Native**: a tooltip is a popover on iOS, and `.popover` already is one. Nothing to
 add to the package.

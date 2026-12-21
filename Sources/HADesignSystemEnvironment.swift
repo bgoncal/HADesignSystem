@@ -36,6 +36,8 @@ public struct HADesignSystemEnvironment {
         public var tipPrefix = "Tip"
         /// Accessibility label for `HAAlertView`'s dismiss button.
         public var dismissAlert = "Dismiss alert"
+        /// Accessibility label for an `HAProgressBar` that is given none.
+        public var progress = "Progress"
         /// Accessibility label for `HAInputChip`'s remove button.
         public var removeChip = "Remove"
         /// Accessibility label for `HAEnergyPeriodSelector`'s back arrow.

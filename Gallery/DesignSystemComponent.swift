@@ -171,6 +171,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case logbookChain
     case logbookDetails
     case mapOverview
+    case listItemBase
+    case startupProgressStatus
+    case startupProgressList
     case input
     case select
     case haSwitch
@@ -400,6 +403,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .logbookChain: HALogbookChain.frontendComponentName
         case .logbookDetails: HALogbookDetails.frontendComponentName
         case .mapOverview: HAMapOverview.frontendComponentName
+        case .listItemBase: HAListItemBase<AnyView, AnyView, AnyView>.frontendComponentName
+        case .startupProgressStatus: HAStartupProgressStatus.frontendComponentName
+        case .startupProgressList: HAStartupProgressList<AnyView>.frontendComponentName
         case .input: HAInput<AnyView, AnyView>.frontendComponentName
         case .select: HASelect<String>.frontendComponentName
         case .haSwitch: HASwitchToggleStyle.frontendComponentName
@@ -627,6 +633,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .logbookChain: HALogbookChain.frontendComponentVersion
         case .logbookDetails: HALogbookDetails.frontendComponentVersion
         case .mapOverview: HAMapOverview.frontendComponentVersion
+        case .listItemBase: HAListItemBase<AnyView, AnyView, AnyView>.frontendComponentVersion
+        case .startupProgressStatus: HAStartupProgressStatus.frontendComponentVersion
+        case .startupProgressList: HAStartupProgressList<AnyView>.frontendComponentVersion
         case .input: HAInput<AnyView, AnyView>.frontendComponentVersion
         case .select: HASelect<String>.frontendComponentVersion
         case .haSwitch: HASwitchToggleStyle.frontendComponentVersion
@@ -855,6 +864,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .logbookChain: "Logbook Chain"
         case .logbookDetails: "Logbook Details"
         case .mapOverview: "Map Overview"
+        case .listItemBase: "List Item Base"
+        case .startupProgressStatus: "Startup Progress Status"
+        case .startupProgressList: "Startup Progress List"
         case .input: "Input"
         case .select: "Select"
         case .haSwitch: "Switch"
@@ -963,10 +975,10 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .listItemNavigation, .sectionPanel, .messageCard, .picture, .cardWash,
              .webFrameCard, .map, .mapCard, .calendarMonth, .calendarMonthGrid, .fullCalendar, .timerList,
              .dateCard, .pictureElements, .logbookList, .logbookChain,
-             .logbookDetails, .mapOverview:
+             .logbookDetails, .mapOverview, .listItemBase, .startupProgressList:
             .containers
         case .progressView, .fullScreenLoader, .pill, .bar, .progressRing, .progressBar,
-             .assistVoiceOrb, .statusLine:
+             .assistVoiceOrb, .statusLine, .startupProgressStatus:
             .indicators
         case .alert, .emptyState, .tip, .toast, .featurePlaceholder, .cardPlaceholder, .picturePlaceholder,
              .emptyStateCard:
@@ -2313,6 +2325,17 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                 .init("Full") { HAProgressBar(value: 1) },
                 .init("Above maximum, clamped") { HAProgressBar(value: 1.4) },
                 .init("Tinted") { HAProgressBar(value: 0.6, tint: .haSuccessColor) },
+                // The bar sweeps, so each variant pins where it is: otherwise the recorded image
+                // would depend on when the snapshot happened to be taken.
+                .init("Unknown length, entering") {
+                    HAProgressBar().environment(\.haProgressBarFixedPhase, 0.15)
+                },
+                .init("Unknown length, midway") {
+                    HAProgressBar().environment(\.haProgressBarFixedPhase, 0.375)
+                },
+                .init("Unknown length, leaving") {
+                    HAProgressBar().environment(\.haProgressBarFixedPhase, 0.6)
+                },
             ]
         case .labelBadge:
             [
@@ -4082,6 +4105,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .dateTimeInput, .colorInput, .colorTemperatureInput, .pickerList, .pickerField, .multiPickerField,
              .targetPicker, .iconPicker, .formExpandable:
             formVariants
+        case .listItemBase, .startupProgressStatus, .startupProgressList:
+            startupVariants
         case .assistVoiceOrb:
             // The orb animates, so every variant pins its timeline — otherwise the recorded image
             // would depend on when the snapshot happened to be taken.
