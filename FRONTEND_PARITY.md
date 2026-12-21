@@ -313,6 +313,16 @@ unreadable at phone width, so the month is dots and the titles are a list under 
 **Watch for a name already taken in `Shared`.** `HACalendarEvent` exists there, so the card's event
 type is `HACalendarCardEvent`.
 
+The dashboards' calendar card no longer uses `HACalendarCard`: it draws `HAFullCalendar`
+(`ha-full-calendar` as a narrow calendar card shows it: title and arrows, Today and the month, day and
+list views, dots and bars in the month, Add event under it). `HATodoListCard` grew the frontend's add
+field, section headings with their menus (`HATodoListSection`, `HATodoListRow`, `HATodoListAction`,
+`HATodoListAddField`); `HAErrorCard` the frontend's washed, borderless look; `HALabelBadge` a value or
+an icon in its ring (`ha-state-label-badge`). New with them: `HATimerList` (`ha-timer-list`, with
+`HATimerListItem` and `HATimerListLabels`), `HADateCard` (`hui-date-card`) and `HAPictureElements`
+with `HAPictureElementPlacement` (`hui-picture-elements-card`: elements placed by `left`/`top` and the
+anchor their `transform` gives).
+
 ### 11 — More-info dialogs ✅
 
 Every page under `More Info dialogs` on `design.home-assistant.io` has a view in `Sources/MoreInfo`:

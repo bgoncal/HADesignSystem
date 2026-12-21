@@ -159,6 +159,10 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case webFrameCard
     case map
     case calendarMonth
+    case fullCalendar
+    case timerList
+    case dateCard
+    case pictureElements
     case dateRangeNav
     case filterPaneChip
     case logbookList
@@ -364,6 +368,10 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .webFrameCard: HAWebFrameCard<AnyView>.frontendComponentName
         case .map: "ha-map"
         case .calendarMonth: HACalendarMonthView.frontendComponentName
+        case .fullCalendar: HAFullCalendar.frontendComponentName
+        case .timerList: HATimerList.frontendComponentName
+        case .dateCard: HADateCard.frontendComponentName
+        case .pictureElements: HAPictureElements<AnyView, AnyView>.frontendComponentName
         case .dateRangeNav: HADateRangeNav.frontendComponentName
         case .filterPaneChip: HAFilterPaneChip.frontendComponentName
         case .logbookList: HALogbookList.frontendComponentName
@@ -567,6 +575,10 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .webFrameCard: HAWebFrameCard<AnyView>.frontendComponentVersion
         case .map: "2026-11-25"
         case .calendarMonth: HACalendarMonthView.frontendComponentVersion
+        case .fullCalendar: HAFullCalendar.frontendComponentVersion
+        case .timerList: HATimerList.frontendComponentVersion
+        case .dateCard: HADateCard.frontendComponentVersion
+        case .pictureElements: HAPictureElements<AnyView, AnyView>.frontendComponentVersion
         case .dateRangeNav: HADateRangeNav.frontendComponentVersion
         case .filterPaneChip: HAFilterPaneChip.frontendComponentVersion
         case .logbookList: HALogbookList.frontendComponentVersion
@@ -771,6 +783,10 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .webFrameCard: "Web Frame Card"
         case .map: "Map"
         case .calendarMonth: "Calendar Month"
+        case .fullCalendar: "Full Calendar"
+        case .timerList: "Timer List"
+        case .dateCard: "Date Card"
+        case .pictureElements: "Picture Elements Card"
         case .dateRangeNav: "Date Range Nav"
         case .filterPaneChip: "Filter Pane Chip"
         case .logbookList: "Logbook List"
@@ -860,7 +876,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .distributionCard, .groupedList, .listItemValue, .listItemButton, .listItemSwitch,
              .pictureEntityCard, .analogClockCard, .cardTitleBar, .entitiesSectionRow, .groupedListNote,
              .listItemNavigation, .sectionPanel, .messageCard, .picture, .cardWash,
-             .webFrameCard, .map, .calendarMonth, .logbookList, .logbookChain,
+             .webFrameCard, .map, .calendarMonth, .fullCalendar, .timerList, .dateCard, .pictureElements, .logbookList,
+             .logbookChain,
              .logbookDetails, .mapOverview:
             .containers
         case .progressView, .fullScreenLoader, .pill, .bar, .progressRing, .progressBar,
@@ -1877,6 +1894,47 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                 .init("Completed hidden") {
                     HATodoListCard(items: DesignSystemComponent.sampleTodoItems, hidesCompleted: true)
                 },
+                .init("Add field and sections") {
+                    HATodoListCard(
+                        title: "Shopping",
+                        addField: HATodoListAddField(placeholder: "Add item", text: .constant("")) {},
+                        sections: [
+                            HATodoListSection(id: "unchecked", title: "Active", rows: [
+                                HATodoListRow(id: "1", summary: "Buy milk", due: "Today", onToggle: {}),
+                                HATodoListRow(
+                                    id: "2",
+                                    summary: "Change the filter",
+                                    description: "Under the sink",
+                                    due: "2 days ago",
+                                    isOverdue: true,
+                                    onToggle: {}
+                                ),
+                            ], actions: [HATodoListAction(id: "reorder", title: "Reorder items", icon: .sortIcon) {}]),
+                            HATodoListSection(
+                                id: "checked",
+                                title: "Completed",
+                                rows: [HATodoListRow(
+                                    id: "3",
+                                    summary: "Water the plants",
+                                    isCompleted: true,
+                                    onToggle: {}
+                                )],
+                                actions: [HATodoListAction(
+                                    id: "clear",
+                                    title: "Clear items",
+                                    icon: .deleteSweepIcon,
+                                    isDestructive: true
+                                ) {}]
+                            ),
+                        ]
+                    )
+                },
+                .init("Nothing to do") {
+                    HATodoListCard(
+                        sections: [HATodoListSection(id: "unchecked", title: "Active", rows: [])],
+                        emptyText: "No unchecked items"
+                    )
+                },
             ]
         case .todoItemRow:
             [
@@ -2115,6 +2173,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                 .init("Truncating label") {
                     HALabelBadge(label: "Big label that truncates", description: "Description", color: .haWarningColor)
                 },
+                .init("Value") { HALabelBadge(label: "°C", description: "Kitchen", value: "21.5", color: .haPrimary) },
+                .init("Icon") { HALabelBadge(label: "Home", description: "Anne", icon: .accountIcon) },
             ]
         case .hsColorPicker:
             [
@@ -2909,6 +2969,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                 .init("Warning") {
                     HAErrorCard(title: "Configuration warning", severity: .warning)
                 },
+                .init("Without the title") {
+                    HAErrorCard(title: "Configuration error", showsTitle: false)
+                },
             ]
         case .sensorCard:
             [
@@ -3490,6 +3553,101 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                     )
                 },
             ]
+        case .pictureElements:
+            [
+                .init("Placed by share and by points") {
+                    HAPictureElements(title: "Ground floor", aspectRatio: 16 / 9) {
+                        LinearGradient(
+                            colors: [
+                                FrontendColors.color1.color.opacity(0.4),
+                                FrontendColors.color2.color.opacity(0.4),
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    } elements: {
+                        MaterialDesignIconsImage(icon: .lightbulbIcon, size: 24)
+                            .foregroundStyle(Color.haPrimary)
+                            .haPictureElementPlacement(.init(left: .fraction(0.25), top: .fraction(0.3)))
+                        HALabelBadge(label: "°C", description: "Kitchen", value: "21.5", color: .haPrimary)
+                            .haPictureElementPlacement(.init(left: .fraction(0.7), top: .fraction(0.55)))
+                        Text(verbatim: "Top left")
+                            .padding(DesignSystem.Spaces.one)
+                            .haPictureElementPlacement(.init(left: .points(0), top: .points(0), anchor: .topLeading))
+                    }
+                },
+            ]
+        case .dateCard:
+            [
+                .init("Small") { HADateCard(text: "Wednesday, December 16") },
+                .init("Medium with a title") {
+                    HADateCard(title: "Today", text: "Wednesday, December 16", size: .medium)
+                },
+                .init("Large on two lines") {
+                    HADateCard(title: "Today", text: "Wednesday\nDecember 16", size: .large)
+                },
+                .init("No background") { HADateCard(text: "16/12/2026", hasBackground: false) },
+            ]
+        case .timerList:
+            [
+                .init("Finished, running and paused") {
+                    HATimerList(
+                        items: [
+                            HATimerListItem(
+                                id: "eggs",
+                                remaining: "0:00",
+                                name: "Eggs (finished)",
+                                fraction: 0,
+                                state: .finished,
+                                onClose: {}
+                            ),
+                            HATimerListItem(
+                                id: "pasta",
+                                remaining: "9:53",
+                                name: "Pasta",
+                                fraction: 0.82,
+                                state: .running,
+                                onAddMinute: {},
+                                onTogglePause: {},
+                                onClose: {}
+                            ),
+                            HATimerListItem(
+                                id: "bread",
+                                remaining: "1:02:05",
+                                name: "Bread (paused)",
+                                fraction: 0.5,
+                                state: .paused,
+                                onAddMinute: {},
+                                onTogglePause: {},
+                                onClose: {}
+                            ),
+                        ],
+                        emptyText: "No active timers",
+                        onCreate: {}
+                    )
+                },
+                .init("No timers") {
+                    HATimerList(items: [], emptyText: "No active timers", onCreate: {})
+                },
+            ]
+        case .fullCalendar:
+            HAFullCalendarView.allCases.map { view in
+                .init(view.rawValue) {
+                    HACard {
+                        HAFullCalendar(
+                            view: .constant(view),
+                            date: .constant(DesignSystemComponent.sampleCalendarNow),
+                            events: DesignSystemComponent.sampleFullCalendarEvents,
+                            calendar: DesignSystemComponent.sampleCalendar,
+                            locale: Locale(identifier: "en_US"),
+                            now: DesignSystemComponent.sampleCalendarNow,
+                            onEvent: { _ in },
+                            onAdd: view == .dayGridMonth ? {} : nil
+                        )
+                        .padding(DesignSystem.Spaces.one)
+                    }
+                }
+            }
         case .map:
             [
                 .init("A zone and a person") {
@@ -3705,6 +3863,49 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
 
     /// Hourly readings from 2026-08-29 00:00 UTC, pinned so the charts draw the same way each run.
     private static let sampleChartStart = Date(timeIntervalSince1970: 1_787_961_600)
+
+    /// Wednesday 16 December 2026, noon UTC: the day a calendar in the gallery is drawn on.
+    static let sampleCalendarNow = Date(timeIntervalSince1970: 1_797_422_400)
+
+    static let sampleCalendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC") ?? .gmt
+        calendar.firstWeekday = 2
+        return calendar
+    }()
+
+    static let sampleFullCalendarEvents = [
+        HACalendarCardEvent(
+            id: "dentist",
+            title: "Dentist",
+            start: sampleCalendarNow.addingTimeInterval(-3 * 3600),
+            end: sampleCalendarNow.addingTimeInterval(-2 * 3600),
+            color: FrontendColors.color1.color
+        ),
+        HACalendarCardEvent(
+            id: "bins",
+            title: "Bins out",
+            start: sampleCalendar.startOfDay(for: sampleCalendarNow),
+            end: sampleCalendar.startOfDay(for: sampleCalendarNow).addingTimeInterval(86400),
+            color: FrontendColors.color2.color,
+            isAllDay: true
+        ),
+        HACalendarCardEvent(
+            id: "football",
+            title: "Football",
+            start: sampleCalendarNow.addingTimeInterval(2 * 86400 + 6 * 3600),
+            end: sampleCalendarNow.addingTimeInterval(2 * 86400 + 8 * 3600),
+            color: FrontendColors.color3.color
+        ),
+        HACalendarCardEvent(
+            id: "holiday",
+            title: "Holiday",
+            start: sampleCalendar.startOfDay(for: sampleCalendarNow.addingTimeInterval(5 * 86400)),
+            end: sampleCalendar.startOfDay(for: sampleCalendarNow.addingTimeInterval(9 * 86400)),
+            color: FrontendColors.color4.color,
+            isAllDay: true
+        ),
+    ]
 
     private static func samplePoints(_ values: [Double]) -> [HAChartSeries.Point] {
         values.enumerated().map { index, value in

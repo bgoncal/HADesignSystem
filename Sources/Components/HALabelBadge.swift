@@ -1,4 +1,5 @@
 #if !os(watchOS)
+import HAIconicKit
 import SwiftUI
 
 /// A coloured ring — optionally filled with a picture — with a pill label straddling its lower edge
@@ -10,6 +11,8 @@ public struct HALabelBadge: View {
     private let label: String?
     private let description: String?
     private let image: Image?
+    private let value: String?
+    private let icon: MaterialDesignIcons?
     private let color: Color
 
     /// - Parameter image: Fills the ring. The package fetches nothing, so the caller hands in a
@@ -18,11 +21,15 @@ public struct HALabelBadge: View {
         label: String? = nil,
         description: String? = nil,
         image: Image? = nil,
+        value: String? = nil,
+        icon: MaterialDesignIcons? = nil,
         color: Color = .haSuccessColor
     ) {
         self.label = label
         self.description = description
         self.image = image
+        self.value = value
+        self.icon = icon
         self.color = color
     }
 
@@ -43,6 +50,15 @@ public struct HALabelBadge: View {
                                 .scaledToFill()
                                 .clipShape(Circle())
                                 .padding(2)
+                        } else if let value {
+                            // `.value`: what the badge reads, shrunk to fit inside the ring.
+                            Text(value)
+                                .font(.system(size: 18, weight: .medium))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.4)
+                                .padding(.horizontal, DesignSystem.Spaces.one)
+                        } else if let icon {
+                            MaterialDesignIconsImage(icon: icon, size: 28)
                         }
                     }
                     .frame(width: Self.size, height: Self.size)
@@ -81,6 +97,8 @@ public struct HALabelBadge: View {
         HALabelBadge(label: "Label", description: "Description")
         HALabelBadge(description: "Description", color: .haPrimary)
         HALabelBadge(label: "Big label that truncates", description: "Description", color: .haWarningColor)
+        HALabelBadge(label: "°C", description: "Kitchen", value: "21.5", color: .haPrimary)
+        HALabelBadge(label: "Home", description: "Anne", icon: .accountIcon)
     }
     .padding()
 }
