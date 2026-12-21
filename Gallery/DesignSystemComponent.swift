@@ -211,6 +211,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case moreInfoSettingsButtons
     case moreInfoSiren
     case moreInfoAlarmStatus
+    case moreInfoCalendar
 
     /// The `home-assistant/frontend` element this component is the counterpart of, or `nil` when it
     /// has none and is the app's own.
@@ -419,6 +420,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoSettingsButtons: HAMoreInfoSettingsButtons.frontendComponentName
         case .moreInfoSiren: HAMoreInfoSirenControls.frontendComponentName
         case .moreInfoAlarmStatus: HAMoreInfoAlarmStatus.frontendComponentName
+        case .moreInfoCalendar: HAMoreInfoCalendar.frontendComponentName
         }
     }
 
@@ -625,6 +627,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoSettingsButtons: HAMoreInfoSettingsButtons.frontendComponentVersion
         case .moreInfoSiren: HAMoreInfoSirenControls.frontendComponentVersion
         case .moreInfoAlarmStatus: HAMoreInfoAlarmStatus.frontendComponentVersion
+        case .moreInfoCalendar: HAMoreInfoCalendar.frontendComponentVersion
         }
     }
 
@@ -832,6 +835,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoSettingsButtons: "Settings Buttons"
         case .moreInfoSiren: "Siren Controls"
         case .moreInfoAlarmStatus: "Alarm Status"
+        case .moreInfoCalendar: "Calendar"
         }
     }
 
@@ -846,7 +850,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .moreInfoMediaPlayer, .moreInfoNumber, .moreInfoText, .moreInfoTimer, .moreInfoUpdate,
              .moreInfoAutomation, .moreInfoCounter, .moreInfoPerson, .moreInfoSun, .moreInfoScript, .moreInfoLogbook,
              .moreInfoVacuumCleanAreas, .moreInfoSettingsButtons, .moreInfoSiren,
-             .moreInfoAlarmStatus:
+             .moreInfoAlarmStatus, .moreInfoCalendar:
             .moreInfo
         case .controlSelectMenu, .outlinedIconButton, .entityToggle, .lockOpenDoorButton:
             .controls
@@ -3730,7 +3734,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .moreInfoMediaPlayer, .moreInfoNumber, .moreInfoText, .moreInfoTimer, .moreInfoUpdate,
              .moreInfoAutomation, .moreInfoCounter, .moreInfoPerson, .moreInfoSun, .moreInfoScript, .moreInfoLogbook,
              .moreInfoVacuumCleanAreas, .moreInfoSettingsButtons, .moreInfoSiren,
-             .moreInfoAlarmStatus:
+             .moreInfoAlarmStatus, .moreInfoCalendar:
             moreInfoVariants
         case .assistVoiceOrb:
             // The orb animates, so every variant pins its timeline — otherwise the recorded image
