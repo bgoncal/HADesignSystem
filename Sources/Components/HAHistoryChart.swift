@@ -177,12 +177,17 @@ public struct HAHistoryChart: View {
                 }
             }
             .chartYAxis {
-                AxisMarks(position: .leading, values: valueAxis.marks) { _ in
+                AxisMarks(position: .leading, values: valueAxis.marks) { value in
                     AxisGridLine(stroke: StrokeStyle(lineWidth: 1))
                         .foregroundStyle(Self.gridLine)
-                    AxisValueLabel()
-                        .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .label))
+                    AxisValueLabel {
+                        // As many decimals as the step needs, never a power of ten written out.
+                        if let number = value.as(Double.self) {
+                            Text(number.formatted(.number.precision(.fractionLength(valueAxis.fractionDigits))))
+                        }
+                    }
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color(uiColor: .label))
                 }
             }
             .chartXAxis {

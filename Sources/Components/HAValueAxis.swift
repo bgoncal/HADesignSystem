@@ -15,10 +15,23 @@ public struct HAValueAxis: Equatable {
     /// bounds, and ``step`` is not used.
     public private(set) var isLogarithmic = false
 
+    /// How many decimals the axis's marks need to be told apart: none for whole steps, up to four.
+    public var fractionDigits: Int {
+        guard !isLogarithmic, step > 0, step < 1 else {
+            return 0
+        }
+        return Swift.min(4, Int((-log10(step)).rounded(.up)))
+    }
+
     /// - Parameter values: The readings the axis has to hold.
     public init(values: [Double], approximateSteps: Int = 5) {
         var low = values.min() ?? 0
         var high = values.max() ?? 1
+        // Readings that differ only in their last digits are a flat line too: an axis that tight
+        // would count in steps too small to write.
+        if high - low <= Swift.max(abs(low), abs(high)) * 1e-6 {
+            high = low
+        }
         if low == high {
             if low == 0 {
                 high = 1

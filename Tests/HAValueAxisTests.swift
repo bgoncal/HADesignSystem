@@ -43,4 +43,18 @@ struct HAValueAxisTests {
         #expect(axis.marks.contains(10))
         #expect(axis.marks.contains(1000))
     }
+
+    /// Readings apart only in their last digits draw as a flat line, not an axis of tiny steps.
+    @Test func nearlyFlatReadingsAreAFlatLine() {
+        let axis = HAValueAxis(values: [15.6, 15.600000001])
+        #expect(axis.lowerBound < 15.6 && axis.upperBound > 15.6)
+        #expect(axis.step >= 1)
+    }
+
+    /// The marks are written with as many decimals as the step needs.
+    @Test func marksHaveTheDecimalsTheirStepNeeds() {
+        #expect(HAValueAxis(values: [0, 100]).fractionDigits == 0)
+        #expect(HAValueAxis(values: [15.6, 16.1]).fractionDigits == 1)
+        #expect(HAValueAxis(values: [15.60, 15.62]).fractionDigits >= 2)
+    }
 }
