@@ -9,16 +9,18 @@ import SwiftUI
 public struct HAProgressBar: View {
     private let value: Double?
     private let tint: Color
+    private let height: CGFloat
 
-    /// - Parameter value: The fraction complete, `0...1`. Pass `nil` when the length is unknown; the
-    ///   bar then defers to the platform's indeterminate style rather than animating its own, since
-    ///   a continuous animation cannot be captured the same way twice.
-    public init(value: Double? = nil, tint: Color = .haPrimary) {
+    /// - Parameters:
+    ///   - value: The fraction complete, `0...1`. Pass `nil` when the length is unknown; the bar
+    ///     then defers to the platform's indeterminate style rather than animating its own, since a
+    ///     continuous animation cannot be captured the same way twice.
+    ///   - height: `--ha-progress-bar-track-height`.
+    public init(value: Double? = nil, tint: Color = .haPrimary, height: CGFloat = 12) {
         self.value = value
         self.tint = tint
+        self.height = height
     }
-
-    private static let height: CGFloat = 12
 
     public var body: some View {
         if let value {
@@ -30,7 +32,7 @@ public struct HAProgressBar: View {
                         .frame(width: proxy.size.width * Swift.min(Swift.max(value, 0), 1))
                 }
             }
-            .frame(height: Self.height)
+            .frame(height: height)
             .accessibilityElement()
             .accessibilityValue(
                 Text(Swift.min(Swift.max(value, 0), 1), format: .percent.precision(.fractionLength(0)))

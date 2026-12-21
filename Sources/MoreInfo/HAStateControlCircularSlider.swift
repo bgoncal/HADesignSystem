@@ -36,6 +36,7 @@ public struct HAStateControlCircularSlider: View {
     private let unit: String
     private let unitPosition: HABigNumber.UnitPosition
     private let fractionLength: Int
+    private let primaryValue: Double?
     private let diameter: CGFloat
     @Binding private var low: Double
     @Binding private var high: Double
@@ -48,6 +49,8 @@ public struct HAStateControlCircularSlider: View {
     ///   - labelColor: The action's colour, which also tints the glow. `nil` when idle.
     ///   - secondary: The line under the number, such as the room's reading.
     ///   - fractionLength: Decimals in the big number, from the entity's step.
+    ///   - primaryValue: The big number in place of the target, which the buttons and the ring still
+    ///     set: the room's reading, for the frontend's `show_current_as_primary`.
     public init(
         value: Binding<Double>,
         scale: HACircularSliderScale,
@@ -63,10 +66,12 @@ public struct HAStateControlCircularSlider: View {
         unit: String,
         unitPosition: HABigNumber.UnitPosition = .top,
         fractionLength: Int = 0,
+        primaryValue: Double? = nil,
         diameter: CGFloat = DesignSystem.StateControl.dialDiameter
     ) {
         _low = value
         _high = value
+        self.primaryValue = primaryValue
         self.target = .single(mode: mode)
         self.scale = scale
         self.current = current
@@ -105,6 +110,7 @@ public struct HAStateControlCircularSlider: View {
     ) {
         _low = low
         _high = high
+        self.primaryValue = nil
         self.target = .dual
         self.scale = scale
         self.current = current
@@ -140,6 +146,7 @@ public struct HAStateControlCircularSlider: View {
     ) {
         _low = .constant(scale.min)
         _high = .constant(scale.max)
+        self.primaryValue = nil
         self.target = .none
         self.scale = scale
         self.current = current
@@ -265,7 +272,7 @@ public struct HAStateControlCircularSlider: View {
         switch target {
         case .single:
             HABigNumber(
-                value: scale.stepped(low),
+                value: primaryValue ?? scale.stepped(low),
                 unit: unit,
                 unitPosition: unitPosition,
                 fractionLength: fractionLength,
