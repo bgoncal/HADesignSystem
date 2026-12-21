@@ -29,22 +29,22 @@ public struct HAPictureElements<Picture: View, Elements: View>: View {
         HACard(header: title) {
             Group {
                 if let aspectRatio {
-                    Color.clear
-                        .aspectRatio(aspectRatio, contentMode: .fit)
-                        .overlay {
-                            picture
-                        }
-                        .clipped()
+                    // The picture fills a box of the card's width and the ratio's height, which the
+                    // elements are placed in.
+                    HAPictureElementsBox(aspectRatio: aspectRatio) {
+                        picture
+                    }
                 } else {
                     picture
+                        .frame(maxWidth: .infinity)
                 }
             }
-            .frame(maxWidth: .infinity)
             .overlay {
                 HAPictureElementsLayout {
                     elements
                 }
             }
+            .clipped()
         }
     }
 }
