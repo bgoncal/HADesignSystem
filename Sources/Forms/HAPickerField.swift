@@ -1,0 +1,166 @@
+#if !os(watchOS)
+import SwiftUI
+
+/// A field that holds one thing picked from a list: the box of the frontend's forms with the
+/// thing's icon, its name under the field's label and what is said about it, a button that clears
+/// it and an arrow. Tapping it opens the list, searchable, under the system's bar. The SwiftUI
+/// counterpart of the frontend's `ha-picker-field` and the `ha-generic-picker` it opens.
+public struct HAPickerField: View {
+    @State private var isPicking = false
+    private let label: String
+    private let value: String?
+    private let items: [HAPickerItem]
+    private let helper: String?
+    private let placeholder: String?
+    private let unknownItemText: String?
+    private let allowsCustomValue: Bool
+    private let isRequired: Bool
+    private let isDisabled: Bool
+    private let onChange: (String?) -> Void
+
+    /// - Parameters:
+    ///   - value: The id of the thing picked. One the items do not hold is shown as it is, with
+    ///     `unknownItemText` under it.
+    ///   - allowsCustomValue: Takes what is typed in the list's search as a value of its own.
+    ///   - onChange: Called with the id picked, or `nil` once cleared.
+    public init(
+        label: String,
+        value: String?,
+        items: [HAPickerItem],
+        helper: String? = nil,
+        placeholder: String? = nil,
+        unknownItemText: String? = nil,
+        allowsCustomValue: Bool = false,
+        isRequired: Bool = false,
+        isDisabled: Bool = false,
+        onChange: @escaping (String?) -> Void
+    ) {
+        self.label = label
+        self.value = value
+        self.items = items
+        self.helper = helper
+        self.placeholder = placeholder
+        self.unknownItemText = unknownItemText
+        self.allowsCustomValue = allowsCustomValue
+        self.isRequired = isRequired
+        self.isDisabled = isDisabled
+        self.onChange = onChange
+    }
+
+    private var picked: HAPickerItem? {
+        guard let value, !value.isEmpty else {
+            return nil
+        }
+        return items.first { $0.id == value } ?? HAPickerItem(
+            id: value,
+            primary: value,
+            secondary: allowsCustomValue ? nil : unknownItemText
+        )
+    }
+
+    public var body: some View {
+        let picked = picked
+        VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
+            HAFormFieldBox(isFocused: isPicking) {
+                HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
+                    if let icon = picked?.icon {
+                        MaterialDesignIconsImage(icon: icon, size: 24)
+                            .foregroundStyle(Color.haOnNeutralQuiet)
+                    }
+                    VStack(alignment: .leading, spacing: 1) {
+                        if let picked {
+                            Text(isRequired ? "\(label) *" : label)
+                                .font(.system(size: HAFormFieldMetrics.labelFontSize))
+                                .foregroundStyle(Color.haOnNeutralQuiet)
+                            Text(picked.primary)
+                                .font(.system(size: HAFormFieldMetrics.valueFontSize))
+                                .foregroundStyle(Color(uiColor: .label))
+                            if let secondary = picked.secondary, !secondary.isEmpty {
+                                Text(secondary)
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            }
+                        } else {
+                            Text((placeholder ?? label) + (isRequired ? " *" : ""))
+                                .font(.system(size: HAFormFieldMetrics.valueFontSize))
+                                .foregroundStyle(Color.haOnNeutralQuiet)
+                        }
+                    }
+                    .lineLimit(1)
+                    Spacer(minLength: .zero)
+                    if picked != nil, !isRequired, !isDisabled {
+                        Button {
+                            onChange(nil)
+                        } label: {
+                            MaterialDesignIconsImage(icon: .closeIcon, size: 20)
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(Color.haOnNeutralQuiet)
+                        .accessibilityLabel(HADesignSystemEnvironment.current.strings.clearValue)
+                    }
+                    MaterialDesignIconsImage(icon: .menuDownIcon, size: 24)
+                        .foregroundStyle(Color.haOnNeutralQuiet)
+                }
+            }
+            .contentShape(Rectangle())
+            .onTapGesture {
+                guard !isDisabled else { return }
+                isPicking = true
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(label)
+            .accessibilityValue(picked?.primary ?? "")
+            .accessibilityAddTraits(.isButton)
+            .opacity(isDisabled ? 0.5 : 1)
+            if let helper {
+                HAInputHelperText(helper)
+            }
+        }
+        .sheet(isPresented: $isPicking) {
+            NavigationStack {
+                HAPickerList(
+                    items: items,
+                    selected: value.map { [$0] } ?? [],
+                    allowsCustomValue: allowsCustomValue,
+                    onPick: { id in
+                        onChange(id)
+                        isPicking = false
+                    }
+                )
+                .navigationTitle(label)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(HADesignSystemEnvironment.current.strings.done) {
+                            isPicking = false
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    VStack(spacing: DesignSystem.Spaces.two) {
+        HAPickerField(
+            label: "Entity",
+            value: "light.kitchen",
+            items: [HAPickerItem(
+                id: "light.kitchen",
+                primary: "Kitchen",
+                secondary: "Ceiling light",
+                icon: .lightbulbIcon
+            )],
+            onChange: { _ in }
+        )
+        HAPickerField(label: "Area", value: nil, items: [], helper: "Where the device is.", onChange: { _ in })
+    }
+    .padding()
+}
+
+extension HAPickerField: FrontendComponent {
+    public static var frontendComponentName: String { "ha-picker-field" }
+    public static var frontendComponentVersion: String { "2026-11-25" }
+}
+#endif

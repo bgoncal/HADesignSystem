@@ -217,6 +217,21 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case moreInfoSiren
     case moreInfoAlarmStatus
     case moreInfoCalendar
+    case textArea
+    case inputHelperText
+    case switchField
+    case radioGroup
+    case checkboxList
+    case numberInput
+    case dateTimeInput
+    case colorInput
+    case colorTemperatureInput
+    case pickerList
+    case pickerField
+    case multiPickerField
+    case targetPicker
+    case iconPicker
+    case formExpandable
 
     /// The `home-assistant/frontend` element this component is the counterpart of, or `nil` when it
     /// has none and is the app's own.
@@ -431,6 +446,21 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoSiren: HAMoreInfoSirenControls.frontendComponentName
         case .moreInfoAlarmStatus: HAMoreInfoAlarmStatus.frontendComponentName
         case .moreInfoCalendar: HAMoreInfoCalendar.frontendComponentName
+        case .textArea: HATextArea.frontendComponentName
+        case .inputHelperText: HAInputHelperText.frontendComponentName
+        case .switchField: HASwitchField.frontendComponentName
+        case .radioGroup: HARadioGroup<String>.frontendComponentName
+        case .checkboxList: HACheckboxList<String>.frontendComponentName
+        case .numberInput: HANumberInput.frontendComponentName
+        case .dateTimeInput: HADateTimeInput.frontendComponentName
+        case .colorInput: HAColorInput.frontendComponentName
+        case .colorTemperatureInput: HAColorTemperatureInput.frontendComponentName
+        case .pickerList: HAPickerList.frontendComponentName
+        case .pickerField: HAPickerField.frontendComponentName
+        case .multiPickerField: HAMultiPickerField.frontendComponentName
+        case .targetPicker: HATargetPicker.frontendComponentName
+        case .iconPicker: HAIconPicker.frontendComponentName
+        case .formExpandable: HAFormExpandable<AnyView>.frontendComponentName
         }
     }
 
@@ -643,6 +673,21 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoSiren: HAMoreInfoSirenControls.frontendComponentVersion
         case .moreInfoAlarmStatus: HAMoreInfoAlarmStatus.frontendComponentVersion
         case .moreInfoCalendar: HAMoreInfoCalendar.frontendComponentVersion
+        case .textArea: HATextArea.frontendComponentVersion
+        case .inputHelperText: HAInputHelperText.frontendComponentVersion
+        case .switchField: HASwitchField.frontendComponentVersion
+        case .radioGroup: HARadioGroup<String>.frontendComponentVersion
+        case .checkboxList: HACheckboxList<String>.frontendComponentVersion
+        case .numberInput: HANumberInput.frontendComponentVersion
+        case .dateTimeInput: HADateTimeInput.frontendComponentVersion
+        case .colorInput: HAColorInput.frontendComponentVersion
+        case .colorTemperatureInput: HAColorTemperatureInput.frontendComponentVersion
+        case .pickerList: HAPickerList.frontendComponentVersion
+        case .pickerField: HAPickerField.frontendComponentVersion
+        case .multiPickerField: HAMultiPickerField.frontendComponentVersion
+        case .targetPicker: HATargetPicker.frontendComponentVersion
+        case .iconPicker: HAIconPicker.frontendComponentVersion
+        case .formExpandable: HAFormExpandable<AnyView>.frontendComponentVersion
         }
     }
 
@@ -856,6 +901,21 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoSiren: "Siren Controls"
         case .moreInfoAlarmStatus: "Alarm Status"
         case .moreInfoCalendar: "Calendar"
+        case .textArea: "Text Area"
+        case .inputHelperText: "Input Helper Text"
+        case .switchField: "Switch Field"
+        case .radioGroup: "Radio Group"
+        case .checkboxList: "Checkbox List"
+        case .numberInput: "Number Input"
+        case .dateTimeInput: "Date Time Input"
+        case .colorInput: "Color Input"
+        case .colorTemperatureInput: "Color Temperature Input"
+        case .pickerList: "Picker List"
+        case .pickerField: "Picker Field"
+        case .multiPickerField: "Multi Picker Field"
+        case .targetPicker: "Target Picker"
+        case .iconPicker: "Icon Picker"
+        case .formExpandable: "Form Expandable"
         }
     }
 
@@ -883,7 +943,11 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .controlCircularSlider, .hsColorPicker, .haSwitch:
             .controls
         case .textField, .selectBox, .formField, .baseTimeInput, .timeInput, .durationInput,
-             .dateInput, .qrScanner, .input, .select:
+             .dateInput, .qrScanner, .input, .select,
+             .textArea, .inputHelperText, .switchField, .radioGroup, .checkboxList, .numberInput, .dateTimeInput,
+             .colorInput,
+             .colorTemperatureInput, .pickerList, .pickerField, .multiPickerField, .targetPicker, .iconPicker,
+             .formExpandable:
             .inputs
         case .card, .floatingPanel, .sectionTitle, .settingsRow, .faded, .collapsible,
              .haCard, .tileCard, .entityCard, .buttonCard, .glanceCard, .gaugeCard, .markdownCard,
@@ -1776,13 +1840,13 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                     HADashboardGrid(columns: 12) {
                         HAButtonCard(name: "Bed light", icon: .lightbulbOffIcon, state: "Off") {}
                             .environment(\.haCardFillsHeight, true)
-                .haDashboardGridCell(columns: 4, rows: 2)
+                            .haDashboardGridCell(columns: 4, rows: 2)
                         HAButtonCard(name: "Movie", icon: .movieOpenIcon) {}
                             .environment(\.haCardFillsHeight, true)
-                .haDashboardGridCell(columns: 4, rows: 2)
+                            .haDashboardGridCell(columns: 4, rows: 2)
                         HAButtonCard(icon: .lockIcon, color: .haSuccessColor) {}
                             .environment(\.haCardFillsHeight, true)
-                .haDashboardGridCell(columns: 3, rows: 1)
+                            .haDashboardGridCell(columns: 3, rows: 1)
                     }
                 },
             ]
@@ -3682,7 +3746,13 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                                     isZone: true,
                                     color: .orange
                                 ),
-                                HAMapPlace(id: "person.anne", name: "Anne", label: "A", latitude: 52.37, longitude: 4.895),
+                                HAMapPlace(
+                                    id: "person.anne",
+                                    name: "Anne",
+                                    label: "A",
+                                    latitude: 52.37,
+                                    longitude: 4.895
+                                ),
                             ],
                             heightOverWidth: 9 / 16
                         )
@@ -3905,6 +3975,13 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                         MaterialDesignIconsImage(icon: .contentCopyIcon, size: 24)
                     }
                 },
+                .init("Password") { HAInput(label: "Password", text: .constant("secret"), type: .password) },
+                .init("Number with a unit") {
+                    HAInput(label: "Scan interval", text: .constant("30"), suffix: "s", type: .number)
+                },
+                .init("Disabled") {
+                    HAInput(label: "Host", text: .constant("192.168.1.20"), type: .url, isDisabled: true)
+                },
             ]
         case .select:
             [
@@ -4001,6 +4078,10 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .moreInfoVacuumCleanAreas, .moreInfoSettingsButtons, .moreInfoSiren,
              .moreInfoAlarmStatus, .moreInfoCalendar:
             moreInfoVariants
+        case .textArea, .inputHelperText, .switchField, .radioGroup, .checkboxList, .numberInput,
+             .dateTimeInput, .colorInput, .colorTemperatureInput, .pickerList, .pickerField, .multiPickerField,
+             .targetPicker, .iconPicker, .formExpandable:
+            formVariants
         case .assistVoiceOrb:
             // The orb animates, so every variant pins its timeline — otherwise the recorded image
             // would depend on when the snapshot happened to be taken.

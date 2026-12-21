@@ -6,12 +6,16 @@ import SwiftUI
 /// counterpart of `ha-input` in its default, Material appearance.
 public struct HAInput<Start: View, End: View>: View {
     @FocusState private var isFocused: Bool
+    @State private var isRevealed = false
     @Binding private var text: String
     private let label: String
     private let prefix: String?
+    private let suffix: String?
     private let placeholder: String?
     private let isRequired: Bool
     private let keepsCase: Bool
+    private let type: HAInputType
+    private let isDisabled: Bool
     private let start: Start
     private let end: End
 
@@ -24,22 +28,31 @@ public struct HAInput<Start: View, End: View>: View {
     ///     reads: no capitals, no corrections.
     ///   - start: What leads the box, usually an icon.
     ///   - end: What ends it, usually icon buttons that act on the value.
+    ///   - type: What kind of text it takes: the keyboard, what may be filled in, and whether it is
+    ///     hidden. A password gets a button that shows it, as the frontend's `password-toggle` does.
+    ///   - suffix: Text after the value that is not part of it: a unit.
     public init(
         label: String,
         text: Binding<String>,
         prefix: String? = nil,
+        suffix: String? = nil,
         placeholder: String? = nil,
         isRequired: Bool = false,
         keepsCase: Bool = false,
+        type: HAInputType = .text,
+        isDisabled: Bool = false,
         @ViewBuilder start: () -> Start,
         @ViewBuilder end: () -> End
     ) {
         self.label = label
         _text = text
         self.prefix = prefix
+        self.suffix = suffix
         self.placeholder = placeholder
         self.isRequired = isRequired
-        self.keepsCase = keepsCase
+        self.keepsCase = keepsCase || type.keepsCase
+        self.type = type
+        self.isDisabled = isDisabled
         self.start = start()
         self.end = end()
     }
@@ -70,14 +83,41 @@ public struct HAInput<Start: View, End: View>: View {
                             Text(prefix)
                                 .foregroundStyle(.secondary)
                         }
-                        TextField(isLabelRaised ? (placeholder ?? "") : "", text: $text)
-                            .focused($isFocused)
-                            .textInputAutocapitalization(keepsCase ? .never : .sentences)
-                            .autocorrectionDisabled(keepsCase)
+                        Group {
+                            if type.isSecure, !isRevealed {
+                                SecureField(isLabelRaised ? (placeholder ?? "") : "", text: $text)
+                            } else {
+                                TextField(isLabelRaised ? (placeholder ?? "") : "", text: $text)
+                            }
+                        }
+                        .focused($isFocused)
+                        .keyboardType(type.keyboardType)
+                        .textContentType(type.textContentType)
+                        .textInputAutocapitalization(keepsCase ? .never : .sentences)
+                        .autocorrectionDisabled(keepsCase)
+                        if let suffix {
+                            Text(suffix)
+                                .foregroundStyle(.secondary)
+                                .padding(.leading, DesignSystem.Spaces.half)
+                        }
                     }
                     .font(.system(size: HAFormFieldMetrics.valueFontSize))
                     .frame(maxHeight: .infinity, alignment: .top)
                     .padding(.top, HAFormFieldMetrics.valueTop)
+                }
+                if type.isSecure {
+                    Button {
+                        isRevealed.toggle()
+                    } label: {
+                        MaterialDesignIconsImage(icon: isRevealed ? .eyeOffIcon : .eyeIcon, size: 24)
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Color.haOnNeutralQuiet)
+                    .accessibilityLabel(
+                        isRevealed
+                            ? HADesignSystemEnvironment.current.strings.hidePassword
+                            : HADesignSystemEnvironment.current.strings.showPassword
+                    )
                 }
                 end
                     .foregroundStyle(Color.haOnNeutralQuiet)
@@ -88,6 +128,8 @@ public struct HAInput<Start: View, End: View>: View {
         .onTapGesture {
             isFocused = true
         }
+        .disabled(isDisabled)
+        .opacity(isDisabled ? 0.5 : 1)
     }
 }
 
@@ -97,17 +139,23 @@ public extension HAInput where Start == EmptyView, End == EmptyView {
         label: String,
         text: Binding<String>,
         prefix: String? = nil,
+        suffix: String? = nil,
         placeholder: String? = nil,
         isRequired: Bool = false,
-        keepsCase: Bool = false
+        keepsCase: Bool = false,
+        type: HAInputType = .text,
+        isDisabled: Bool = false
     ) {
         self.init(
             label: label,
             text: text,
             prefix: prefix,
+            suffix: suffix,
             placeholder: placeholder,
             isRequired: isRequired,
             keepsCase: keepsCase,
+            type: type,
+            isDisabled: isDisabled,
             start: { EmptyView() },
             end: { EmptyView() }
         )
@@ -145,6 +193,8 @@ public extension HAInput where Start == EmptyView {
         HAInput(label: "Entity ID", text: .constant("kitchen_lights"), prefix: "light.", isRequired: true) {
             MaterialDesignIconsImage(icon: .contentCopyIcon, size: 24)
         }
+        HAInput(label: "Password", text: .constant("secret"), type: .password)
+        HAInput(label: "Port", text: .constant("8123"), suffix: "port", type: .number)
     }
     .padding()
 }

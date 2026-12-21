@@ -170,6 +170,20 @@ public struct HADesignSystemEnvironment {
         public var vacuumCleaning = "Cleaning"
         /// The value under `vacuumCleaning`.
         public var vacuumByArea = "By area"
+        /// Accessibility label of `HAInput`'s button that shows a password.
+        public var showPassword = "Show password"
+        /// Accessibility label of `HAInput`'s button that hides a password again.
+        public var hidePassword = "Hide password"
+        /// The button that adds one more item to a field that holds several.
+        public var add = "Add"
+        /// The prompt of `HAPickerList`'s search field.
+        public var search = "Search"
+        /// What `HAPickerList` says when nothing matches what was typed.
+        public var noMatchingItems = "No matching items found"
+        /// The row of `HAPickerList` that takes what was typed as it is, `%@` being what was typed.
+        public var useCustomValue = "Use \u{201C}%@\u{201D}"
+        /// The button that closes a picker's list.
+        public var done = "Done"
 
         public init() {}
     }

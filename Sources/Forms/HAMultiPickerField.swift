@@ -1,0 +1,106 @@
+#if !os(watchOS)
+import SwiftUI
+
+/// A field that holds several things picked from a list: its label, a chip for each thing picked
+/// with a control that takes it back out, and a button that adds one more from the list. The
+/// SwiftUI counterpart of the frontend's `ha-generic-picker` as a selector that takes more than one
+/// value draws it, its chips in an `ha-chip-set`.
+public struct HAMultiPickerField: View {
+    @State private var isPicking = false
+    private let label: String?
+    private let values: [String]
+    private let items: [HAPickerItem]
+    private let helper: String?
+    private let allowsCustomValue: Bool
+    private let isDisabled: Bool
+    private let onChange: ([String]) -> Void
+
+    /// - Parameters:
+    ///   - values: The ids picked, in the order they were. One the items do not hold is shown as
+    ///     it is.
+    ///   - onChange: Called with every id picked, after one was added or taken out.
+    public init(
+        label: String?,
+        values: [String],
+        items: [HAPickerItem],
+        helper: String? = nil,
+        allowsCustomValue: Bool = false,
+        isDisabled: Bool = false,
+        onChange: @escaping ([String]) -> Void
+    ) {
+        self.label = label
+        self.values = values
+        self.items = items
+        self.helper = helper
+        self.allowsCustomValue = allowsCustomValue
+        self.isDisabled = isDisabled
+        self.onChange = onChange
+    }
+
+    public var body: some View {
+        let strings = HADesignSystemEnvironment.current.strings
+        VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
+            if let label {
+                Text(label)
+                    .font(.system(size: 14))
+                    .foregroundStyle(Color(uiColor: .label))
+            }
+            FlowLayout(spacing: DesignSystem.Spaces.one) {
+                ForEach(values, id: \.self) { value in
+                    let item = items.first { $0.id == value }
+                    HAInputChip(item?.primary ?? value, icon: item?.icon, onRemove: isDisabled ? nil : {
+                        onChange(values.filter { $0 != value })
+                    })
+                }
+                HAAddChipButton(strings.add, icon: .plusIcon) {
+                    isPicking = true
+                }
+                .disabled(isDisabled)
+            }
+            if let helper {
+                HAInputHelperText(helper)
+            }
+        }
+        .sheet(isPresented: $isPicking) {
+            NavigationStack {
+                HAPickerList(
+                    items: items.filter { !values.contains($0.id) },
+                    allowsCustomValue: allowsCustomValue,
+                    onPick: { id in
+                        onChange(values + [id])
+                        isPicking = false
+                    }
+                )
+                .navigationTitle(label ?? strings.add)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(strings.done) {
+                            isPicking = false
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    HAMultiPickerField(
+        label: "Lights",
+        values: ["light.kitchen", "light.desk"],
+        items: [
+            HAPickerItem(id: "light.kitchen", primary: "Kitchen", icon: .lightbulbIcon),
+            HAPickerItem(id: "light.desk", primary: "Desk lamp", icon: .deskLampIcon),
+            HAPickerItem(id: "light.porch", primary: "Porch", icon: .lightbulbIcon),
+        ],
+        onChange: { _ in }
+    )
+    .padding()
+}
+
+extension HAMultiPickerField: FrontendComponent {
+    public static var frontendComponentName: String { "ha-generic-picker" }
+    public static var frontendComponentVersion: String { "2026-11-25" }
+}
+#endif
