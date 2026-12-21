@@ -26,4 +26,21 @@ struct HAValueAxisTests {
     func aRoughStepIsRounded(rough: Double, expected: Double) {
         #expect(abs(HAValueAxis.roundStep(rough) - expected) < 1e-9)
     }
+
+    @Test func aConfiguredBoundIsKeptUnlessTheReadingsAreFittedPastIt() {
+        let bounded = HAValueAxis(values: [18, 22.3], minimum: 10, maximum: 20)
+        #expect(bounded.lowerBound == 10)
+        #expect(bounded.upperBound == 20)
+        #expect(bounded.marks == [10, 12, 14, 16, 18, 20])
+        let fitted = HAValueAxis(values: [18, 22.3], minimum: 10, maximum: 20, fitsValues: true)
+        #expect(fitted.upperBound == 23)
+        #expect(fitted.lowerBound == 10)
+    }
+
+    @Test func aLogarithmicAxisMarksPowersOfTenAndStaysOverZero() {
+        let axis = HAValueAxis(values: [0, 5, 2000], minimum: nil, maximum: nil, isLogarithmic: true)
+        #expect(axis.lowerBound > 0)
+        #expect(axis.marks.contains(10))
+        #expect(axis.marks.contains(1000))
+    }
 }

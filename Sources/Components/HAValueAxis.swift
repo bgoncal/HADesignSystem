@@ -74,7 +74,6 @@ public struct HAValueAxis: Equatable {
         if isLogarithmic {
             // `log(0)` is minus infinity: the axis stops just over zero.
             lower = Swift.max(lower, Double.ulpOfOne)
-            upper = Swift.max(upper, lower * 10)
         }
         if upper <= lower {
             upper = lower + 1

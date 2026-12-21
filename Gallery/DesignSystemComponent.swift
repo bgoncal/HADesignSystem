@@ -2049,12 +2049,14 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                                 cornerRadius: .zero,
                                 showsTrack: false,
                                 timeZone: DesignSystemComponent.sampleTimeZone,
+                                approximateTickCount: 3,
                                 namesBesideBars: true
                             )
                             HAHistoryChart(
                                 series: [DesignSystemComponent.sampleTemperature],
                                 timeZone: DesignSystemComponent.sampleTimeZone,
                                 unit: "°C",
+                                approximateTickCount: 3,
                                 legendValues: [DesignSystemComponent.sampleTemperature.id: "20.1 °C"]
                             )
                             .padding(.top, DesignSystem.Spaces.three)
@@ -2067,6 +2069,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                             series: [DesignSystemComponent.sampleTemperature],
                             timeZone: DesignSystemComponent.sampleTimeZone,
                             unit: "°C",
+                            approximateTickCount: 3,
                             legendValues: [DesignSystemComponent.sampleTemperature.id: "20.1 °C"],
                             minimumValue: 10,
                             maximumValue: 20
@@ -2078,6 +2081,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                         HAHistoryChart(
                             series: [DesignSystemComponent.sampleTemperature],
                             timeZone: DesignSystemComponent.sampleTimeZone,
+                            approximateTickCount: 3,
                             isLogarithmic: true
                         )
                     }
@@ -2127,7 +2131,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                                 HAEnergyChartLegendItem(id: "Grid", name: "Grid", color: .haPrimary),
                                 HAEnergyChartLegendItem(id: "Solar", name: "Solar", color: .haWarningColor),
                             ],
-                            hidden: .constant(["Solar"])
+                            hidden: .constant([])
                         )
                     }
                 },
@@ -2138,6 +2142,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                             isStepped: false,
                             timeZone: DesignSystemComponent.sampleTimeZone,
                             unit: "°C",
+                            approximateTickCount: 3,
                             showsLegend: false
                         )
                     }
