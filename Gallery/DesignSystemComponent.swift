@@ -3908,6 +3908,12 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                         .frame(height: 240)
                     }
                 },
+                .init("Two hundred zones, handed again every second") {
+                    if #available(iOS 17.0, *) {
+                        ManyZonesMapExample(zones: 200)
+                            .frame(height: 360)
+                    }
+                },
             ]
         case .webFrameCard:
             [
