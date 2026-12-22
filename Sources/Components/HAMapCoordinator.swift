@@ -5,9 +5,16 @@ import SwiftUI
 /// What ``HAMap`` does with MapKit: keeps its annotations and circles in step with the places, and
 /// moves the camera as the frontend's map card does.
 ///
-/// Each marker is an annotation view holding a picture of the design system's marker, drawn once.
-/// MapKit moves those for free as the map moves, where a SwiftUI annotation is a view of its own
-/// that SwiftUI updates on every frame: with many zones, that made moving the map stutter.
+/// Each marker is an annotation view holding a picture of the design system's marker, drawn once
+/// for each look (``HAMapMarkerImageCache``). MapKit moves those for free as the map moves, where
+/// a SwiftUI annotation is a view of its own that SwiftUI updates on every frame: with many zones,
+/// that made moving the map stutter.
+///
+/// An update changes on the map only what changed in the places (``HAMapChanges``): the map is
+/// handed its places again whenever anything around it is redrawn, and a map card as often as
+/// states change. Taking every circle off and putting it back each time, as this once did, cost
+/// more with every zone, and showed as a stutter in whatever pan or zoom was under way. Nothing
+/// here is done as the camera moves.
 ///
 /// It fits what it shows as the frontend's `fitMap` does (half the span again on every side, no
 /// closer than street level, one point centred) until the user moves the map, and again on
@@ -16,12 +23,10 @@ import SwiftUI
 final class HAMapCoordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDelegate {
     private enum Constants {
         static let reuseIdentifier = "place"
-        /// Room around a marker's picture for its shadows.
-        static let shadowMargin: CGFloat = 4
         /// From a pin's foot up to its point, the centre of its dot.
         static let pinPointAboveFoot: CGFloat = 5
-        /// The accuracy an entity is drawn with when it reports none.
-        static let defaultAccuracy: Double = 2.5
+        /// The scale markers are drawn at where the map does not know its screen's yet.
+        static let defaultScale: CGFloat = 3
     }
 
     var onSelect: (HAMapPlace) -> Void = { _ in }
@@ -29,14 +34,16 @@ final class HAMapCoordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDe
 
     private weak var mapView: MKMapView?
     private var places: [HAMapPlace] = []
+    /// The places as they are on the map.
+    private var drawn: [HAMapDrawnPlace] = []
     private var selectedID: String?
     private var insets = UIEdgeInsets.zero
     private var colorScheme: ColorScheme = .light
     private var resetRequests = 0
     private var annotations: [String: HAMapPlaceAnnotation] = [:]
-    private var images: [String: UIImage] = [:]
-    /// How each circle on the map is drawn.
-    private var circleStyles: [ObjectIdentifier: (color: UIColor, stroke: UIColor?)] = [:]
+    private let markerImages = HAMapMarkerImageCache()
+    /// The circles on the map, by their place's id.
+    private var circles: [String: HAMapCircleOverlay] = [:]
     /// A user's pan or zoom pauses fitting, as in the frontend.
     private var isFitPaused = false
     private var hasFitted = false
@@ -58,22 +65,25 @@ final class HAMapCoordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDe
         resetRequests: Int
     ) {
         let previous = (
-            fitKeys: self.places.map(\.fitKey),
+            places: self.places,
             selectedID: self.selectedID,
             insets: self.insets,
             resetRequests: self.resetRequests
         )
+        let drawn = drawnPlaces(places, colorScheme: colorScheme)
+        let placesChanged = drawn != self.drawn
         let schemeChanged = colorScheme != self.colorScheme
-        if schemeChanged {
-            images = [:]
-        }
         self.places = places
+        self.drawn = drawn
         self.selectedID = selectedID
         self.insets = insets
         self.colorScheme = colorScheme
         self.resetRequests = resetRequests
-        syncAnnotations(redrawingAll: schemeChanged || previous.selectedID != selectedID)
-        syncCircles()
+        // Handed what it already shows, the map is not touched.
+        if placesChanged || schemeChanged || selectedID != previous.selectedID {
+            syncAnnotations(previousSelectedID: previous.selectedID, redrawingAll: schemeChanged)
+            syncCircles()
+        }
 
         guard hasFitted else {
             return
@@ -94,7 +104,8 @@ final class HAMapCoordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDe
             } else if !isFitPaused {
                 fit(animated: true)
             }
-        } else if places.map(\.fitKey) != previous.fitKeys, selectedID == nil, !isFitPaused {
+        } else if placesChanged, selectedID == nil, !isFitPaused,
+                  !places.elementsEqual(previous.places, by: { $0.fits(as: $1) }) {
             fit(animated: true)
         }
     }
@@ -108,6 +119,16 @@ final class HAMapCoordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDe
         refocus(animated: false)
     }
 
+    /// The places with their colours as they are on this map: in the scheme it is shown in, which
+    /// UIKit may not have heard of yet, and the map's theme.
+    private func drawnPlaces(_ places: [HAMapPlace], colorScheme: ColorScheme) -> [HAMapDrawnPlace] {
+        let traits = UITraitCollection(traitsFrom: [
+            mapView?.traitCollection ?? .current,
+            UITraitCollection(userInterfaceStyle: colorScheme == .dark ? .dark : .light),
+        ])
+        return places.map { HAMapDrawnPlace($0, in: traits) }
+    }
+
     private func refocus(animated: Bool = true) {
         if let selectedID {
             focus(on: selectedID)
@@ -118,36 +139,55 @@ final class HAMapCoordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDe
 
     // MARK: - Annotations
 
-    private func syncAnnotations(redrawingAll: Bool) {
+    /// Adds the places that are new, takes off the ones that are gone, and moves or redraws the
+    /// ones that are not as they were. A place that is as it was is not touched.
+    private func syncAnnotations(previousSelectedID: String?, redrawingAll: Bool) {
         guard let mapView else {
             return
         }
-        let ids = Set(places.map(\.id))
-        let gone = annotations.filter { !ids.contains($0.key) }
-        mapView.removeAnnotations(Array(gone.values))
-        gone.keys.forEach { annotations[$0] = nil }
+        let changes = HAMapChanges(from: annotations.mapValues(\.drawn), to: drawn)
+        let gone = changes.removed.compactMap { annotations.removeValue(forKey: $0) }
+        if !gone.isEmpty {
+            mapView.removeAnnotations(gone)
+        }
 
-        var added: [HAMapPlaceAnnotation] = []
-        for place in places {
-            if let annotation = annotations[place.id] {
-                let looksDifferent = redrawingAll || annotation.place.label != place.label
-                    || annotation.place.icon != place.icon
-                annotation.place = place
-                let coordinate = CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude)
-                if coordinate.latitude != annotation.coordinate.latitude
-                    || coordinate.longitude != annotation.coordinate.longitude {
-                    annotation.coordinate = coordinate
-                }
-                if looksDifferent, let view = mapView.view(for: annotation) {
-                    configure(view, for: place)
-                }
-            } else {
-                let annotation = HAMapPlaceAnnotation(place: place)
-                annotations[place.id] = annotation
-                added.append(annotation)
+        // The places whose marker is to be drawn again: the ones selected and deselected, and
+        // the ones that look different.
+        var redrawn = Set<String>()
+        if selectedID != previousSelectedID {
+            redrawn.formUnion([previousSelectedID, selectedID].compactMap { $0 })
+        }
+        for drawn in changes.changed {
+            guard let annotation = annotations[drawn.id] else {
+                continue
+            }
+            let held = annotation.drawn, place = drawn.place
+            annotation.drawn = drawn
+            if place.latitude != held.place.latitude || place.longitude != held.place.longitude {
+                annotation.coordinate = CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude)
+            }
+            if place.name != held.place.name
+                || HAMapMarkerLook(drawn, isSelected: false) != HAMapMarkerLook(held, isSelected: false) {
+                redrawn.insert(drawn.id)
             }
         }
-        mapView.addAnnotations(added)
+        if redrawingAll {
+            redrawn = Set(annotations.keys)
+        }
+        for id in redrawn {
+            if let annotation = annotations[id], let view = mapView.view(for: annotation) {
+                configure(view, for: annotation.drawn)
+            }
+        }
+
+        let added = changes.added.map { drawn in
+            let annotation = HAMapPlaceAnnotation(drawn)
+            annotations[drawn.id] = annotation
+            return annotation
+        }
+        if !added.isEmpty {
+            mapView.addAnnotations(added)
+        }
     }
 
     func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
@@ -157,13 +197,18 @@ final class HAMapCoordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDe
         let view = mapView.dequeueReusableAnnotationView(withIdentifier: Constants.reuseIdentifier)
             ?? MKAnnotationView(annotation: annotation, reuseIdentifier: Constants.reuseIdentifier)
         view.annotation = annotation
-        configure(view, for: annotation.place)
+        configure(view, for: annotation.drawn)
         return view
     }
 
-    private func configure(_ view: MKAnnotationView, for place: HAMapPlace) {
+    private func configure(_ view: MKAnnotationView, for drawn: HAMapDrawnPlace) {
+        let place = drawn.place
         let isSelected = place.id == selectedID
-        let image = image(for: place, isSelected: isSelected)
+        let image = markerImages.image(
+            for: HAMapMarkerLook(drawn, isSelected: isSelected),
+            colorScheme: colorScheme,
+            scale: displayScale
+        )
         view.image = image
         view.canShowCallout = false
         // Every marker shows, however close they are, as on the frontend's map.
@@ -174,7 +219,7 @@ final class HAMapCoordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDe
             view.centerOffset = .zero
         } else {
             // The pin's point is the centre of its dot, 5 above its foot.
-            let point = image.size.height - Constants.shadowMargin - Constants.pinPointAboveFoot
+            let point = image.size.height - HAMapMarkerImageCache.shadowMargin - Constants.pinPointAboveFoot
             view.centerOffset = CGPoint(x: 0, y: image.size.height / 2 - point)
         }
         view.isAccessibilityElement = true
@@ -182,31 +227,10 @@ final class HAMapCoordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDe
         view.accessibilityTraits = .button
     }
 
-    /// A picture of the place's marker, drawn once for each look it has.
-    private func image(for place: HAMapPlace, isSelected: Bool) -> UIImage {
-        let key = [
-            place.id,
-            place.label,
-            place.icon.map { String(describing: $0) } ?? "",
-            isSelected ? "selected" : "",
-        ].joined(separator: "|")
-        if let image = images[key] {
-            return image
-        }
-        let marker = Group {
-            if place.isZone {
-                HAMapZoneMarker(label: place.label, icon: place.icon, color: place.color)
-            } else {
-                HAMapPin(label: place.label, isSelected: isSelected)
-            }
-        }
-        .padding(Constants.shadowMargin)
-        .environment(\.colorScheme, colorScheme)
-        let renderer = ImageRenderer(content: marker)
-        renderer.scale = mapView?.traitCollection.displayScale ?? 3
-        let image = renderer.uiImage ?? UIImage()
-        images[key] = image
-        return image
+    /// The scale of the map's screen.
+    private var displayScale: CGFloat {
+        let scale = mapView?.traitCollection.displayScale ?? 0
+        return scale > 0 ? scale : Constants.defaultScale
     }
 
     func mapView(_ mapView: MKMapView, didSelect annotation: MKAnnotation) {
@@ -218,46 +242,54 @@ final class HAMapCoordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDe
 
     // MARK: - Circles
 
-    /// Zones' radii where they are shown, and the selected entity's accuracy.
+    /// Zones' radii where they are shown, and the selected entity's accuracy: the circles that are
+    /// new go on the map, the ones that are gone come off it, and one that changed (moved, resized,
+    /// or of another colour, as all are in another colour scheme) is replaced, as MapKit's circles
+    /// cannot be changed. A circle that is as it was is not touched.
     private func syncCircles() {
         guard let mapView else {
             return
         }
-        mapView.removeOverlays(mapView.overlays)
-        circleStyles = [:]
-        var circles: [MKCircle] = []
-        for place in places {
-            let center = CLLocationCoordinate2D(latitude: place.latitude, longitude: place.longitude)
-            let isSelected = place.id == selectedID
-            let color = UIColor(place.color).resolvedColor(with: mapView.traitCollection)
-            if place.isZone {
-                guard place.showsRadius || isSelected, let radius = place.radius, radius > 0 else {
-                    continue
-                }
-                let circle = MKCircle(center: center, radius: radius)
-                circleStyles[ObjectIdentifier(circle)] = (color, color)
-                circles.append(circle)
-            } else if isSelected {
-                let radius = place.radius ?? Constants.defaultAccuracy
-                guard radius > 0 else {
-                    continue
-                }
-                let circle = MKCircle(center: center, radius: radius)
-                circleStyles[ObjectIdentifier(circle)] = (color, (place.radius ?? 0) > 10 ? color : nil)
-                circles.append(circle)
+        let wanted = HAMapCircle.circles(for: drawn, selectedID: selectedID)
+        let changes = HAMapChanges(from: circles.compactMapValues(\.circle), to: wanted)
+        guard !changes.isEmpty else {
+            return
+        }
+        let replaced = Set(changes.changed.map(\.id))
+        let gone = (changes.removed + replaced).compactMap { circles.removeValue(forKey: $0) }
+        if !gone.isEmpty {
+            mapView.removeOverlays(gone)
+        }
+        // Onto an empty map all at once. Among others, each where it would be had they all been
+        // added in the places' order, which is the order overlapping circles are drawn in.
+        let isFirst = circles.isEmpty
+        var onMap = circles.count
+        var first: [HAMapCircleOverlay] = []
+        for (index, circle) in wanted.enumerated() where circles[circle.id] == nil {
+            let overlay = HAMapCircleOverlay(circle)
+            circles[circle.id] = overlay
+            if isFirst {
+                first.append(overlay)
+            } else {
+                mapView.insertOverlay(overlay, at: min(index, onMap), level: .aboveRoads)
+                onMap += 1
             }
         }
-        mapView.addOverlays(circles, level: .aboveRoads)
+        if !first.isEmpty {
+            mapView.addOverlays(first, level: .aboveRoads)
+        }
     }
 
     func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
-        guard let circle = overlay as? MKCircle, let style = circleStyles[ObjectIdentifier(circle)] else {
+        guard let overlay = overlay as? HAMapCircleOverlay, let circle = overlay.circle else {
             return MKOverlayRenderer(overlay: overlay)
         }
-        let renderer = MKCircleRenderer(circle: circle)
-        renderer.fillColor = style.color.withAlphaComponent(0.2)
-        renderer.strokeColor = style.stroke
-        renderer.lineWidth = style.stroke == nil ? 0 : 3
+        // A fifth of its colour inside, and an edge of it where it has one.
+        let renderer = MKCircleRenderer(circle: overlay)
+        let color = circle.color.uiColor
+        renderer.fillColor = color.withAlphaComponent(0.2)
+        renderer.strokeColor = circle.hasEdge ? color : nil
+        renderer.lineWidth = circle.hasEdge ? 3 : 0
         return renderer
     }
 

@@ -47,9 +47,20 @@ public struct HAMapPlace: Identifiable, Equatable {
         self.showsRadius = showsRadius
     }
 
-    /// What a fit of the map depends on: which place it is and where.
-    var fitKey: String {
-        "\(id)|\(latitude)|\(longitude)"
+    /// Whether this is the other in everything but its colour: a `Color` made again from the same
+    /// theme variable is not equal to the first, so the map compares what the colours come to
+    /// instead (``HAMapDrawnPlace``). Every other property is to be compared here.
+    func isSame(asApartFromColor other: HAMapPlace) -> Bool {
+        id == other.id && name == other.name && label == other.label
+            && latitude == other.latitude && longitude == other.longitude && radius == other.radius
+            && isZone == other.isZone && isPassive == other.isPassive && icon == other.icon
+            && showsRadius == other.showsRadius
+    }
+
+    /// Whether a fit of the map takes this place as it does another: a fit depends on which place
+    /// it is and where.
+    func fits(as other: HAMapPlace) -> Bool {
+        id == other.id && latitude == other.latitude && longitude == other.longitude
     }
 }
 #endif
