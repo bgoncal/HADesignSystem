@@ -1,4 +1,5 @@
 #if !os(watchOS)
+import HAIconicKit
 import SwiftUI
 
 /// A field that holds one thing picked from a list: the box of the frontend's forms with the
@@ -12,6 +13,7 @@ public struct HAPickerField: View {
     private let items: [HAPickerItem]
     private let helper: String?
     private let placeholder: String?
+    private let placeholderIcon: MaterialDesignIcons?
     private let unknownItemText: String?
     private let allowsCustomValue: Bool
     private let isRequired: Bool
@@ -21,6 +23,7 @@ public struct HAPickerField: View {
     /// - Parameters:
     ///   - value: The id of the thing picked. One the items do not hold is shown as it is, with
     ///     `unknownItemText` under it.
+    ///   - placeholderIcon: The icon in front of the field while nothing is picked.
     ///   - allowsCustomValue: Takes what is typed in the list's search as a value of its own.
     ///   - onChange: Called with the id picked, or `nil` once cleared.
     public init(
@@ -29,6 +32,7 @@ public struct HAPickerField: View {
         items: [HAPickerItem],
         helper: String? = nil,
         placeholder: String? = nil,
+        placeholderIcon: MaterialDesignIcons? = nil,
         unknownItemText: String? = nil,
         allowsCustomValue: Bool = false,
         isRequired: Bool = false,
@@ -40,6 +44,7 @@ public struct HAPickerField: View {
         self.items = items
         self.helper = helper
         self.placeholder = placeholder
+        self.placeholderIcon = placeholderIcon
         self.unknownItemText = unknownItemText
         self.allowsCustomValue = allowsCustomValue
         self.isRequired = isRequired
@@ -63,7 +68,7 @@ public struct HAPickerField: View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             HAFormFieldBox(isFocused: isPicking) {
                 HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
-                    if let icon = picked?.icon {
+                    if let icon = picked?.icon ?? (picked == nil ? placeholderIcon : nil) {
                         MaterialDesignIconsImage(icon: icon, size: 24)
                             .foregroundStyle(Color.haOnNeutralQuiet)
                     }
@@ -131,9 +136,7 @@ public struct HAPickerField: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(HADesignSystemEnvironment.current.strings.done) {
-                            isPicking = false
-                        }
+                        CloseButton { isPicking = false }
                     }
                 }
             }

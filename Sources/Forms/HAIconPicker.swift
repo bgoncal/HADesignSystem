@@ -13,15 +13,19 @@ public struct HAIconPicker: View {
     private let value: String?
     private let helper: String?
     private let placeholder: String?
+    private let fallbackIcon: MaterialDesignIcons?
     private let isRequired: Bool
     private let isDisabled: Bool
     private let onChange: (String?) -> Void
 
+    /// - Parameter fallbackIcon: The icon shown in front of the field while no name is held: the
+    ///   one the thing is drawn with when it has no icon of its own.
     public init(
         label: String,
         value: String?,
         helper: String? = nil,
         placeholder: String? = nil,
+        fallbackIcon: MaterialDesignIcons? = nil,
         isRequired: Bool = false,
         isDisabled: Bool = false,
         onChange: @escaping (String?) -> Void
@@ -30,6 +34,7 @@ public struct HAIconPicker: View {
         self.value = value
         self.helper = helper
         self.placeholder = placeholder
+        self.fallbackIcon = fallbackIcon
         self.isRequired = isRequired
         self.isDisabled = isDisabled
         self.onChange = onChange
@@ -67,6 +72,7 @@ public struct HAIconPicker: View {
             items: items,
             helper: helper,
             placeholder: placeholder,
+            placeholderIcon: fallbackIcon,
             allowsCustomValue: true,
             isRequired: isRequired,
             isDisabled: isDisabled,
@@ -79,6 +85,7 @@ public struct HAIconPicker: View {
     VStack(spacing: DesignSystem.Spaces.two) {
         HAIconPicker(label: "Icon", value: "mdi:lightbulb-outline", onChange: { _ in })
         HAIconPicker(label: "Icon", value: nil, placeholder: "mdi:fan", onChange: { _ in })
+        HAIconPicker(label: "Icon", value: nil, fallbackIcon: .lightbulbIcon, onChange: { _ in })
     }
     .padding()
 }
