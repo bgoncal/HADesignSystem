@@ -52,6 +52,39 @@ struct HAThemePaletteTests {
         #expect(Self.palette != other)
     }
 
+    /// A theme's lengths and shadows are looked up by the same names, in the mode asked for, and a
+    /// palette made without any has none.
+    @Test func lengthsAndShadowsResolveInEachMode() {
+        let shadow = HAThemeShadow(x: 0, y: 2, blur: 4, color: Self.blue)
+        let palette = HAThemePalette(
+            id: "metrics",
+            light: [:],
+            dark: [:],
+            lightMetrics: HAThemeMetrics(
+                lengths: ["ha-card-border-radius": 18],
+                shadows: ["ha-card-box-shadow": [shadow]]
+            ),
+            darkMetrics: HAThemeMetrics(lengths: ["ha-card-border-radius": 20], shadows: ["ha-card-box-shadow": []])
+        )
+
+        #expect(palette.length("ha-card-border-radius", isDark: false) == 18)
+        #expect(palette.length("--ha-card-border-radius", isDark: true) == 20)
+        #expect(palette.shadows("--ha-card-box-shadow", isDark: false) == [shadow])
+        #expect(palette.shadows("ha-card-box-shadow", isDark: true) == [])
+        #expect(palette.length("ha-card-border-width", isDark: false) == nil)
+        #expect(Self.palette.length("ha-card-border-radius", isDark: false) == nil)
+        #expect(Self.palette.shadows("ha-card-box-shadow", isDark: true) == nil)
+        #expect(Self.palette.lightMetrics == .none)
+    }
+
+    @Test func aShadowDefaultsToNoBlurNoSpreadAndOutside() {
+        let shadow = HAThemeShadow(x: 1, y: 2, color: Self.red)
+
+        #expect(shadow.blur == 0)
+        #expect(shadow.spread == 0)
+        #expect(!shadow.isInset)
+    }
+
     @Test func opacityDefaultsToOpaque() {
         #expect(HAThemeRGBA(red: 1, green: 2, blue: 3).alpha == 1)
     }

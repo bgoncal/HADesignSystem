@@ -1,0 +1,54 @@
+import HADesignSystemKit
+
+/// Palettes that set only a card's surface, the way three kinds of community theme do. The values
+/// are the gallery's own: enough to tell each variable apart in a picture.
+extension HAThemePalette {
+    private static let white30 = HAThemeRGBA(red: 255, green: 255, blue: 255, alpha: 0.3)
+
+    /// A frosted look: no fill, a thin light border, a highlight inside the top edge and a soft
+    /// shadow around.
+    static let galleryGlass = surface(
+        id: "gallery-glass",
+        colors: [
+            "ha-card-background": HAThemeRGBA(red: 255, green: 255, blue: 255, alpha: 0.18),
+            "ha-card-border-color": HAThemeRGBA(red: 255, green: 255, blue: 255, alpha: 0.6),
+        ],
+        lengths: ["ha-card-border-radius": 18, "ha-card-border-width": 0.5],
+        shadows: [
+            HAThemeShadow(x: 0, y: 2, blur: 1, spread: -1, color: white30, isInset: true),
+            HAThemeShadow(x: 0, y: 6, blur: 16, color: HAThemeRGBA(red: 0, green: 0, blue: 0, alpha: 0.25)),
+        ]
+    )
+
+    /// A flat look: square corners, no border and `box-shadow: none`.
+    static let galleryFlat = surface(
+        id: "gallery-flat",
+        colors: [:],
+        lengths: ["ha-card-border-radius": 0, "ha-card-border-width": 0],
+        shadows: []
+    )
+
+    /// A pill look: a radius larger than half a tile's height, a tinted fill, a coloured border
+    /// and a coloured shadow pushed down and outwards.
+    static let galleryPill = surface(
+        id: "gallery-pill",
+        colors: [
+            "ha-card-background": HAThemeRGBA(red: 102, green: 102, blue: 136, alpha: 0.35),
+            "ha-card-border-color": HAThemeRGBA(red: 102, green: 102, blue: 136),
+        ],
+        lengths: ["ha-card-border-radius": 34, "ha-card-border-width": 2],
+        shadows: [
+            HAThemeShadow(x: 4, y: 4, spread: 1, color: HAThemeRGBA(red: 102, green: 102, blue: 136, alpha: 0.5)),
+        ]
+    )
+
+    private static func surface(
+        id: String,
+        colors: [String: HAThemeRGBA],
+        lengths: [String: Double],
+        shadows: [HAThemeShadow]
+    ) -> HAThemePalette {
+        let metrics = HAThemeMetrics(lengths: lengths, shadows: ["ha-card-box-shadow": shadows])
+        return HAThemePalette(id: id, light: colors, dark: colors, lightMetrics: metrics, darkMetrics: metrics)
+    }
+}

@@ -4,6 +4,10 @@ import SwiftUI
 /// The surface every dashboard card sits on: the card background, a hairline border and a 12pt
 /// radius. The SwiftUI counterpart of the frontend's `ha-card`.
 ///
+/// A theme changes that surface through the variables `ha-card` reads: its background
+/// (`--ha-card-background`), radius (`--ha-card-border-radius`), border (`--ha-card-border-width`,
+/// `--ha-card-border-color`) and shadow (`--ha-card-box-shadow`). Without them it is drawn as above.
+///
 /// Distinct from ``CardView``, which predates it and is what the app's settings screens use — that
 /// one has an 8pt radius, a different border colour and no background of its own. They should be
 /// folded together once the dashboard cards land; until then this is the one that matches the
@@ -13,6 +17,8 @@ public struct HACard<Content: View>: View {
     private let raised: Bool
     private let content: Content
     @Environment(\.haCardFillsHeight) private var fillsHeight
+    @Environment(\.haThemePalette) private var palette
+    @Environment(\.colorScheme) private var colorScheme
 
     /// - Parameter raised: Drops the border for a shadow, the frontend's `raised` attribute.
     public init(header: String? = nil, raised: Bool = false, @ViewBuilder content: () -> Content) {
@@ -21,9 +27,10 @@ public struct HACard<Content: View>: View {
         self.content = content()
     }
 
-    private static var cornerRadius: CGFloat { DesignSystem.CornerRadius.oneAndHalf }
-
     public var body: some View {
+        // The theme of this part of the screen, else the app's.
+        let surface = HACardSurface(palette: palette ?? HAThemeStore.current, isDark: colorScheme == .dark)
+        let shape = HACardShape(cornerRadius: surface.cornerRadius)
         VStack(alignment: .leading, spacing: .zero) {
             if let header {
                 Text(header)
@@ -37,18 +44,28 @@ public struct HACard<Content: View>: View {
         // A dashboard grid offers a card the rows it was given; anywhere else the card hugs its
         // content, which is what a minimum-only or unbounded proposal would otherwise stretch.
         .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading)
-        .background(Color.haCardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: Self.cornerRadius))
-        .overlay {
-            if !raised {
-                RoundedRectangle(cornerRadius: Self.cornerRadius)
-                    .strokeBorder(Color.haDivider, lineWidth: DesignSystem.Border.Width.default)
+        .background {
+            surface.background
+            if !surface.insetShadows.isEmpty {
+                HACardShadows(shadows: surface.insetShadows, cornerRadius: surface.cornerRadius, placement: .inside)
             }
         }
+        .clipShape(shape)
+        .overlay {
+            if !raised, surface.borderWidth > 0 {
+                shape.strokeBorder(surface.border, lineWidth: surface.borderWidth)
+            }
+        }
+        .background {
+            if !surface.outerShadows.isEmpty {
+                HACardShadows(shadows: surface.outerShadows, cornerRadius: surface.cornerRadius, placement: .around)
+            }
+        }
+        // The card's own shadow, when the theme has none to say: the frontend's for `raised`.
         .shadow(
-            color: raised ? .black.opacity(0.2) : .clear,
-            radius: raised ? 3 : 0,
-            y: raised ? 1 : 0
+            color: raised && surface.shadows == nil ? .black.opacity(0.2) : .clear,
+            radius: raised && surface.shadows == nil ? 3 : 0,
+            y: raised && surface.shadows == nil ? 1 : 0
         )
     }
 }

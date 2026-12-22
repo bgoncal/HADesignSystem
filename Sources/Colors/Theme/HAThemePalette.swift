@@ -1,9 +1,10 @@
 import Foundation
 
 /// A theme as the design system draws it: what each of the frontend's colour variables resolves
-/// to in it, in light mode and in dark mode, by name without the leading `--`. Whoever knows the
-/// server's themes resolves them (the dashboard runtime's theme engine does) and hands the
-/// result here.
+/// to in it, in light mode and in dark mode, by name without the leading `--`, and the lengths and
+/// shadows it sets for the surfaces that read them (a card's radius, border and shadow). Whoever
+/// knows the server's themes resolves them (the dashboard runtime's theme engine does) and hands
+/// the result here.
 ///
 /// It is carried down the view tree in the environment, and to UIKit as a trait, so that every
 /// themed colour resolves through the palette of the part of the screen it is drawn in: the
@@ -14,17 +15,45 @@ public struct HAThemePalette: Equatable, Hashable, Sendable {
     public let id: String
     public let light: [String: HAThemeRGBA]
     public let dark: [String: HAThemeRGBA]
+    public let lightMetrics: HAThemeMetrics
+    public let darkMetrics: HAThemeMetrics
 
-    public init(id: String, light: [String: HAThemeRGBA], dark: [String: HAThemeRGBA]) {
+    public init(
+        id: String,
+        light: [String: HAThemeRGBA],
+        dark: [String: HAThemeRGBA],
+        lightMetrics: HAThemeMetrics = .none,
+        darkMetrics: HAThemeMetrics = .none
+    ) {
         self.id = id
         self.light = light
         self.dark = dark
+        self.lightMetrics = lightMetrics
+        self.darkMetrics = darkMetrics
     }
 
     /// A variable's colour in a mode, `nil` when the palette does not have it.
     public func color(_ variable: String, isDark: Bool) -> HAThemeRGBA? {
-        let name = variable.hasPrefix("--") ? String(variable.dropFirst(2)) : variable
+        let name = Self.name(of: variable)
         return isDark ? dark[name] ?? light[name] : light[name]
+    }
+
+    /// A variable's length in a mode, in points; `nil` when the theme does not set one.
+    ///
+    /// Unlike a colour, a mode's lengths and shadows are whole: whoever resolves the theme has
+    /// already laid its dark mode over what it sets for both, so dark does not borrow from light.
+    public func length(_ variable: String, isDark: Bool) -> Double? {
+        (isDark ? darkMetrics : lightMetrics).lengths[Self.name(of: variable)]
+    }
+
+    /// A `box-shadow` variable's shadows in a mode: empty when the theme says `none`, `nil` when
+    /// it does not set one.
+    public func shadows(_ variable: String, isDark: Bool) -> [HAThemeShadow]? {
+        (isDark ? darkMetrics : lightMetrics).shadows[Self.name(of: variable)]
+    }
+
+    private static func name(of variable: String) -> String {
+        variable.hasPrefix("--") ? String(variable.dropFirst(2)) : variable
     }
 
     public static func == (lhs: HAThemePalette, rhs: HAThemePalette) -> Bool {
