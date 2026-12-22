@@ -21,6 +21,15 @@ public struct HADesignSystemEnvironment {
         #endif
     }
 
+    /// Readies what plays the haptics, when a touch goes down on what may answer it with one
+    /// (`haPreparesHapticsOnTouch()`). The package readies the system's generators until `Shared`
+    /// hands it the app's own.
+    public var prepareHaptics: () -> Void = {
+        #if os(iOS)
+        HAHapticPlayer.prepare()
+        #endif
+    }
+
     public init() {}
 
     public struct Strings {
