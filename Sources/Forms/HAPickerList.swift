@@ -70,7 +70,7 @@ public struct HAPickerList: View {
                 HStack(spacing: DesignSystem.Spaces.two) {
                     if let icon = item.icon {
                         MaterialDesignIconsImage(icon: icon, size: 24)
-                            .foregroundStyle(Color.haOnNeutralQuiet)
+                            .foregroundStyle(HAFormLabelStyle())
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(item.primary)

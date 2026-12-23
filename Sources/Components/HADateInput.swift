@@ -139,7 +139,7 @@ public struct HADateInput: View {
             }
             Spacer(minLength: DesignSystem.Spaces.one)
             MaterialDesignIconsImage(icon: .calendarIcon, size: 24)
-                .foregroundStyle(Color.haOnNeutralQuiet)
+                .foregroundStyle(HAFormLabelStyle())
         }
         .frame(maxWidth: .infinity)
         .contentShape(Rectangle())

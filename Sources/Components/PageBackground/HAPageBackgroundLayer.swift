@@ -2,8 +2,8 @@
 import SwiftUI
 
 /// One picture or gradient behind a page, and how it is laid out in it.
-public struct HAPageBackgroundLayer {
-    public enum Content {
+public struct HAPageBackgroundLayer: Equatable {
+    public enum Content: Equatable {
         /// - Parameter size: The picture's own size, in points.
         case image(Image, size: CGSize)
         case gradient(HAPageBackgroundGradient)

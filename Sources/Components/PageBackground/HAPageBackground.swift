@@ -3,7 +3,7 @@ import SwiftUI
 
 /// What is behind a page: a colour, and over it any number of pictures and gradients. What the
 /// frontend's `hui-view-background` gets from a CSS `background`.
-public struct HAPageBackground {
+public struct HAPageBackground: Equatable {
     public var color: Color
     /// The one in front first, the order CSS lists them in.
     public var layers: [HAPageBackgroundLayer]

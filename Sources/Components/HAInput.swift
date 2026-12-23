@@ -66,7 +66,7 @@ public struct HAInput<Start: View, End: View>: View {
         HAFormFieldBox(isFocused: isFocused) {
             HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
                 start
-                    .foregroundStyle(Color.haOnNeutralQuiet)
+                    .foregroundStyle(HAFormLabelStyle())
                 ZStack(alignment: .leading) {
                     Text(isRequired ? "\(label)*" : label)
                         // The value's size at rest, three quarters of it once raised.
@@ -74,7 +74,7 @@ public struct HAInput<Start: View, End: View>: View {
                             size: isLabelRaised ? HAFormFieldMetrics.labelFontSize : HAFormFieldMetrics
                                 .valueFontSize
                         ))
-                        .foregroundStyle(isFocused ? Color.haPrimary : Color.haOnNeutralQuiet)
+                        .foregroundStyle(HAFormLabelStyle(isActive: isFocused))
                         .lineLimit(1)
                         .frame(maxHeight: .infinity, alignment: isLabelRaised ? .top : .center)
                         .padding(.top, isLabelRaised ? HAFormFieldMetrics.labelTop : .zero)
@@ -112,7 +112,7 @@ public struct HAInput<Start: View, End: View>: View {
                         MaterialDesignIconsImage(icon: isRevealed ? .eyeOffIcon : .eyeIcon, size: 24)
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(Color.haOnNeutralQuiet)
+                    .foregroundStyle(HAFormLabelStyle())
                     .accessibilityLabel(
                         isRevealed
                             ? HADesignSystemEnvironment.current.strings.hidePassword
@@ -120,7 +120,7 @@ public struct HAInput<Start: View, End: View>: View {
                     )
                 }
                 end
-                    .foregroundStyle(Color.haOnNeutralQuiet)
+                    .foregroundStyle(HAFormLabelStyle())
             }
         }
         .animation(.easeOut(duration: 0.15), value: isLabelRaised)

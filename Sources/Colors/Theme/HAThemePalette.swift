@@ -70,6 +70,12 @@ public struct HAThemePalette: Equatable, Hashable, Sendable {
         (isDark ? darkMetrics : lightMetrics).shadows[Self.name(of: variable)]
     }
 
+    /// A `backdrop-filter` variable's filter in a mode: ``HABackdropFilter/none`` when the theme
+    /// says `none`, `nil` when it does not set one.
+    public func filter(_ variable: String, isDark: Bool) -> HABackdropFilter? {
+        (isDark ? darkMetrics : lightMetrics).filters[Self.name(of: variable)]
+    }
+
     /// The same theme with one mode's values in both, for a part of the screen that is drawn in the
     /// other mode than the app is in and still has to be the theme's as the app shows it.
     func fixed(toDark isDark: Bool) -> HAThemePalette {

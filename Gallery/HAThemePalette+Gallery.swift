@@ -72,6 +72,41 @@ extension HAThemePalette {
         "divider-color": HAThemeRGBA(red: 32, green: 32, blue: 60, alpha: 0.2),
     ])
 
+    /// The see-through surfaces of the glass palette, with the page behind them blurred.
+    static let galleryFrosted: HAThemePalette = {
+        let glass = HAThemePalette.galleryGlass
+        let metrics = HAThemeMetrics(
+            lengths: glass.lightMetrics.lengths,
+            shadows: glass.lightMetrics.shadows,
+            filters: ["ha-card-backdrop-filter": HABackdropFilter([.blur(8), .saturate(1.25)])]
+        )
+        return HAThemePalette(
+            id: "gallery-frosted",
+            light: glass.light,
+            dark: glass.dark,
+            lightMetrics: metrics,
+            darkMetrics: metrics
+        )
+    }()
+
+    /// A see-through dialog over a blurred page.
+    static let galleryDialog: HAThemePalette = {
+        let colors = ["ha-dialog-surface-background": HAThemeRGBA(red: 254, green: 220, blue: 200, alpha: 0.5)]
+        let metrics = HAThemeMetrics(
+            filters: ["ha-dialog-surface-backdrop-filter": HABackdropFilter([.blur(18), .saturate(1.2)])]
+        )
+        let own = Set(colors.keys)
+        return HAThemePalette(
+            id: "gallery-dialog",
+            light: colors,
+            dark: colors,
+            lightMetrics: metrics,
+            darkMetrics: metrics,
+            lightOwn: own,
+            darkOwn: own
+        )
+    }()
+
     private static func list(id: String, colors: [String: HAThemeRGBA]) -> HAThemePalette {
         let own = Set(colors.keys)
         return HAThemePalette(id: id, light: colors, dark: colors, lightOwn: own, darkOwn: own)

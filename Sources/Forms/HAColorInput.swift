@@ -54,7 +54,7 @@ public struct HAColorInput: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(label)
                             .font(.system(size: HAFormFieldMetrics.labelFontSize))
-                            .foregroundStyle(Color.haOnNeutralQuiet)
+                            .foregroundStyle(HAFormLabelStyle())
                         Text(value.map(Self.hex(of:)) ?? "")
                             .font(.system(size: HAFormFieldMetrics.valueFontSize, design: .monospaced))
                             .haTextStyle(.primary)

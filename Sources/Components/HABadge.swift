@@ -84,7 +84,10 @@ public struct HABadge<Content: View>: View {
         .padding(.horizontal, iconOnly ? .zero : DesignSystem.Spaces.oneAndHalf)
         .frame(minWidth: Self.height, minHeight: Self.height)
         .haThemedText()
-        .background(surface.background)
+        .background {
+            HAPageBackdropView(filter: surface.backdropFilter)
+            surface.background
+        }
         .overlay(Capsule().strokeBorder(surface.border, lineWidth: surface.borderWidth))
         // Clipped after the border, not before: an inset stroke still antialiases a hairline past
         // the capsule's widest points, which shows as nicks against the surface behind it.

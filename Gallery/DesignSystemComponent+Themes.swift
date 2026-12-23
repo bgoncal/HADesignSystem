@@ -78,6 +78,24 @@ extension DesignSystemComponent {
                     InsetListExample(palette: .galleryFlat)
                 },
             ]
+        case .pageBackdrop:
+            [
+                .init("A theme that blurs the page behind its cards") {
+                    PageBackdropExample(palette: .galleryFrosted)
+                },
+                .init("The same cards without the blur") {
+                    PageBackdropExample(palette: .galleryGlass)
+                },
+            ]
+        case .dialogSurface:
+            [
+                .init("Without a theme: the card's colour") {
+                    DialogSurfaceExample(palette: nil)
+                },
+                .init("A theme with a see-through dialog") {
+                    DialogSurfaceExample(palette: .galleryDialog)
+                },
+            ]
         default:
             []
         }

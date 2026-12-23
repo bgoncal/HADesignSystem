@@ -43,7 +43,7 @@ public struct HATextArea: View {
                 .font(.system(
                     size: isLabelRaised ? HAFormFieldMetrics.labelFontSize : HAFormFieldMetrics.valueFontSize
                 ))
-                .foregroundStyle(isFocused ? Color.haPrimary : Color.haOnNeutralQuiet)
+                .foregroundStyle(HAFormLabelStyle(isActive: isFocused))
                 .lineLimit(1)
             ZStack(alignment: .topLeading) {
                 // What is written, drawn as text while the field is not being typed in, and what

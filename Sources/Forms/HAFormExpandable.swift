@@ -37,7 +37,7 @@ public struct HAFormExpandable<Content: View>: View {
                 HStack(spacing: DesignSystem.Spaces.two) {
                     if let icon {
                         MaterialDesignIconsImage(icon: icon, size: 24)
-                            .foregroundStyle(Color.haOnNeutralQuiet)
+                            .foregroundStyle(HAFormLabelStyle())
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title)
@@ -52,7 +52,7 @@ public struct HAFormExpandable<Content: View>: View {
                     .multilineTextAlignment(.leading)
                     Spacer(minLength: .zero)
                     MaterialDesignIconsImage(icon: .chevronDownIcon, size: 24)
-                        .foregroundStyle(Color.haOnNeutralQuiet)
+                        .foregroundStyle(HAFormLabelStyle())
                         .rotationEffect(.degrees(isExpanded ? 180 : 0))
                 }
                 .padding(.horizontal, DesignSystem.Spaces.two)

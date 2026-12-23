@@ -39,7 +39,7 @@ public struct HACheckboxList<ID: Hashable>: View {
                             .fill(isChecked ? Color.haPrimary : Color.clear)
                             .overlay {
                                 RoundedRectangle(cornerRadius: 3)
-                                    .strokeBorder(isChecked ? Color.haPrimary : Color.haOnNeutralQuiet, lineWidth: 2)
+                                    .strokeBorder(HAFormLabelStyle(isActive: isChecked), lineWidth: 2)
                             }
                             .overlay {
                                 if isChecked {

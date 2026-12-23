@@ -33,6 +33,10 @@ struct FrontendComponentMappingTests {
         // The system's list in the theme's colours: the app's settings are drawn on it, the
         // frontend's on its own cards.
         .insetList,
+        // What is behind a card is part of `ha-card`'s own style in the frontend.
+        .pageBackdrop,
+        // The surface is part of `ha-bottom-sheet`'s style; the sheet itself is the system's.
+        .dialogSurface,
         .featurePlaceholder,
         .picturePlaceholder,
         .statusLine,

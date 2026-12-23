@@ -187,7 +187,7 @@ public struct HABaseTimeInput: View {
     private var separator: some View {
         Text(":")
             .font(.system(size: Self.valueFontSize))
-            .foregroundStyle(Color.haOnNeutralQuiet)
+            .foregroundStyle(HAFormLabelStyle())
             .frame(width: Self.separatorWidth)
             .padding(.horizontal, -Self.separatorOverlap)
     }
@@ -212,7 +212,7 @@ public struct HABaseTimeInput: View {
             // Its floating label, which starts at the same place in every box.
             Text(required ? "\(caption)*" : caption)
                 .font(.system(size: Self.captionFontSize))
-                .foregroundStyle(Color.haOnNeutralQuiet)
+                .foregroundStyle(HAFormLabelStyle())
                 .padding(.leading, Self.rowInset)
                 .padding(.top, Self.captionTop)
             TextField("", text: Self.textBinding(for: value, max: max, pad: pad))
@@ -259,7 +259,7 @@ public struct HABaseTimeInput: View {
                     .foregroundStyle(textColors.primary)
                 Spacer(minLength: .zero)
                 MaterialDesignIconsImage(icon: .menuDownIcon, size: 22)
-                    .foregroundStyle(Color.haOnNeutralQuiet)
+                    .foregroundStyle(HAFormLabelStyle())
             }
             .padding(.leading, DesignSystem.Spaces.oneAndHalf)
             .padding(.trailing, DesignSystem.Spaces.oneAndHalf)

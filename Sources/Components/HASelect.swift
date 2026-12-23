@@ -40,7 +40,7 @@ public struct HASelect<ID: Hashable>: View {
                 HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
                     if let icon {
                         MaterialDesignIconsImage(icon: icon, size: 24)
-                            .foregroundStyle(Color.haOnNeutralQuiet)
+                            .foregroundStyle(HAFormLabelStyle())
                     }
                     ZStack(alignment: .topLeading) {
                         Text(label)
@@ -49,7 +49,7 @@ public struct HASelect<ID: Hashable>: View {
                                     ? HAFormFieldMetrics.valueFontSize
                                     : HAFormFieldMetrics.labelFontSize
                             ))
-                            .foregroundStyle(Color.haOnNeutralQuiet)
+                            .foregroundStyle(HAFormLabelStyle())
                             .frame(maxHeight: .infinity, alignment: selectedTitle == nil ? .center : .top)
                             .padding(.top, selectedTitle == nil ? .zero : HAFormFieldMetrics.labelTop)
                         if let selectedTitle {
@@ -62,7 +62,7 @@ public struct HASelect<ID: Hashable>: View {
                     .lineLimit(1)
                     Spacer(minLength: .zero)
                     MaterialDesignIconsImage(icon: .menuDownIcon, size: 24)
-                        .foregroundStyle(Color.haOnNeutralQuiet)
+                        .foregroundStyle(HAFormLabelStyle())
                 }
             }
         }

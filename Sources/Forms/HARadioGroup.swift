@@ -32,7 +32,7 @@ public struct HARadioGroup<ID: Hashable>: View {
                 } label: {
                     HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
                         Circle()
-                            .strokeBorder(isSelected ? Color.haPrimary : Color.haOnNeutralQuiet, lineWidth: 2)
+                            .strokeBorder(HAFormLabelStyle(isActive: isSelected), lineWidth: 2)
                             .overlay {
                                 if isSelected {
                                     Circle().fill(Color.haPrimary).padding(5)

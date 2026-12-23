@@ -2,7 +2,7 @@
 import SwiftUI
 
 /// A CSS gradient behind a page.
-public struct HAPageBackgroundGradient {
+public struct HAPageBackgroundGradient: Equatable {
     public enum Direction: Equatable, Sendable {
         /// Degrees clockwise from upwards, CSS's way of counting.
         case angle(Double)

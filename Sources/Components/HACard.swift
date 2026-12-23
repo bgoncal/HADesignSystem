@@ -6,7 +6,8 @@ import SwiftUI
 ///
 /// A theme changes that surface through the variables `ha-card` reads: its background
 /// (`--ha-card-background`), radius (`--ha-card-border-radius`), border (`--ha-card-border-width`,
-/// `--ha-card-border-color`) and shadow (`--ha-card-box-shadow`). Without them it is drawn as above.
+/// `--ha-card-border-color`), shadow (`--ha-card-box-shadow`) and what it does to the page behind it
+/// (`--ha-card-backdrop-filter`, see `haPageBackground(_:)`). Without them it is drawn as above.
 ///
 /// Distinct from ``CardView``, which predates it and is what the app's settings screens use — that
 /// one has an 8pt radius, a different border colour and no background of its own. They should be
@@ -46,6 +47,7 @@ public struct HACard<Content: View>: View {
         // content, which is what a minimum-only or unbounded proposal would otherwise stretch.
         .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading)
         .background {
+            HAPageBackdropView(filter: surface.backdropFilter)
             surface.background
             if !surface.insetShadows.isEmpty {
                 HACardShadows(shadows: surface.insetShadows, cornerRadius: surface.cornerRadius, placement: .inside)

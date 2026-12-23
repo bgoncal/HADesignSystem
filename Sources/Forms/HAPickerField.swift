@@ -70,13 +70,13 @@ public struct HAPickerField: View {
                 HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
                     if let icon = picked?.icon ?? (picked == nil ? placeholderIcon : nil) {
                         MaterialDesignIconsImage(icon: icon, size: 24)
-                            .foregroundStyle(Color.haOnNeutralQuiet)
+                            .foregroundStyle(HAFormLabelStyle())
                     }
                     VStack(alignment: .leading, spacing: 1) {
                         if let picked {
                             Text(isRequired ? "\(label) *" : label)
                                 .font(.system(size: HAFormFieldMetrics.labelFontSize))
-                                .foregroundStyle(Color.haOnNeutralQuiet)
+                                .foregroundStyle(HAFormLabelStyle())
                             Text(picked.primary)
                                 .font(.system(size: HAFormFieldMetrics.valueFontSize))
                                 .haTextStyle(.primary)
@@ -88,7 +88,7 @@ public struct HAPickerField: View {
                         } else {
                             Text((placeholder ?? label) + (isRequired ? " *" : ""))
                                 .font(.system(size: HAFormFieldMetrics.valueFontSize))
-                                .foregroundStyle(Color.haOnNeutralQuiet)
+                                .foregroundStyle(HAFormLabelStyle())
                         }
                     }
                     .lineLimit(1)
@@ -100,11 +100,11 @@ public struct HAPickerField: View {
                             MaterialDesignIconsImage(icon: .closeIcon, size: 20)
                         }
                         .buttonStyle(.plain)
-                        .foregroundStyle(Color.haOnNeutralQuiet)
+                        .foregroundStyle(HAFormLabelStyle())
                         .accessibilityLabel(HADesignSystemEnvironment.current.strings.clearValue)
                     }
                     MaterialDesignIconsImage(icon: .menuDownIcon, size: 24)
-                        .foregroundStyle(Color.haOnNeutralQuiet)
+                        .foregroundStyle(HAFormLabelStyle())
                 }
             }
             .contentShape(Rectangle())
