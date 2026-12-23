@@ -17,7 +17,7 @@ public struct HAStartingCard: View {
                 .controlSize(.large)
             Text(message)
                 .font(DesignSystem.Font.body)
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }

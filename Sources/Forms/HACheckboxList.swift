@@ -22,7 +22,7 @@ public struct HACheckboxList<ID: Hashable>: View {
             if let label {
                 Text(label)
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .padding(.bottom, DesignSystem.Spaces.half)
             }
             ForEach(options) { option in
@@ -50,7 +50,7 @@ public struct HACheckboxList<ID: Hashable>: View {
                             .frame(width: 18, height: 18)
                         Text(option.label)
                             .font(.system(size: 14))
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                             .multilineTextAlignment(.leading)
                         Spacer(minLength: .zero)
                     }

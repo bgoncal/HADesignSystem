@@ -5,6 +5,8 @@ import SwiftUI
 /// A round icon button drawn as an outline: the minus and plus under a thermostat dial, the fan's
 /// power button. The SwiftUI counterpart of the frontend's `ha-outlined-icon-button`.
 public struct HAOutlinedIconButton: View {
+    @Environment(\.haTextColors) private var textColors
+
     private let icon: MaterialDesignIcons
     private let label: String
     private let outlineColor: Color?
@@ -31,10 +33,10 @@ public struct HAOutlinedIconButton: View {
         Button(action: action) {
             MaterialDesignIconsImage(icon: icon, size: 24)
                 // `color: var(--secondary-text-color)`, the ring's colour too unless it is tinted.
-                .foregroundStyle(isDisabled ? Color.haDisabledText : Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary, unless: isDisabled ? Color.haDisabledText : nil)
                 .frame(width: 48, height: 48)
                 .overlay(Circle().strokeBorder(
-                    isDisabled ? Color.haDisabledText : outlineColor ?? Color(uiColor: .secondaryLabel),
+                    isDisabled ? Color.haDisabledText : outlineColor ?? textColors.secondary,
                     lineWidth: 1
                 ))
                 .contentShape(Circle())

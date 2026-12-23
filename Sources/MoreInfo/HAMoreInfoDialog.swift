@@ -57,6 +57,7 @@ public struct HAMoreInfoDialog<Content: View, Actions: View, Footer: View>: View
                 }
             }
         }
+        .haThemedText()
         .background(Color.haCardBackground)
     }
 }

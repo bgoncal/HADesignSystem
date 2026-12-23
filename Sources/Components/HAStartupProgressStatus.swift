@@ -25,12 +25,12 @@ public struct HAStartupProgressStatus: View {
             Text(phase)
                 // `--ha-font-size-m` at medium weight.
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
             Text(detail)
                 // `--ha-font-size-s`.
                 .font(.system(size: 12))
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
             HAProgressBar(value: value, label: phase)
                 .padding(.top, DesignSystem.Spaces.half)
         }

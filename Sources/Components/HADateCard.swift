@@ -50,7 +50,7 @@ public struct HADateCard: View {
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.5)
         }
-        .foregroundStyle(Color(uiColor: .label))
+        .haTextStyle(.primary)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         // `.date-wrapper`: 6 by 8 small, 16 all round larger.
         .padding(.vertical, size == .small ? 6 : DesignSystem.Spaces.two)

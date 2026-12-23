@@ -31,7 +31,7 @@ public struct HAMoreInfoSectionHeader: View {
                 // `h2`: `--ha-font-size-xl` at `--ha-font-weight-medium`.
                 Text(title)
                     .font(.system(size: 20, weight: .medium))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .lineLimit(1)
                     // `line-height: var(--ha-line-height-normal)`: one and a half times the size.
                     .frame(minHeight: 30)
@@ -39,7 +39,7 @@ public struct HAMoreInfoSectionHeader: View {
                 if let subtitle {
                     Text(subtitle)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                 }
             }
             Spacer(minLength: DesignSystem.Spaces.one)

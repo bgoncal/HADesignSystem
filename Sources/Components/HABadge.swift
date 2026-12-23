@@ -8,6 +8,9 @@ import SwiftUI
 /// `color` tints the icon only — the pill itself always uses the card surface, which is what keeps a
 /// row of badges reading as one strip however differently their contents are tinted.
 public struct HABadge<Content: View>: View {
+    @Environment(\.haThemePalette) private var palette
+    @Environment(\.colorScheme) private var colorScheme
+
     private let icon: MaterialDesignIcons?
     private let image: Image?
     private let label: String?
@@ -44,6 +47,8 @@ public struct HABadge<Content: View>: View {
     private static var height: CGFloat { 36 }
 
     public var body: some View {
+        // The theme's card, whose colour and border `ha-badge` reads too.
+        let surface = HACardSurface(palette: palette ?? HAThemeStore.current, isDark: colorScheme == .dark)
         let badge = HStack(spacing: DesignSystem.Spaces.one) {
             if let image {
                 // A picture in place of the icon (a person's photo): 30px, round, and pulled
@@ -62,7 +67,7 @@ public struct HABadge<Content: View>: View {
                     if let label {
                         Text(label)
                             .font(.system(size: 10, weight: .medium))
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                     }
                     content
                         // A state that changes inside an animation rolls to what it now says.
@@ -78,8 +83,9 @@ public struct HABadge<Content: View>: View {
         }
         .padding(.horizontal, iconOnly ? .zero : DesignSystem.Spaces.oneAndHalf)
         .frame(minWidth: Self.height, minHeight: Self.height)
-        .background(Color.haCardBackground)
-        .overlay(Capsule().strokeBorder(Color.haDivider, lineWidth: DesignSystem.Border.Width.default))
+        .haThemedText()
+        .background(surface.background)
+        .overlay(Capsule().strokeBorder(surface.border, lineWidth: surface.borderWidth))
         // Clipped after the border, not before: an inset stroke still antialiases a hairline past
         // the capsule's widest points, which shows as nicks against the surface behind it.
         .clipShape(Capsule())

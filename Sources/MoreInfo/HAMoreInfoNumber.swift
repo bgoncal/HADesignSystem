@@ -98,7 +98,7 @@ public struct HAMoreInfoNumber: View {
                         .frame(maxWidth: 140)
                     if let unit {
                         Text(unit)
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                     }
                 }
                 .disabled(isUnavailable)

@@ -185,10 +185,10 @@ public struct HAMapOverview: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(item.isDimmed ? Color(uiColor: .secondaryLabel) : Color(uiColor: .label))
+                    .haTextStyle(item.isDimmed ? .secondary : .primary)
                 Text(item.supporting)
                     .font(.subheadline)
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
             }
             .lineLimit(1)
             Spacer(minLength: .zero)
@@ -262,7 +262,7 @@ public struct HAMapOverview: View {
                     .lineLimit(2)
                 Text(detail.item.supporting)
                     .font(.subheadline)
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
                     .lineLimit(1)
             }
             Spacer(minLength: .zero)
@@ -282,7 +282,7 @@ public struct HAMapOverview: View {
         let button = Button(action: onBack) {
             Image(systemSymbol: .xmark)
                 .font(.body.weight(.semibold))
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
                 .frame(width: 32, height: 32)
         }
         .accessibilityLabel(Text(labels.back))
@@ -332,11 +332,11 @@ public struct HAMapOverview: View {
     private func activity(_ detail: Detail) -> some View {
         if detail.activityFailed {
             Text(labels.activityUnavailable)
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
         } else if let entries = detail.activity {
             if entries.isEmpty {
                 Text(labels.noActivity)
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
             } else {
                 ForEach(showsAllActivity ? entries : Array(entries.prefix(5))) { entry in
                     HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
@@ -345,7 +345,7 @@ public struct HAMapOverview: View {
                         } else {
                             Image(systemSymbol: .clock)
                                 .font(.subheadline)
-                                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                .haTextStyle(.secondary)
                                 .frame(width: 32, height: 32)
                                 .background(Color(uiColor: .tertiarySystemFill), in: Circle())
                         }
@@ -353,7 +353,7 @@ public struct HAMapOverview: View {
                             Text(entry.title)
                             Text(entry.line)
                                 .font(.subheadline)
-                                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                .haTextStyle(.secondary)
                         }
                     }
                     .accessibilityElement(children: .combine)

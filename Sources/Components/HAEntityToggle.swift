@@ -69,7 +69,7 @@ public struct HAEntityToggle: View {
     ) -> some View {
         Button(action: action) {
             MaterialDesignIconsImage(icon: icon, size: Self.iconSize)
-                .foregroundStyle(isActive ? Color.haPrimary : Color(uiColor: .label))
+                .haTextStyle(.primary, unless: isActive ? Color.haPrimary : nil)
                 .frame(width: Self.buttonSize, height: Self.buttonSize)
                 .contentShape(Rectangle())
         }

@@ -6,6 +6,8 @@ import SwiftUI
 /// A chip standing for something the user entered or picked, with a control to take it back out.
 /// The SwiftUI counterpart of the frontend's `ha-input-chip`.
 public struct HAInputChip: View {
+    @Environment(\.haTextColors) private var textColors
+
     private let label: String
     private let icon: MaterialDesignIcons?
     private let isSelected: Bool
@@ -60,7 +62,7 @@ public struct HAInputChip: View {
         }
         .haChipShape(
             cornerRadius: DesignSystem.CornerRadius.two,
-            background: isSelected ? Color(uiColor: .label).opacity(0.15) : .clear,
+            background: isSelected ? textColors.primary.opacity(0.15) : .clear,
             showsOutline: !isSelected
         )
     }

@@ -110,7 +110,7 @@ public struct HAStatisticsChart: View {
                 if let valueUnit {
                     Text(valueUnit)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                         .padding(.leading, DesignSystem.Spaces.three)
                 }
             }
@@ -147,7 +147,7 @@ public struct HAStatisticsChart: View {
                                 .frame(width: 8, height: 8)
                             Text(name)
                                 .font(.system(size: 12))
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                         }
                     }
                 }

@@ -66,7 +66,7 @@ public struct HASensorCard: View {
             HStack(alignment: .top) {
                 Text(name)
                     .font(DesignSystem.Font.body)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     .lineLimit(1)
                 Spacer(minLength: DesignSystem.Spaces.one)
                 if let icon {
@@ -82,7 +82,7 @@ public struct HASensorCard: View {
                 if let unit {
                     Text(unit)
                         .font(DesignSystem.Font.body)
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                 }
             }
         }

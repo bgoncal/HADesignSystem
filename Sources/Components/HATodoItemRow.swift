@@ -73,11 +73,11 @@ public struct HATodoItemRow: View {
                 Text(summary)
                     .font(.body)
                     .strikethrough(isCompleted)
-                    .foregroundStyle(isCompleted ? Color.secondary : Color(uiColor: .label))
+                    .haTextStyle(.primary, unless: isCompleted ? Color.secondary : nil)
                 if let description {
                     Text(description)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                         .lineLimit(3)
                 }
                 if let due {
@@ -87,7 +87,7 @@ public struct HATodoItemRow: View {
                         Text(due)
                     }
                     .font(.subheadline)
-                    .foregroundStyle(isOverdue && !isCompleted ? Color.haWarningColor : .secondary)
+                    .haTextStyle(.secondary, unless: isOverdue && !isCompleted ? Color.haWarningColor : nil)
                 }
             }
             .multilineTextAlignment(.leading)
@@ -105,7 +105,7 @@ public struct HATodoItemRow: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: checkboxSize, height: checkboxSize)
-                .foregroundStyle(isCompleted ? Color.haPrimary : Color(uiColor: .tertiaryLabel))
+                .haTextStyle(.tertiary, unless: isCompleted ? Color.haPrimary : nil)
                 .padding(Self.tickHitOutset)
                 .contentShape(Rectangle())
         }

@@ -38,7 +38,7 @@ public struct HAEnergyGraphCard<Accessory: View, Content: View>: View {
                     HStack(alignment: .center, spacing: DesignSystem.Spaces.one) {
                         Text(title ?? "")
                             .font(DesignSystem.Font.title2)
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         accessory
                     }
@@ -57,7 +57,7 @@ public struct HAEnergyGraphCard<Accessory: View, Content: View>: View {
                             GeometryReader { proxy in
                                 Text(noDataText)
                                     .font(.system(size: 14))
-                                    .foregroundStyle(Color(uiColor: .label))
+                                    .haTextStyle(.primary)
                                     .multilineTextAlignment(.center)
                                     .padding(.horizontal, proxy.size.width * 0.2)
                                     .padding(.vertical, proxy.size.height * 0.2)

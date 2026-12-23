@@ -29,7 +29,7 @@ public struct HAStartupProgressList<Icon: View>: View {
             Text(title)
                 // `--ha-font-size-m` at medium weight.
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
                 .accessibilityAddTraits(.isHeader)
             ForEach(items) { item in
                 HAListItemBase(headline: item.name) {
@@ -40,7 +40,7 @@ public struct HAStartupProgressList<Icon: View>: View {
                             // `--ha-font-size-s`.
                             .font(.system(size: 12))
                             .monospacedDigit()
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                     } else {
                         MaterialDesignIconsImage(icon: .alertCircleIcon, size: 24)
                             .foregroundStyle(Color.haErrorColor)

@@ -47,7 +47,7 @@ public struct HAMoreInfoAutomation: View {
                 }
             }
             .font(.system(size: 14))
-            .foregroundStyle(Color(uiColor: .label))
+            .haTextStyle(.primary)
             .accessibilityElement(children: .combine)
             HAMoreInfoActionRow(actions: [
                 HAMoreInfoAction(id: "trigger", title: runTitle, isDisabled: isUnavailable, action: onRun),

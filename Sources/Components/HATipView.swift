@@ -7,6 +7,8 @@ import SwiftUI
 /// The prefix comes from ``HADesignSystemEnvironment`` rather than `L10n`, because the package
 /// cannot import `Shared`.
 public struct HATipView: View {
+    @Environment(\.haTextColors) private var textColors
+
     private let text: String
 
     public init(_ text: String) {
@@ -21,7 +23,7 @@ public struct HATipView: View {
         let prefix = Text(HADesignSystemEnvironment.current.strings.tipPrefix).fontWeight(.medium)
         // `foregroundColor` rather than `foregroundStyle`: only the former returns `Text` on iOS 16,
         // and the concatenation below needs `Text` the whole way through.
-        let advice = Text(text).foregroundColor(.secondary)
+        let advice = Text(text).foregroundColor(textColors.secondary)
         return lamp + Text("  ") + prefix + Text(" ") + advice
     }
 

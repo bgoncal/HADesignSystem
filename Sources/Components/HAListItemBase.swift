@@ -45,7 +45,7 @@ public struct HAListItemBase<Content: View, Start: View, End: View>: View {
             end
         }
         .font(.system(size: 14))
-        .foregroundStyle(Color(uiColor: .label))
+        .haTextStyle(.primary)
         .padding(.vertical, DesignSystem.Spaces.oneAndHalf)
         .padding(.horizontal, DesignSystem.Spaces.two)
         .frame(maxWidth: .infinity, minHeight: Self.minHeight)

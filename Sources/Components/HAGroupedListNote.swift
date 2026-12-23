@@ -12,10 +12,11 @@ public struct HAGroupedListNote: View {
     public var body: some View {
         Text(text)
             .font(.system(size: 14))
-            .foregroundStyle(.secondary)
+            .haSecondaryText()
             .padding(.vertical, DesignSystem.Spaces.oneAndHalf)
             .padding(.horizontal, DesignSystem.Spaces.two)
             .frame(maxWidth: .infinity)
+            .haThemedText()
             .background(Color.haCardBackground)
     }
 }

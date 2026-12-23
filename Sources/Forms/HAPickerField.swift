@@ -79,11 +79,11 @@ public struct HAPickerField: View {
                                 .foregroundStyle(Color.haOnNeutralQuiet)
                             Text(picked.primary)
                                 .font(.system(size: HAFormFieldMetrics.valueFontSize))
-                                .foregroundStyle(Color(uiColor: .label))
+                                .haTextStyle(.primary)
                             if let secondary = picked.secondary, !secondary.isEmpty {
                                 Text(secondary)
                                     .font(.system(size: 12))
-                                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                    .haTextStyle(.secondary)
                             }
                         } else {
                             Text((placeholder ?? label) + (isRequired ? " *" : ""))
@@ -140,6 +140,7 @@ public struct HAPickerField: View {
                     }
                 }
             }
+            .haSystemText()
         }
     }
 }

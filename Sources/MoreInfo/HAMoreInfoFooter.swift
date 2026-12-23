@@ -17,6 +17,7 @@ public struct HAMoreInfoFooter<Content: View>: View {
         }
         .padding(DesignSystem.Spaces.two)
         .frame(maxWidth: .infinity)
+        .haThemedText()
         .background(Color.haCardBackground.ignoresSafeArea(edges: .bottom))
         .overlay(alignment: .top) {
             Rectangle()

@@ -9,6 +9,8 @@ import SwiftUI
 /// filter chip from an assist chip, so it is on unless `showsLeadingCheck` turns it off for a row
 /// tight enough that the fill alone has to carry the state.
 public struct HAFilterChip: View {
+    @Environment(\.haTextColors) private var textColors
+
     private let label: String
     private let isSelected: Bool
     private let showsLeadingCheck: Bool
@@ -39,7 +41,7 @@ public struct HAFilterChip: View {
                 // `--md-filter-chip-container-shape: var(--ha-border-radius-md)`, squarer than the
                 // assist and input chips.
                 cornerRadius: DesignSystem.CornerRadius.one,
-                background: isSelected ? Color(uiColor: .label).opacity(0.15) : .clear,
+                background: isSelected ? textColors.primary.opacity(0.15) : .clear,
                 showsOutline: !isSelected
             )
         }

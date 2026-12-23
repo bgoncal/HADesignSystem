@@ -31,7 +31,7 @@ public struct HAFeaturePlaceholder: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
-            .foregroundStyle(.secondary)
+            .haSecondaryText()
             .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)
             .frame(maxWidth: .infinity, minHeight: Self.height)
             .background(Color.haNeutralQuietFill)

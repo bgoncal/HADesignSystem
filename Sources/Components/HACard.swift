@@ -41,6 +41,7 @@ public struct HACard<Content: View>: View {
             }
             content
         }
+        .haThemedText()
         // A dashboard grid offers a card the rows it was given; anywhere else the card hugs its
         // content, which is what a minimum-only or unbounded proposal would otherwise stretch.
         .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading)

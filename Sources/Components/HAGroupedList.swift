@@ -26,7 +26,7 @@ public struct HAGroupedList<Content: View>: View {
                 Text(header)
                     // `--ha-font-size-m` at medium weight, in the secondary colour.
                     .font(.system(size: 14, weight: .medium))
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     // In line with the rows' text: their padding and the frame's border.
                     .padding(.leading, Self.rowPadding + Self.borderWidth)
                     .accessibilityAddTraits(.isHeader)

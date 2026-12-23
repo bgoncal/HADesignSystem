@@ -17,25 +17,43 @@ public struct HAThemePalette: Equatable, Hashable, Sendable {
     public let dark: [String: HAThemeRGBA]
     public let lightMetrics: HAThemeMetrics
     public let darkMetrics: HAThemeMetrics
+    /// The variables whose colour in light mode is the theme's doing: not the frontend's own.
+    public let lightOwn: Set<String>
+    /// The variables whose colour in dark mode is the theme's doing: not the frontend's own.
+    public let darkOwn: Set<String>
 
     public init(
         id: String,
         light: [String: HAThemeRGBA],
         dark: [String: HAThemeRGBA],
         lightMetrics: HAThemeMetrics = .none,
-        darkMetrics: HAThemeMetrics = .none
+        darkMetrics: HAThemeMetrics = .none,
+        lightOwn: Set<String> = [],
+        darkOwn: Set<String> = []
     ) {
         self.id = id
         self.light = light
         self.dark = dark
         self.lightMetrics = lightMetrics
         self.darkMetrics = darkMetrics
+        self.lightOwn = lightOwn
+        self.darkOwn = darkOwn
     }
 
     /// A variable's colour in a mode, `nil` when the palette does not have it.
     public func color(_ variable: String, isDark: Bool) -> HAThemeRGBA? {
         let name = Self.name(of: variable)
         return isDark ? dark[name] ?? light[name] : light[name]
+    }
+
+    /// A variable's colour in a mode when the theme is what decided it, `nil` when it is the
+    /// frontend's own: for what the design system draws in the system's colours unless a theme has
+    /// one, such as text.
+    public func ownColor(_ variable: String, isDark: Bool) -> HAThemeRGBA? {
+        guard (isDark ? darkOwn : lightOwn).contains(Self.name(of: variable)) else {
+            return nil
+        }
+        return color(variable, isDark: isDark)
     }
 
     /// A variable's length in a mode, in points; `nil` when the theme does not set one.

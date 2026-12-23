@@ -22,7 +22,7 @@ public struct HARadioGroup<ID: Hashable>: View {
             if let label {
                 Text(label)
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .padding(.bottom, DesignSystem.Spaces.half)
             }
             ForEach(options) { option in
@@ -41,7 +41,7 @@ public struct HARadioGroup<ID: Hashable>: View {
                             .frame(width: 20, height: 20)
                         Text(option.label)
                             .font(.system(size: 14))
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                             .multilineTextAlignment(.leading)
                         Spacer(minLength: .zero)
                     }

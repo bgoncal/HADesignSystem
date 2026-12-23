@@ -40,11 +40,11 @@ public struct HAEnergyDistributionCircle<Content: View>: View {
         VStack(spacing: .zero) {
             HStack(spacing: .zero) {
                 MaterialDesignIconsImage(icon: icon, size: 24)
-                    .foregroundStyle(iconColor ?? Color(uiColor: .label))
+                    .haTextStyle(.primary, unless: iconColor)
                 if let iconText {
                     Text(iconText)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                         .lineLimit(1)
                 }
             }
@@ -53,7 +53,7 @@ public struct HAEnergyDistributionCircle<Content: View>: View {
                 .font(.system(size: 12))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
                 // `line-height: 12px`: the figures sit tight under each other.
                 .frame(minHeight: 12)
         }

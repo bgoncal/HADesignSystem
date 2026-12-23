@@ -78,7 +78,7 @@ public struct HASettingsRow<Prefix: View, Content: View>: View {
                     if let description {
                         Text(description)
                             .font(.system(size: 12))
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }

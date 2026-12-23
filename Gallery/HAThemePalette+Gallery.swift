@@ -42,6 +42,18 @@ extension HAThemePalette {
         ]
     )
 
+    /// Light text on dark cards in either mode, the way a theme for one mode alone sets it: with
+    /// the system's text colours half of it could not be read.
+    static let galleryNight: HAThemePalette = {
+        let colors = [
+            "primary-text-color": HAThemeRGBA(red: 255, green: 204, blue: 153),
+            "secondary-text-color": HAThemeRGBA(red: 153, green: 153, blue: 204),
+            "ha-card-background": HAThemeRGBA(red: 32, green: 32, blue: 60),
+        ]
+        let own = Set(colors.keys)
+        return HAThemePalette(id: "gallery-night", light: colors, dark: colors, lightOwn: own, darkOwn: own)
+    }()
+
     private static func surface(
         id: String,
         colors: [String: HAThemeRGBA],

@@ -52,7 +52,7 @@ public struct HAEntityRow<Trailing: View>: View {
                     if let secondary {
                         Text(secondary)
                             .font(.system(size: 12))
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                             .lineLimit(1)
                     }
                 }

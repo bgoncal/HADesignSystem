@@ -36,7 +36,7 @@ public struct HATabGroup: View {
                                 HStack(spacing: DesignSystem.Spaces.one) { tabContent(tab) }
                             }
                         }
-                        .foregroundStyle(isActive ? Color.haPrimary : Color(uiColor: .label))
+                        .haTextStyle(.primary, unless: isActive ? Color.haPrimary : nil)
                         .padding(.horizontal, DesignSystem.Spaces.four)
                         .frame(height: 48)
                         .overlay(alignment: .bottom) {

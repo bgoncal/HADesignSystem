@@ -12,6 +12,8 @@ import SwiftUI
 /// levels (grid neutrality), and a sentence in place of the gauge when the figure could not be
 /// worked out.
 public struct HAEnergyGaugeCard: View {
+    @Environment(\.haTextColors) private var textColors
+
     private enum Kind {
         case value(color: Color)
         case needle(levels: [HAGaugeLevel])
@@ -150,7 +152,7 @@ public struct HAEnergyGaugeCard: View {
             if case let .fallback(text) = kind {
                 Text(text)
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(DesignSystem.Spaces.two)
@@ -182,7 +184,7 @@ public struct HAEnergyGaugeCard: View {
                                         }
                                         ZStack {
                                             Self.needle(width: width)
-                                                .fill(Color(uiColor: .label))
+                                                .fill(textColors.primary)
                                             Self.needle(width: width)
                                                 .stroke(Color.haCardBackground, lineWidth: width / 100)
                                         }
@@ -194,7 +196,7 @@ public struct HAEnergyGaugeCard: View {
                                     // bottom: the SVG `ha-gauge` fits around its text.
                                     Text(valueText)
                                         .font(.system(size: height * 0.4 / 1.17))
-                                        .foregroundStyle(Color(uiColor: .label))
+                                        .haTextStyle(.primary)
                                         .lineLimit(1)
                                         .minimumScaleFactor(0.05)
                                         .frame(width: width * 0.55, height: height * 0.4, alignment: .bottom)
@@ -206,7 +208,7 @@ public struct HAEnergyGaugeCard: View {
                         .environment(\.layoutDirection, .leftToRight)
                     Text(name)
                         .font(.system(size: 14))
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity)
@@ -217,7 +219,7 @@ public struct HAEnergyGaugeCard: View {
                 .overlay(alignment: .topTrailing) {
                     if let info {
                         MaterialDesignIconsImage(icon: .informationOutlineIcon, size: 24)
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .haTextStyle(.secondary)
                             .haEnergyTooltip(info)
                             .padding(DesignSystem.Spaces.half)
                     }

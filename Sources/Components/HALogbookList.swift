@@ -6,6 +6,7 @@ import SwiftUI
 /// SwiftUI counterpart of the frontend's `ha-logbook-renderer` and its `ha-logbook-entry` rows, in
 /// their `list` layout on a phone and their `timeline` layout where there is room.
 public struct HALogbookList: View {
+    @Environment(\.haTextColors) private var textColors
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     private let days: [HALogbookListDay]
@@ -83,14 +84,14 @@ public struct HALogbookList: View {
                             .monospacedDigit()
                     }
                     .font(.system(size: 12))
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
                     if let cause = entry.cause {
                         causeLine(cause)
                     }
                 }
                 .padding(.vertical, DesignSystem.Spaces.one)
                 MaterialDesignIconsImage(icon: .chevronRightIcon, size: 24)
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
                     .accessibilityHidden(true)
             }
             .frame(minHeight: 60)
@@ -108,7 +109,7 @@ public struct HALogbookList: View {
         HStack(alignment: .center, spacing: DesignSystem.Spaces.oneAndHalf) {
             Text(entry.time)
                 .font(.system(size: 12))
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
                 .monospacedDigit()
                 .lineLimit(1)
                 .frame(width: 72, alignment: .trailing)
@@ -121,7 +122,7 @@ public struct HALogbookList: View {
                 if let context = entry.context {
                     Text(context)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .lineLimit(1)
                 }
                 if let cause = entry.cause {
@@ -151,10 +152,10 @@ public struct HALogbookList: View {
     private func causeLine(_ cause: HALogbookListEntry.Cause) -> some View {
         (
             Text(cause.phrase)
-                + (cause.name.map { Text($0).fontWeight(.medium).foregroundColor(Color(uiColor: .label)) } ?? Text(""))
+                + (cause.name.map { Text($0).fontWeight(.medium).foregroundColor(textColors.primary) } ?? Text(""))
         )
         .font(.system(size: 12))
-        .foregroundStyle(Color(uiColor: .secondaryLabel))
+        .haTextStyle(.secondary)
         .lineLimit(1)
     }
 

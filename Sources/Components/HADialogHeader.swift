@@ -38,7 +38,7 @@ public struct HADialogHeader<Actions: View>: View {
                 if let overline {
                     Text(overline)
                         .font(.system(size: 12))
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                         .lineLimit(1)
                 }
                 Text(title)
@@ -47,7 +47,7 @@ public struct HADialogHeader<Actions: View>: View {
                 if let subtitle {
                     Text(subtitle)
                         .font(.system(size: 12))
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                         .lineLimit(1)
                 }
             }

@@ -42,7 +42,7 @@ public struct HAMetric: View {
             HStack(spacing: DesignSystem.Spaces.half) {
                 Text("\(roundedValue.formatted(.number.precision(.fractionLength(0 ... 1)).locale(locale))) %")
                     .font(DesignSystem.Font.subheadline)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     // The frontend reserves a fixed 48px so bars in a column start at the same x.
                     // A minimum rather than a fixed width, because a value that needs more room
                     // should push its bar over instead of ellipsizing to "93,8…".

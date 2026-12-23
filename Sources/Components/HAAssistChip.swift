@@ -8,6 +8,8 @@ import SwiftUI
 /// Outlined by default; `filled` swaps the outline for a solid fill, which the frontend adds on top
 /// of Material because Material 3 has no filled assist chip.
 public struct HAAssistChip: View {
+    @Environment(\.haTextColors) private var textColors
+
     private let label: String
     private let icon: MaterialDesignIcons?
     private let trailingIcon: MaterialDesignIcons?
@@ -38,7 +40,7 @@ public struct HAAssistChip: View {
         if isActive {
             .haPrimary.opacity(0.15)
         } else if filled {
-            Color(uiColor: .label).opacity(0.08)
+            textColors.primary.opacity(0.08)
         } else {
             .clear
         }

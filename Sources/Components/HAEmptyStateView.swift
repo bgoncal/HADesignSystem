@@ -27,7 +27,7 @@ public struct HAEmptyStateView<Actions: View>: View {
         VStack(spacing: DesignSystem.Spaces.four) {
             if let icon {
                 MaterialDesignIconsImage(icon: icon, size: 64)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
             }
             if let heading {
                 Text(heading)
@@ -36,7 +36,7 @@ public struct HAEmptyStateView<Actions: View>: View {
             if let description {
                 Text(description)
                     .font(DesignSystem.Font.body)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
             }
             actions
         }

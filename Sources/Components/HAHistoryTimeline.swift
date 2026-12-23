@@ -151,13 +151,13 @@ public struct HAHistoryTimeline: View {
                     if showsNames, !namesBelowBars, !namesBesideBars {
                         Text(row.name)
                             .font(.system(size: 12))
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                     }
                     HStack(spacing: Self.sideNameMargin) {
                     if let sideNameWidth {
                         Text(row.name)
                             .font(.system(size: 12))
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                             .lineLimit(1)
                             .truncationMode(.tail)
                             .frame(width: sideNameWidth, alignment: .trailing)
@@ -199,7 +199,7 @@ public struct HAHistoryTimeline: View {
                     if showsNames, namesBelowBars {
                         Text(row.name)
                             .font(.system(size: 12))
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                             .lineLimit(1)
                             .padding(.leading, 2)
                     }
@@ -254,7 +254,7 @@ fileprivate extension HAHistoryTimeline {
                     .frame(width: 1, height: HAHistoryTimeline.axisMarkHeight)
                 Text(text)
                     .font(.system(size: 12, weight: isEmphasized ? .bold : .regular))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .lineLimit(1)
                     .fixedSize()
                     .onGeometryChange(for: CGFloat.self, of: \.size.width) { labelWidth = $0 }

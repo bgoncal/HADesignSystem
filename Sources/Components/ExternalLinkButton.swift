@@ -41,7 +41,7 @@ public struct ExternalLinkButton: View {
                 Text(title)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .multilineTextAlignment(.leading)
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .font(.body.bold())
             }
         }
@@ -80,7 +80,7 @@ public struct ActionLinkButton: View {
                 Text(title)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .multilineTextAlignment(.leading)
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .font(.body.bold())
             }
         })

@@ -22,12 +22,12 @@ public struct HASwitchField: View {
             VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
                 Text(label)
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
                 if let helper {
                     Text(helper)
                         .font(.system(size: 14))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

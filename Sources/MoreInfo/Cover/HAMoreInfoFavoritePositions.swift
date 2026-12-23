@@ -26,7 +26,7 @@ public struct HAMoreInfoFavoritePositions: View {
                 Button(action: position.action) {
                     Text(position.title)
                         .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(position.isActive ? Color.white : Color(uiColor: .label))
+                        .haTextStyle(.primary, unless: position.isActive ? Color.white : nil)
                         .frame(width: Self.size.width, height: Self.size.height)
                         .background(position.isActive ? activeColor : Color.haDisabled.opacity(0.2))
                         .clipShape(Capsule())

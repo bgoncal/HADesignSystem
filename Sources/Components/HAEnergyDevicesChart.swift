@@ -13,6 +13,7 @@ import SwiftUI
 /// 30%–50% ring inside it), names hidden on slices under 15°. The chart is `max(300, 28 × devices +
 /// 50)` points tall (`100` instead of `300` without the donut).
 public struct HAEnergyDevicesChart: View {
+    @Environment(\.haTextColors) private var textColors
     @Environment(\.locale) private var locale
     private let title: String?
     private let items: [HAEnergyDevicesChartItem]
@@ -78,7 +79,7 @@ public struct HAEnergyDevicesChart: View {
                 } label: {
                     MaterialDesignIconsImage(icon: mode == .pie ? .chartBarIcon : .chartDonutIcon, size: 24)
                         .rotationEffect(.degrees(90))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .frame(width: 48, height: 48)
                         .contentShape(Rectangle())
                 }
@@ -129,7 +130,7 @@ public struct HAEnergyDevicesChart: View {
                 ForEach(items) { item in
                     Text(item.name)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                         .lineLimit(1)
                         .truncationMode(.tail)
                         .frame(maxWidth: 100, maxHeight: .infinity, alignment: .trailing)
@@ -156,12 +157,12 @@ public struct HAEnergyDevicesChart: View {
                             .position(x: x, y: plotHeight / 2)
                         Text(mark.formatted(.number.locale(locale)))
                             .font(.system(size: 12))
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                             .fixedSize()
                             .position(x: x, y: plotHeight + axisLabelHeight / 2)
                     }
                     // The category axis line.
-                    Color(uiColor: .label)
+                    textColors.primary
                         .frame(width: 1, height: plotHeight)
                         .position(x: 0, y: plotHeight / 2)
                     ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
@@ -192,7 +193,7 @@ public struct HAEnergyDevicesChart: View {
                     // The value axis' name, past its end.
                     Text(unit)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                         .fixedSize()
                         .offset(x: 30, y: -axisLabelHeight - 2)
                 }
@@ -281,7 +282,7 @@ public struct HAEnergyDevicesChart: View {
                         let labelWidth = max((isRight ? size.width - end.x : end.x) - 5, 96)
                         Text(item.name)
                             .font(.system(size: 12))
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                             .multilineTextAlignment(isRight ? .leading : .trailing)
                             .frame(width: labelWidth, alignment: isRight ? .leading : .trailing)
                             .fixedSize(horizontal: false, vertical: true)
@@ -301,7 +302,7 @@ public struct HAEnergyDevicesChart: View {
                     Text(totalText(total))
                 }
                 .font(.system(size: 14, weight: .bold))
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
                 .lineSpacing(24 - 17)
                 .multilineTextAlignment(.center)
                 .frame(width: inner * 2 - 8)

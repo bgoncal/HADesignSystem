@@ -53,10 +53,10 @@ public struct HAMoreInfoStateCard<Trailing: View>: View {
                     .frame(width: Self.badgeSize, height: Self.badgeSize)
                 VStack(alignment: .leading, spacing: .zero) {
                     Text(name)
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                     if let lastChangedText {
                         Text(lastChangedText)
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .haTextStyle(.secondary)
                     }
                 }
                 .lineLimit(1)

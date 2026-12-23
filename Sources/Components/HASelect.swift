@@ -55,7 +55,7 @@ public struct HASelect<ID: Hashable>: View {
                         if let selectedTitle {
                             Text(selectedTitle)
                                 .font(.system(size: HAFormFieldMetrics.valueFontSize))
-                                .foregroundStyle(Color(uiColor: .label))
+                                .haTextStyle(.primary)
                                 .padding(.top, HAFormFieldMetrics.valueTop)
                         }
                     }

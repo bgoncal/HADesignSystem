@@ -11,6 +11,8 @@ import SwiftUI
 /// Which boxes appear is the caller's choice, because it is the wrapper's: `ha-duration-input`
 /// shows days and seconds for a script delay but hides both for a simple "wait 5 minutes".
 public struct HABaseTimeInput: View {
+    @Environment(\.haTextColors) private var textColors
+
     /// Whether hours run 0–23 or 1–12 beside an AM/PM select.
     public enum Format: Sendable {
         case twelve
@@ -122,14 +124,14 @@ public struct HABaseTimeInput: View {
             if let label {
                 Text(required ? "\(label) *" : label)
                     .font(DesignSystem.Font.subheadline)
-                    .foregroundStyle(disabled ? Color.haDisabled : .secondary)
+                    .haTextStyle(.secondary, unless: disabled ? Color.haDisabled : nil)
                     .fixedSize(horizontal: false, vertical: true)
             }
             fields
             if let helper {
                 Text(helper)
                     .font(.system(size: 12))
-                    .foregroundStyle(disabled ? Color.haDisabled : .secondary)
+                    .haTextStyle(.secondary, unless: disabled ? Color.haDisabled : nil)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -254,7 +256,7 @@ public struct HABaseTimeInput: View {
             HStack(spacing: .zero) {
                 Text(value.period.rawValue)
                     .font(.system(size: Self.valueFontSize))
-                    .foregroundStyle(Color.primary)
+                    .foregroundStyle(textColors.primary)
                 Spacer(minLength: .zero)
                 MaterialDesignIconsImage(icon: .menuDownIcon, size: 22)
                     .foregroundStyle(Color.haOnNeutralQuiet)
@@ -271,7 +273,7 @@ public struct HABaseTimeInput: View {
             onClear?()
         } label: {
             MaterialDesignIconsImage(icon: .closeIcon, size: 18)
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
                 .frame(width: DesignSystem.Spaces.five)
                 .frame(maxHeight: .infinity)
         }

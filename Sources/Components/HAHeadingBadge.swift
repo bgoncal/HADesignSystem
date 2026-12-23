@@ -33,7 +33,7 @@ public struct HAHeadingBadge: View {
             }
             Text(text)
                 .font(.system(size: 14))
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
         }
 
         if let action {

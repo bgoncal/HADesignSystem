@@ -29,6 +29,40 @@ extension DesignSystemComponent {
                     .padding(DesignSystem.Spaces.two)
                 },
             ]
+        case .themedText:
+            [
+                .init("A theme with its own primary and secondary text colours") {
+                    ThemedTextExample(palette: .galleryNight, page: .black)
+                },
+                .init("A theme without: the system's") {
+                    ThemedTextExample(palette: .galleryFlat, page: .haNeutralQuietFill)
+                },
+            ]
+        case .pageBackground:
+            [
+                .init("Picture: cover") {
+                    PageBackgroundExample(background: PageBackgroundExample.image(size: .cover))
+                },
+                .init("Picture: contain, at the bottom right") {
+                    PageBackgroundExample(
+                        background: PageBackgroundExample.image(size: .contain, position: .bottomTrailing)
+                    )
+                },
+                .init("Picture: its own size, repeated, at 40%") {
+                    PageBackgroundExample(
+                        background: PageBackgroundExample.image(size: .auto, repeats: true, opacity: 0.4)
+                    )
+                },
+                .init("Gradient: 135 degrees") {
+                    PageBackgroundExample(background: PageBackgroundExample.gradient(.angle(135)))
+                },
+                .init("Gradient: to the top right corner") {
+                    PageBackgroundExample(background: PageBackgroundExample.gradient(.corner(.topTrailing)))
+                },
+                .init("Gradient: outwards from the top") {
+                    PageBackgroundExample(background: PageBackgroundExample.gradient(.ellipse(center: .top)))
+                },
+            ]
         default:
             []
         }

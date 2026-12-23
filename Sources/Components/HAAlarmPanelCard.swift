@@ -45,7 +45,7 @@ public struct HAAlarmPanelCard: View {
                 VStack(spacing: DesignSystem.Spaces.micro) {
                     Text(name)
                         .font(DesignSystem.Font.body)
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                     Text(state)
                         .font(DesignSystem.Font.title2)
                         .foregroundStyle(stateColor)

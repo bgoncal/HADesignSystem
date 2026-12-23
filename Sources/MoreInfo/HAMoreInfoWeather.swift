@@ -148,7 +148,7 @@ public struct HAMoreInfoWeather: View {
                         .lineLimit(1)
                     Text(lastChangedText)
                         .font(.system(size: 14))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .lineLimit(1)
                 }
                 Spacer(minLength: DesignSystem.Spaces.oneAndHalf)
@@ -169,7 +169,7 @@ public struct HAMoreInfoWeather: View {
                     if let secondary {
                         Text(secondary)
                             .font(.system(size: 14))
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .haTextStyle(.secondary)
                             .lineLimit(1)
                     }
                 }
@@ -221,13 +221,13 @@ public struct HAMoreInfoWeather: View {
             if let attribution {
                 Text(attribution)
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
                     .padding(.top, DesignSystem.Spaces.two)
             }
         }
-        .foregroundStyle(Color(uiColor: .label))
+        .haTextStyle(.primary)
     }
 }
 
@@ -246,7 +246,7 @@ extension HAMoreInfoWeather {
                             VStack(spacing: DesignSystem.Spaces.micro) {
                                 Text(item.label)
                                     .font(.system(size: 14))
-                                    .foregroundStyle(Color(uiColor: day.header == nil ? .label : .secondaryLabel))
+                                    .haTextStyle(day.header == nil ? .primary : .secondary)
                                 if let condition = item.condition {
                                     HAWeatherStateIcon(condition, isNight: item.isNight, size: Self.forecastIconSize)
                                         .padding(.vertical, DesignSystem.Spaces.half)
@@ -255,7 +255,7 @@ extension HAMoreInfoWeather {
                                     .font(.system(size: 16))
                                 Text(item.low ?? " ")
                                     .font(.system(size: 14))
-                                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                    .haTextStyle(.secondary)
                                     .padding(.top, DesignSystem.Spaces.micro)
                             }
                             .lineLimit(1)

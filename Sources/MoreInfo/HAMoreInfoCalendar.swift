@@ -70,7 +70,7 @@ public struct HAMoreInfoCalendar: View {
                 Text(title)
                     .font(.system(size: 20, weight: .medium))
                     .lineLimit(1)
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: DesignSystem.Spaces.one)
                 if let onShowMore {
@@ -83,7 +83,7 @@ public struct HAMoreInfoCalendar: View {
                 if days.isEmpty {
                     Text(emptyText)
                         .font(.system(size: 14))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, DesignSystem.Spaces.three)
                 } else {
@@ -108,7 +108,7 @@ public struct HAMoreInfoCalendar: View {
             Divider()
             Text(day.title)
                 .font(.system(size: 16))
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
                 .padding(.vertical, DesignSystem.Spaces.one)
                 .accessibilityAddTraits(.isHeader)
             ForEach(day.events) { event in
@@ -119,10 +119,10 @@ public struct HAMoreInfoCalendar: View {
                         .frame(width: Self.dotSize, height: Self.dotSize)
                         .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 4 }
                     Text(event.time)
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .frame(width: 72, alignment: .leading)
                     Text(event.title)
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .font(.system(size: 14))

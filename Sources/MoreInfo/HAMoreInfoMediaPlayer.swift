@@ -140,7 +140,7 @@ public struct HAMoreInfoMediaPlayer: View {
                                 MaterialDesignIconsImage(icon: .musicNoteIcon, size: 36)
                             }
                         }
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .accessibilityLabel(Text(state))
                 }
             }
@@ -158,7 +158,7 @@ public struct HAMoreInfoMediaPlayer: View {
                         if let artist {
                             HAMarqueeText(artist, speed: 30)
                                 .font(.system(size: 16))
-                                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                .haTextStyle(.secondary)
                                 .frame(height: 24)
                         }
                     }
@@ -183,7 +183,7 @@ public struct HAMoreInfoMediaPlayer: View {
                             Text(Self.formatted(duration))
                         }
                         .font(.system(size: 11))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .monospacedDigit()
                     }
                 }

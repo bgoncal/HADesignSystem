@@ -103,7 +103,7 @@ public struct HACalendarMonthGrid: View {
                 HStack(spacing: DesignSystem.Spaces.half) {
                     Text(monthTitle)
                         .font(.headline)
-                        .foregroundStyle(isPickingMonth ? Color.haPrimary : Color(uiColor: .label))
+                        .haTextStyle(.primary, unless: isPickingMonth ? Color.haPrimary : nil)
                     Image(systemSymbol: .chevronRight)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color.haPrimary)
@@ -163,7 +163,7 @@ public struct HACalendarMonthGrid: View {
             ForEach(Array(ordered.enumerated()), id: \.offset) { _, symbol in
                 Text(symbol.uppercased(with: locale))
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .frame(maxWidth: .infinity)
@@ -225,7 +225,7 @@ public struct HACalendarMonthGrid: View {
                 Text(date.formatted(number))
                     .font(.title3.weight(isToday || isSelected ? .semibold : .regular))
                     .monospacedDigit()
-                    .foregroundStyle(isSelected ? Color.white : isToday ? Color.haPrimary : Color(uiColor: .label))
+                    .haTextStyle(.primary, unless: isSelected ? Color.white : isToday ? Color.haPrimary : nil)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .frame(width: circleSize, height: circleSize)

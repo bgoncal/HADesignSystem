@@ -42,7 +42,7 @@ public struct HASelectBox: View {
                 } label: {
                     HStack(alignment: .top, spacing: DesignSystem.Spaces.one) {
                         Image(systemSymbol: isSelected ? .largecircleFillCircle : .circle)
-                            .foregroundStyle(isSelected ? Color.haPrimary : .secondary)
+                            .haTextStyle(.secondary, unless: isSelected ? Color.haPrimary : nil)
                         VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
                             if let image = option.image {
                                 image
@@ -55,7 +55,7 @@ public struct HASelectBox: View {
                             if let description = option.description {
                                 Text(description)
                                     .font(.system(size: 12))
-                                    .foregroundStyle(.secondary)
+                                    .haSecondaryText()
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                         }

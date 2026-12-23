@@ -22,14 +22,14 @@ public struct HAWebFrameError: View {
     public var body: some View {
         VStack(spacing: DesignSystem.Spaces.one) {
             MaterialDesignIconsImage(icon: .webOffIcon, size: 32)
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
                 .accessibilityHidden(true)
             Text(title)
                 .font(.system(size: 16, weight: .medium))
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
             Text(message)
                 .font(.system(size: 14))
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let retryTitle {
                 Button(retryTitle, action: onRetry)

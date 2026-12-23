@@ -28,7 +28,7 @@ public struct HAMoreInfoVacuumNoAreas: View {
             MaterialDesignIconsImage(icon: .textureBoxIcon, size: Self.iconSize)
             Text(header)
                 .font(.system(size: 16, weight: .medium))
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
                 .padding(.top, DesignSystem.Spaces.oneAndHalf)
                 .padding(.bottom, DesignSystem.Spaces.one)
             Text(text)
@@ -46,7 +46,7 @@ public struct HAMoreInfoVacuumNoAreas: View {
                 .buttonStyle(.haCompact(.brand, appearance: .plain))
             }
         }
-        .foregroundStyle(Color(uiColor: .secondaryLabel))
+        .haTextStyle(.secondary)
         .padding(.vertical, DesignSystem.Spaces.four)
         .padding(.horizontal, DesignSystem.Spaces.two)
         .frame(maxWidth: Self.maxWidth)

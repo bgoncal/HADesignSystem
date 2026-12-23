@@ -99,7 +99,7 @@ public struct HAControlSelectMenu: View {
                     MaterialDesignIconsImage(icon: .menuDownIcon, size: 20)
                 }
             }
-            .foregroundStyle(isDisabled ? Color.secondary : Color(uiColor: .label))
+            .haTextStyle(.primary, unless: isDisabled ? Color.secondary : nil)
             .padding(.vertical, DesignSystem.Spaces.half)
             .padding(.horizontal, DesignSystem.Spaces.oneAndMicro)
             .frame(height: 48)

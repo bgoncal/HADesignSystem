@@ -126,16 +126,16 @@ public struct HAMarkdownText: View {
                 icon: checked ? .checkboxMarkedOutlineIcon : .checkboxBlankOutlineIcon,
                 size: 16
             )
-            .foregroundStyle(checked ? Color.haPrimary : .secondary)
+            .haTextStyle(.secondary, unless: checked ? Color.haPrimary : nil)
         } else if ordered {
             Text("\(position).")
                 .font(DesignSystem.Font.body)
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
                 .monospacedDigit()
         } else {
             Text("•")
                 .font(DesignSystem.Font.body)
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
         }
     }
 
@@ -159,7 +159,7 @@ public struct HAMarkdownText: View {
                 .frame(width: 3)
             Text(Self.inline(lines.joined(separator: " ")))
                 .font(DesignSystem.Font.body)
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: .zero)
         }

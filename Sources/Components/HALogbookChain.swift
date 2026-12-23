@@ -32,6 +32,7 @@ public struct HALogbookChain: View {
             }
         }
         .frame(maxWidth: .infinity)
+        .haThemedText()
         .background(Color.haCardBackground)
     }
 
@@ -45,7 +46,7 @@ public struct HALogbookChain: View {
                 if let secondary = item.secondary {
                     Text(secondary)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .lineLimit(1)
                 }
             }
@@ -58,13 +59,13 @@ public struct HALogbookChain: View {
                 if let time = item.time {
                     Text(time)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .monospacedDigit()
                 }
             }
             if item.isTappable {
                 MaterialDesignIconsImage(icon: .chevronRightIcon, size: 24)
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
                     .accessibilityHidden(true)
             }
         }

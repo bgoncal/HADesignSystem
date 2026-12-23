@@ -57,7 +57,7 @@ public struct HASegmentedBar: View {
                     }
                     if let description {
                         Text(description)
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                     }
                 }
                 .font(DesignSystem.Font.body)

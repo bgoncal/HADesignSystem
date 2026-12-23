@@ -65,7 +65,7 @@ public struct HAClockCard: View {
             if let title {
                 Text(title)
                     .font(DesignSystem.Font.body)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
             }
             Text(timeText)
                 .font(.system(size: size.rawValue, weight: .medium))
@@ -74,7 +74,7 @@ public struct HAClockCard: View {
             if showsDate {
                 Text(dateText)
                     .font(DesignSystem.Font.footnote)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
             }
         }
         .frame(maxWidth: .infinity)

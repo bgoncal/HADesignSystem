@@ -14,6 +14,8 @@ import SwiftUI
 /// lifted 100pt when there is a bottom row), with the SVG path data at `xMidYMid slice`. The
 /// diagram stays left to right in right-to-left languages, as the frontend's does.
 public struct HAEnergyDistributionCard: View {
+    @Environment(\.haTextColors) private var textColors
+
     /// One source or sink, with the figure already formatted. Only for the summary form of
     /// ``init(title:sources:consumption:)``.
     public struct Item: Identifiable, Sendable {
@@ -143,7 +145,7 @@ public struct HAEnergyDistributionCard: View {
                                 }
                                 Text(source.name)
                                     .font(.system(size: 12))
-                                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                    .haTextStyle(.secondary)
                                     .lineLimit(1)
                             }
                             .frame(maxWidth: .infinity)
@@ -155,7 +157,7 @@ public struct HAEnergyDistributionCard: View {
                         }
                         Text(consumption.name)
                             .font(.system(size: 12))
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .haTextStyle(.secondary)
                             .lineLimit(1)
                     }
                 }
@@ -179,7 +181,7 @@ public struct HAEnergyDistributionCard: View {
         let returnColor = FrontendColors.energyGridReturnColor.color
         let batteryInColor = FrontendColors.energyBatteryInColor.color
         let batteryOutColor = FrontendColors.energyBatteryOutColor.color
-        let secondary = Color(uiColor: .secondaryLabel)
+        let secondary = textColors.secondary
 
         return VStack(spacing: .zero) {
             if hasTopRow {
@@ -510,7 +512,7 @@ public struct HAEnergyDistributionCard: View {
                 } else if HAEnergyDistributionFlows.hasFlow(flows.gridToBattery) {
                     consumptionColor
                 } else {
-                    Color(uiColor: .label)
+                    textColors.primary
                 }
                 lines.append(.init(id: "battery-grid", path: Path { path in
                     path.move(to: CGPoint(x: 45, y: 100))

@@ -27,7 +27,7 @@ public struct HACardTitleBar: View {
             .overlay(alignment: .trailing) {
                 Button(action: onMore) {
                     MaterialDesignIconsImage(icon: .dotsVerticalIcon, size: 24)
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(moreLabel)

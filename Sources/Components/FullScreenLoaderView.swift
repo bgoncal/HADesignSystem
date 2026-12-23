@@ -127,7 +127,7 @@ private struct FullScreenLoaderPreviewDashboard: View {
                                 .font(DesignSystem.Font.footnote.bold())
                             Text(tile.state)
                                 .font(DesignSystem.Font.caption)
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                         }
                         Spacer(minLength: 0)
                     }

@@ -48,7 +48,7 @@ public struct HAGlanceCard: View {
                         if showsNames {
                             Text(item.name)
                                 .font(.system(size: 12))
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                                 .lineLimit(1)
                         }
                         if let icon = item.icon {

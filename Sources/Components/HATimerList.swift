@@ -6,6 +6,8 @@ import SwiftUI
 /// with a minute to add, pause or resume and cancel at its end, and a button to add a timer on top.
 /// The SwiftUI counterpart of the frontend's `ha-timer-list`.
 public struct HATimerList: View {
+    @Environment(\.haTextColors) private var textColors
+
     private let items: [HATimerListItem]?
     private let emptyText: String
     private let labels: HATimerListLabels
@@ -50,7 +52,7 @@ public struct HATimerList: View {
                 // `.empty`: centred, `--ha-space-4` above and below.
                 Text(emptyText)
                     .font(DesignSystem.Font.body)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, DesignSystem.Spaces.two)
             } else if let items {
@@ -69,11 +71,11 @@ public struct HATimerList: View {
                         .font(.system(size: 24).monospacedDigit())
                         .foregroundStyle(
                             item.state == .finished ? Color.haErrorColor
-                                : item.state == .paused ? .secondary : Color(uiColor: .label)
+                                : item.state == .paused ? textColors.secondary : textColors.primary
                         )
                     Text(item.name)
                         .font(DesignSystem.Font.body)
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                         .lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

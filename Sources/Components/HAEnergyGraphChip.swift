@@ -17,7 +17,7 @@ public struct HAEnergyGraphChip: View {
     public var body: some View {
         Text(text)
             .font(.system(size: 14, weight: .medium))
-            .foregroundStyle(Color(uiColor: .label))
+            .haTextStyle(.primary)
             .lineLimit(1)
             .padding(.vertical, DesignSystem.Spaces.half)
             .padding(.horizontal, DesignSystem.Spaces.one)

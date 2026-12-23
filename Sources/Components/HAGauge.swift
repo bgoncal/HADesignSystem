@@ -8,6 +8,8 @@ import SwiftUI
 /// the arc is banded by colour and a needle points at the value instead. This is a different shape
 /// from `WidgetGaugeArcView`, which sweeps 270° for the Home Screen — they are not interchangeable.
 public struct HAGauge: View {
+    @Environment(\.haTextColors) private var textColors
+
     private let value: Double
     private let min: Double
     private let max: Double
@@ -74,7 +76,7 @@ public struct HAGauge: View {
             if let label {
                 Text(label)
                     .font(DesignSystem.Font.footnote)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
             }
         }
         .accessibilityElement(children: .combine)
@@ -130,7 +132,7 @@ public struct HAGauge: View {
     /// for the reading.
     private func needle(diameter: CGFloat) -> some View {
         Capsule()
-            .fill(Color(uiColor: .label))
+            .fill(textColors.primary)
             .frame(width: diameter * 0.05, height: lineWidth)
             .frame(width: diameter, height: diameter / 2, alignment: .top)
             .offset(y: -(diameter / 2 - lineWidth) / 2 + lineWidth / 2)

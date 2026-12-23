@@ -16,7 +16,7 @@ public struct HAStatusLine: View {
                 .controlSize(.small)
             Text(text)
                 .font(DesignSystem.Font.footnote)
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)

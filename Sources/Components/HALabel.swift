@@ -9,6 +9,8 @@ import SwiftUI
 /// as the frontend does with `getContrastedColorHex`. Without one it falls back to a wash of the
 /// text colour.
 public struct HALabel: View {
+    @Environment(\.haTextColors) private var textColors
+
     private let text: String
     private let icon: MaterialDesignIcons?
     private let color: Color?
@@ -29,7 +31,7 @@ public struct HALabel: View {
     }
 
     private var foregroundColor: Color {
-        guard let color else { return Color(uiColor: .label) }
+        guard let color else { return textColors.primary }
         return color.contrastingForeground
     }
 
@@ -50,7 +52,7 @@ public struct HALabel: View {
         .foregroundStyle(foregroundColor)
         .padding(.horizontal, dense ? DesignSystem.Spaces.oneAndHalf : DesignSystem.Spaces.two)
         .frame(height: dense ? 20 : 32)
-        .background(color ?? Color(uiColor: .label).opacity(0.15))
+        .background(color ?? textColors.primary.opacity(0.15))
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
         .overlay(
             // `strokeBorder`, not `stroke`: a centred stroke would put half its width outside the

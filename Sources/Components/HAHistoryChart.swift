@@ -10,6 +10,7 @@ import SwiftUI
 /// interpolation a sensor's history wants, the optional fill under a lone series, and a legend that
 /// only appears when there is more than one line to tell apart.
 public struct HAHistoryChart: View {
+    @Environment(\.haTextColors) private var textColors
     @Environment(\.locale) private var locale
     private let series: [HAChartSeries]
     private let isStepped: Bool
@@ -187,7 +188,7 @@ public struct HAHistoryChart: View {
                         }
                     }
                     .font(.system(size: 12))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .foregroundStyle(textColors.primary)
                 }
             }
             .chartXAxis {
@@ -202,7 +203,7 @@ public struct HAHistoryChart: View {
                                     .formatted(Date.FormatStyle(locale: locale, timeZone: timeZone).hour().minute())
                             )
                             .font(.system(size: 12, weight: isAxisLabelEmphasized?(date) == true ? .bold : .regular))
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                         }
                     }
                 }
@@ -224,7 +225,7 @@ public struct HAHistoryChart: View {
                     // Over the top of the value axis, where the frontend names the axis.
                     Text(unit)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                         .fixedSize()
                         .padding(.leading, DesignSystem.Spaces.three)
                         .offset(y: -DesignSystem.Spaces.two)
@@ -246,7 +247,7 @@ public struct HAHistoryChart: View {
                                 .frame(width: 8, height: 8)
                             Text(line.name)
                                 .font(.system(size: 12))
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                         }
                     }
                 }
@@ -273,7 +274,7 @@ public struct HAHistoryChart: View {
                         }
                     } label: {
                         MaterialDesignIconsImage(icon: isHidden ? .circleOutlineIcon : .checkCircleIcon, size: 18)
-                            .foregroundStyle(isHidden ? Color(uiColor: .secondaryLabel) : line.color)
+                            .haTextStyle(.secondary, unless: isHidden ? nil : line.color)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text(line.name))
@@ -283,11 +284,11 @@ public struct HAHistoryChart: View {
                     } label: {
                         HStack(spacing: DesignSystem.Spaces.half) {
                             Text(line.name)
-                                .foregroundStyle(isHidden ? Color(uiColor: .secondaryLabel) : Color(uiColor: .label))
+                                .haTextStyle(isHidden ? .secondary : .primary)
                                 .lineLimit(1)
                             if let value = legendValues?[line.id] {
                                 Text(value)
-                                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                    .haTextStyle(.secondary)
                                     .lineLimit(1)
                             }
                         }

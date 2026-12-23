@@ -58,7 +58,7 @@ public struct HAHeadingCard<Badges: View>: View {
                         .accessibilityHidden(true)
                 }
             }
-            .foregroundStyle(style == .title ? Color(uiColor: .label) : Color(uiColor: .secondaryLabel))
+            .haTextStyle(style == .title ? .primary : .secondary)
             Spacer(minLength: DesignSystem.Spaces.one)
             badges
         }

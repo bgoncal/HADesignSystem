@@ -10,6 +10,8 @@ import SwiftUI
 /// A problem colours and bolds the *value* only. The icon keeps its normal tint: it says which
 /// reading this is, and recolouring it would make the row harder to scan rather than easier.
 public struct HAPlantStatusCard: View {
+    @Environment(\.haTextColors) private var textColors
+
     private static let bannerHeight: CGFloat = 140
     /// `rgba(0, 0, 0, var(--dark-secondary-opacity))` — a flat band behind the name, not a gradient.
     private static let bannerScrimOpacity: Double = 0.54
@@ -89,15 +91,15 @@ public struct HAPlantStatusCard: View {
     private func column(_ attribute: HAPlantAttribute) -> some View {
         VStack(spacing: DesignSystem.Spaces.half) {
             MaterialDesignIconsImage(icon: attribute.icon, size: 24)
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
             Text(attribute.value)
                 .font(DesignSystem.Font.body)
                 .fontWeight(attribute.isProblem ? .bold : .regular)
-                .foregroundStyle(attribute.isProblem ? Color.haErrorColor : .primary)
+                .foregroundStyle(attribute.isProblem ? Color.haErrorColor : textColors.primary)
             if let unit = attribute.unit {
                 Text(unit)
                     .font(DesignSystem.Font.footnote)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
             }
         }
         .frame(maxWidth: .infinity)

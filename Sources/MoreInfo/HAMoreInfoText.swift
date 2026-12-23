@@ -42,7 +42,7 @@ public struct HAMoreInfoText: View {
             VStack(alignment: .leading, spacing: .zero) {
                 Text(name)
                     .font(.system(size: 11))
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
                     .lineLimit(1)
                 Group {
                     if isPassword {

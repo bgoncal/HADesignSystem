@@ -49,7 +49,7 @@ public struct HATextArea: View {
                 // What is written, drawn as text while the field is not being typed in, and what
                 // sizes the box: three lines at least, as the frontend's `rows="3"`.
                 Text(text.isEmpty ? "\n\n" : (text.hasSuffix("\n") ? text + " " : text))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .frame(maxWidth: .infinity, minHeight: 54, alignment: .topLeading)
                     .opacity(isFocused || text.isEmpty ? 0 : 1)
                     .accessibilityHidden(true)

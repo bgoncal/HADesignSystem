@@ -8,6 +8,7 @@ import SwiftUI
 /// grows from a centre tick — exports to the left in the return colour, imports to the right in the
 /// consumption colour, both at 30%, with the net laid over them in full colour on its side.
 public struct HAEnergyGridBalance: View {
+    @Environment(\.haTextColors) private var textColors
     @Environment(\.accessibilityReduceMotion) private var reducesMotion
     private let title: String
     private let imported: Double
@@ -73,7 +74,7 @@ public struct HAEnergyGridBalance: View {
                     VStack(alignment: .leading, spacing: .zero) {
                         Text(title)
                             .font(.system(size: 14, weight: .medium))
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                             .lineLimit(1)
                             .frame(minHeight: 20)
                         FlowLayout(spacing: .zero) {
@@ -81,12 +82,12 @@ public struct HAEnergyGridBalance: View {
                                 .foregroundStyle(consumption)
                                 .haEnergyTooltip(importedTooltip)
                             Text(verbatim: " - ")
-                                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                .haTextStyle(.secondary)
                             Text(exportedText)
                                 .foregroundStyle(returned)
                                 .haEnergyTooltip(exportedTooltip)
                             Text(verbatim: " = ")
-                                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                .haTextStyle(.secondary)
                             Text(netText)
                                 .foregroundStyle(isConsumption ? consumption : returned)
                                 .haEnergyTooltip(netTooltip)
@@ -155,7 +156,7 @@ public struct HAEnergyGridBalance: View {
                 .frame(height: 42)
                 .overlay {
                     // The centre tick, 2pt wide, standing 6pt proud of the bar at both ends.
-                    Color(uiColor: .label)
+                    textColors.primary
                         .frame(width: 2, height: 42 + 12)
                         .allowsHitTesting(false)
                 }

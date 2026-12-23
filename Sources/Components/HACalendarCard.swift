@@ -8,6 +8,8 @@ import SwiftUI
 /// phone that is unreadable, so this keeps the month as a grid of dots — one per event, coloured by
 /// calendar — and puts the titles in a list below, which is how a native calendar reads.
 public struct HACalendarCard: View {
+    @Environment(\.haTextColors) private var textColors
+
     private static let dayCellHeight: CGFloat = 36
     private static let dotSize: CGFloat = 5
     /// Beyond three, the dots would crowd the cell and stop reading as a count.
@@ -78,7 +80,7 @@ public struct HACalendarCard: View {
             ForEach(Array(orderedWeekdaySymbols.enumerated()), id: \.offset) { _, symbol in
                 Text(symbol)
                     .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     .frame(maxWidth: .infinity)
             }
         }
@@ -130,7 +132,7 @@ public struct HACalendarCard: View {
         return VStack(spacing: DesignSystem.Spaces.micro) {
             Text(String(workingCalendar.component(.day, from: day)))
                 .font(.system(size: 14))
-                .foregroundStyle(isSelected ? Color.white : .primary)
+                .foregroundStyle(isSelected ? Color.white : textColors.primary)
                 .frame(width: 26, height: 26)
                 .background(isSelected ? Color.haPrimary : .clear)
                 .clipShape(Circle())
@@ -189,7 +191,7 @@ public struct HACalendarCard: View {
                             .fixedSize(horizontal: false, vertical: true)
                         Text(timeLabel(for: event))
                             .font(.system(size: 12))
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                     }
                     Spacer(minLength: .zero)
                 }

@@ -29,7 +29,7 @@ public struct HALogbookCauseBadge: View {
                     .background(FrontendColors.lightPrimaryColor.color, in: Circle())
             case let .icon(icon):
                 MaterialDesignIconsImage(icon: icon, size: Self.size)
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
             }
         }
         .accessibilityLabel(name)

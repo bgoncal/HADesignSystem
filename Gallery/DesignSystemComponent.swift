@@ -237,6 +237,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case iconPicker
     case formExpandable
     case haCardThemed
+    case themedText
+    case pageBackground
 
     /// The `home-assistant/frontend` element this component is the counterpart of, or `nil` when it
     /// has none and is the app's own.
@@ -471,6 +473,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .iconPicker: HAIconPicker.frontendComponentName
         case .formExpandable: HAFormExpandable<AnyView>.frontendComponentName
         case .haCardThemed: HACard<AnyView>.frontendComponentName
+        case .themedText: nil
+        case .pageBackground: HAPageBackgroundView.frontendComponentName
         }
     }
 
@@ -703,6 +707,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .iconPicker: HAIconPicker.frontendComponentVersion
         case .formExpandable: HAFormExpandable<AnyView>.frontendComponentVersion
         case .haCardThemed: HACard<AnyView>.frontendComponentVersion
+        case .themedText: nil
+        case .pageBackground: HAPageBackgroundView.frontendComponentVersion
         }
     }
 
@@ -936,6 +942,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .iconPicker: "Icon Picker"
         case .formExpandable: "Form Expandable"
         case .haCardThemed: "HA Card, Themed"
+        case .themedText: "Themed Text"
+        case .pageBackground: "HA Page Background"
         }
     }
 
@@ -983,7 +991,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .listItemNavigation, .sectionPanel, .messageCard, .picture, .cardWash,
              .webFrameCard, .map, .mapCard, .calendarMonth, .calendarMonthGrid, .fullCalendar, .timerList,
              .dateCard, .pictureElements, .logbookList, .logbookChain,
-             .logbookDetails, .mapOverview, .listItemBase, .startupProgressList, .haCardThemed:
+             .logbookDetails, .mapOverview, .listItemBase, .startupProgressList, .haCardThemed,
+             .themedText, .pageBackground:
             .containers
         case .progressView, .fullScreenLoader, .pill, .bar, .progressRing, .progressBar,
              .assistVoiceOrb, .statusLine, .startupProgressStatus:
@@ -4128,7 +4137,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
             formVariants
         case .listItemBase, .startupProgressStatus, .startupProgressList:
             startupVariants
-        case .haCardThemed:
+        case .haCardThemed, .themedText, .pageBackground:
             themeVariants
         case .assistVoiceOrb:
             // The orb animates, so every variant pins its timeline — otherwise the recorded image

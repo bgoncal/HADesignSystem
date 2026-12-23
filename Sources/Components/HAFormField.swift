@@ -55,7 +55,7 @@ public struct HAFormField<Control: View>: View {
             if let helperText {
                 Text(helperText)
                     .font(.system(size: 12))
-                    .foregroundStyle(isError ? Color.haErrorColor : .secondary)
+                    .haTextStyle(.secondary, unless: isError ? Color.haErrorColor : nil)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

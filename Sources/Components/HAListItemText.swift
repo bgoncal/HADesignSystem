@@ -20,13 +20,13 @@ public struct HAListItemText: View {
         VStack(alignment: .leading, spacing: .zero) {
             Text(headline)
                 .font(.system(size: 14))
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
                 .lineLimit(1)
             if let supportingText, !supportingText.isEmpty {
                 Text(supportingText)
                     // `--ha-font-size-s`.
                     .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     .lineLimit(wrapsSupportingText ? nil : 1)
                     .fixedSize(horizontal: false, vertical: wrapsSupportingText)
             }

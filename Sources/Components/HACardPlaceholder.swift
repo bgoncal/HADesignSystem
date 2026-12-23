@@ -17,13 +17,13 @@ public struct HACardPlaceholder: View {
         HACard {
             HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
                 MaterialDesignIconsImage(icon: .alertCircleOutlineIcon, size: 24)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                 VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
                     Text(title)
                         .font(DesignSystem.Font.subheadline.weight(.medium))
                     Text(message)
                         .font(DesignSystem.Font.footnote)
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

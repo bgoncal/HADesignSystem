@@ -40,7 +40,7 @@ public struct HAEntityCard: View {
                 HStack(alignment: .top) {
                     Text(name)
                         .font(DesignSystem.Font.body)
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                         .lineLimit(1)
                     Spacer(minLength: DesignSystem.Spaces.one)
                     if let icon {
@@ -55,13 +55,13 @@ public struct HAEntityCard: View {
                     if let unit {
                         Text(unit)
                             .font(DesignSystem.Font.body)
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                     }
                 }
                 if let footer {
                     Text(footer)
                         .font(DesignSystem.Font.footnote)
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                 }
             }
             .padding(DesignSystem.Spaces.two)

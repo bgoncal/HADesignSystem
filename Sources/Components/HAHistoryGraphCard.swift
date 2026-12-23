@@ -55,13 +55,13 @@ public struct HAHistoryGraphCard<Charts: View>: View {
         HStack(spacing: DesignSystem.Spaces.one) {
             Text(title)
                 .font(DesignSystem.Font.title2)
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
             if let onOpenLink {
                 Button(action: onOpenLink) {
                     MaterialDesignIconsImage(icon: .chevronRightIcon, size: 24)
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }

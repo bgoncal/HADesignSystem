@@ -63,12 +63,12 @@ public struct HAColorTemperatureInput: View {
             HStack {
                 Text(label)
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                 Spacer(minLength: DesignSystem.Spaces.one)
                 if let value {
                     Text("\(Int(value.rounded())) \(unit)")
                         .font(.system(size: 14))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .monospacedDigit()
                 }
             }

@@ -44,7 +44,7 @@ public struct HAForecastGraph: View {
                 Text(text)
                     // `--ha-font-size-s`.
                     .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             } else {
                 Canvas { context, size in
@@ -121,7 +121,7 @@ public struct HAForecastGraph: View {
                     }
                     .font(.system(size: 9))
                     .lineLimit(1)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     .frame(height: Self.labelHeight)
                 }
             }

@@ -38,7 +38,7 @@ public struct HALogbookCard: View {
             if entries.isEmpty {
                 Text(emptyMessage ?? "")
                     .font(DesignSystem.Font.body)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(DesignSystem.Spaces.two)
             } else {
@@ -56,7 +56,7 @@ public struct HALogbookCard: View {
         HStack(alignment: .top, spacing: DesignSystem.Spaces.one) {
             Text(time(for: entry))
                 .font(.system(size: 12))
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
                 .frame(width: Self.timeColumnWidth, alignment: .trailing)
                 // The time sits on the first line of the message rather than at the top of the
                 // block, so a two-line message keeps its timestamp beside its first words.
@@ -68,7 +68,7 @@ public struct HALogbookCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Text(entry.message)
                     .font(.system(size: 13))
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: .zero)

@@ -26,7 +26,7 @@ public struct HAMoreInfoCoverButtons: View {
                             .font(.system(size: 12, weight: .medium))
                             .lineLimit(1)
                     }
-                    .foregroundStyle(button.isDisabled ? Color.haDisabledText : Color(uiColor: .label))
+                    .haTextStyle(.primary, unless: button.isDisabled ? Color.haDisabledText : nil)
                     .frame(maxWidth: Self.buttonMaxWidth)
                     .frame(height: Self.buttonHeight)
                     .background(Color.haDisabled.opacity(0.2))

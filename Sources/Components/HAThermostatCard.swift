@@ -97,7 +97,7 @@ public struct HAThermostatCard<Features: View>: View {
             VStack(spacing: DesignSystem.Spaces.two) {
                 Text(name)
                     .font(DesignSystem.Font.body)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                 ZStack {
                     dial
                     VStack(spacing: .zero) {
@@ -106,17 +106,17 @@ public struct HAThermostatCard<Features: View>: View {
                                 .font(.system(size: 40, weight: .medium))
                             Text(unit)
                                 .font(DesignSystem.Font.body)
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                         }
                         if let secondaryText {
                             Text(secondaryText)
                                 .font(DesignSystem.Font.footnote)
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                         }
                         if let action {
                             Text(action)
                                 .font(DesignSystem.Font.footnote)
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                         }
                     }
                 }

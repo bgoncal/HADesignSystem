@@ -12,6 +12,7 @@ import SwiftUI
 /// 14pt; under 275pt the arrows move into the menu too. The labels arrive formatted — how a period
 /// reads depends on its shape and the locale, which are the app's business.
 public struct HAEnergyDateSelection: View {
+    @Environment(\.haTextColors) private var textColors
     @State private var width: CGFloat = 0
     private let title: String
     private let subtitle: String?
@@ -83,7 +84,7 @@ public struct HAEnergyDateSelection: View {
             HStack(spacing: .zero) {
                 Button(action: onPickPeriod) {
                     MaterialDesignIconsImage(icon: .calendarIcon, size: isNarrow ? 16 : 24)
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                         .frame(width: isNarrow ? 24 : 48, height: isNarrow ? 24 : 48)
                         .contentShape(Rectangle())
                 }
@@ -95,11 +96,11 @@ public struct HAEnergyDateSelection: View {
                     VStack(alignment: .leading, spacing: .zero) {
                         Text(title)
                             .font(.system(size: isNarrow ? 14 : 20, weight: .medium))
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                         if let subtitle {
                             Text(subtitle)
                                 .font(.system(size: isNarrow ? 12 : 14))
-                                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                .haTextStyle(.secondary)
                         }
                     }
                     .lineLimit(1)
@@ -128,7 +129,7 @@ public struct HAEnergyDateSelection: View {
                             .foregroundStyle(Color.haCardBackground)
                             .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)
                             .frame(height: 32)
-                            .background(Capsule().fill(Color(uiColor: .label)))
+                            .background(Capsule().fill(textColors.primary))
                     }
                     .buttonStyle(.plain)
                     .padding(.leading, DesignSystem.Spaces.one)
@@ -138,7 +139,7 @@ public struct HAEnergyDateSelection: View {
                     Button(action: onPrevious) {
                         MaterialDesignIconsImage(icon: previousIcon, size: 24)
                             .flipsForRightToLeftLayoutDirection(true)
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                             .frame(width: 48, height: 48)
                             .contentShape(Rectangle())
                     }
@@ -147,7 +148,7 @@ public struct HAEnergyDateSelection: View {
                     Button(action: onNext) {
                         MaterialDesignIconsImage(icon: nextIcon, size: 24)
                             .flipsForRightToLeftLayoutDirection(true)
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                             .frame(width: 48, height: 48)
                             .contentShape(Rectangle())
                     }
@@ -214,7 +215,7 @@ public struct HAEnergyDateSelection: View {
                     }
                 } label: {
                     MaterialDesignIconsImage(icon: .dotsVerticalIcon, size: 24)
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                         .frame(width: 48, height: 48)
                         .contentShape(Rectangle())
                 }

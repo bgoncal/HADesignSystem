@@ -46,7 +46,7 @@ public struct HAMoreInfoVacuumCleanAreas: View {
                     }
                     Text(orderHint)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity)
                 }
@@ -72,7 +72,7 @@ public struct HAMoreInfoVacuumCleanAreas: View {
                     Text(title)
                         .font(.system(size: 14, weight: .medium))
                 }
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
             }

@@ -226,7 +226,7 @@ public struct HAStateControlCircularSlider: View {
             VStack(spacing: DesignSystem.Spaces.one) {
                 Text(label ?? " ")
                     .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(isDisabled ? Color.secondary : labelColor ?? Color(uiColor: .label))
+                    .haTextStyle(.primary, unless: isDisabled ? Color.secondary : labelColor)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: diameter * 0.6)

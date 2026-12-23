@@ -33,7 +33,7 @@ public struct HAMoreInfoSun: View {
             }
         }
         .font(.system(size: 14))
-        .foregroundStyle(Color(uiColor: .label))
+        .haTextStyle(.primary)
     }
 }
 

@@ -27,10 +27,10 @@ public struct HAMoreInfoVacuumAreaCard: View {
         Button(action: onTap) {
             VStack(spacing: DesignSystem.Spaces.one) {
                 MaterialDesignIconsImage(icon: area.icon, size: Self.iconSize)
-                    .foregroundStyle(order == nil ? Color(uiColor: .secondaryLabel) : Color.haPrimary)
+                    .haTextStyle(.secondary, unless: order == nil ? nil : Color.haPrimary)
                 Text(area.name)
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .multilineTextAlignment(.center)
                     .frame(minHeight: Self.nameMinHeight)
             }

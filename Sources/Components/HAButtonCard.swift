@@ -50,7 +50,7 @@ public struct HAButtonCard: View {
                     if let state {
                         Text(state)
                             .font(DesignSystem.Font.footnote)
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                             .lineLimit(1)
                     }
                 }

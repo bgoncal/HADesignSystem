@@ -7,6 +7,8 @@ import SwiftUI
 ///
 /// The angle maths lives in ``HACircularSliderScale`` so it can be tested apart from the drawing.
 public struct HAControlCircularSlider: View {
+    @Environment(\.haTextColors) private var textColors
+
     /// Which side of the target the colour fills, the frontend's `ControlCircularSliderMode`.
     public enum Mode: String, CaseIterable, Sendable {
         /// From the minimum up to the target: heating.
@@ -124,7 +126,7 @@ public struct HAControlCircularSlider: View {
         ZStack {
             ring(from: 0, to: 1, color: trackColor.opacity(0.3))
             if let current, !isCurrentOutOfRange(current) {
-                dot(at: scale.percentage(for: current), color: Color(uiColor: .label).opacity(0.5))
+                dot(at: scale.percentage(for: current), color: textColors.primary.opacity(0.5))
             }
             if !isDisabled {
                 if isDual {

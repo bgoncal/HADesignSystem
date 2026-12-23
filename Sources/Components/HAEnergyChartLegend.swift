@@ -31,7 +31,7 @@ public struct HAEnergyChartLegend: View {
                 let isHidden = hidden.contains(item.id)
                 HStack(spacing: .zero) {
                     MaterialDesignIconsImage(icon: isHidden ? .circleOutlineIcon : .checkCircleIcon, size: 18)
-                        .foregroundStyle(isHidden ? Color(uiColor: .secondaryLabel) : item.color)
+                        .haTextStyle(.secondary, unless: isHidden ? nil : item.color)
                         // A touch target the height of the row, tight to its own name.
                         .padding(.vertical, 11)
                         .padding(.leading, 11)
@@ -51,7 +51,7 @@ public struct HAEnergyChartLegend: View {
                         .accessibilityLabel(Text(item.name))
                         .accessibilityAddTraits(isHidden ? .isButton : [.isButton, .isSelected])
                     Text(item.name)
-                        .foregroundStyle(isHidden ? Color(uiColor: .secondaryLabel) : Color(uiColor: .label))
+                        .haTextStyle(isHidden ? .secondary : .primary)
                         .lineLimit(1)
                         .truncationMode(.tail)
                         .onTapGesture {
@@ -61,7 +61,7 @@ public struct HAEnergyChartLegend: View {
                         }
                     if let value = item.value {
                         Text(value)
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .haTextStyle(.secondary)
                             .lineLimit(1)
                             .fixedSize()
                             .padding(.leading, DesignSystem.Spaces.half)

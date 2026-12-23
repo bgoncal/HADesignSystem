@@ -168,7 +168,7 @@ public struct HAMoreInfoUpdate: View {
                         if let description = backup.description {
                             Text(description)
                                 .font(.system(size: 12))
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)

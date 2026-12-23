@@ -37,20 +37,20 @@ public struct HAEmptyStateCard<Actions: View>: View {
         VStack(spacing: DesignSystem.Spaces.two) {
             if let icon {
                 MaterialDesignIconsImage(icon: icon, size: Self.iconSize)
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
                     .accessibilityHidden(true)
             }
             if let title {
                 // `--ha-font-size-xl` at weight 500.
                 Text(title)
                     .font(.system(size: 20, weight: .medium))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .accessibilityAddTraits(.isHeader)
             }
             if let content {
                 Text(content)
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
             }
             if hasActions {
                 FlowLayout(spacing: DesignSystem.Spaces.one, centersRows: true) {

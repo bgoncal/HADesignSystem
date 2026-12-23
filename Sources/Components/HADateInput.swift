@@ -7,6 +7,8 @@ import SwiftUI
 /// The field itself is never typed into — the frontend's is read-only too, and opens a dialog. The
 /// sheet is a plain graphical `DatePicker`, which is the platform's calendar dialog.
 public struct HADateInput: View {
+    @Environment(\.haTextColors) private var textColors
+
     private static let fieldHeight: CGFloat = 56
 
     @Environment(\.locale) private var locale
@@ -73,13 +75,14 @@ public struct HADateInput: View {
             if let helper {
                 Text(helper)
                     .font(.system(size: 12))
-                    .foregroundStyle(disabled ? Color.haDisabled : .secondary)
+                    .haTextStyle(.secondary, unless: disabled ? Color.haDisabled : nil)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
         .opacity(disabled ? 0.5 : 1)
         .sheet(isPresented: $isPickerPresented) {
             calendarSheet
+                .haSystemText()
         }
     }
 
@@ -103,7 +106,7 @@ public struct HADateInput: View {
                     value = nil
                 } label: {
                     MaterialDesignIconsImage(icon: .closeIcon, size: 18)
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text(HADesignSystemEnvironment.current.strings.clearValue))
@@ -127,12 +130,12 @@ public struct HADateInput: View {
                 if let label {
                     Text(required ? "\(label) *" : label)
                         .font(.system(size: 12))
-                        .foregroundStyle(.secondary)
+                        .haSecondaryText()
                 }
                 // `--ha-font-size-m`, as the frontend's field writes its value.
                 Text(formattedValue)
                     .font(.system(size: 14))
-                    .foregroundStyle(Color.primary)
+                    .foregroundStyle(textColors.primary)
             }
             Spacer(minLength: DesignSystem.Spaces.one)
             MaterialDesignIconsImage(icon: .calendarIcon, size: 24)

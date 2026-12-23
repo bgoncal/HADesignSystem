@@ -20,7 +20,7 @@ public struct HAListItemValue<Value: View>: View {
     public var body: some View {
         HAListItemValueLayout {
             Text(label)
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
                 .frame(maxWidth: .infinity, alignment: .leading)
             value
                 .multilineTextAlignment(.trailing)
@@ -29,6 +29,7 @@ public struct HAListItemValue<Value: View>: View {
         .padding(.vertical, DesignSystem.Spaces.one)
         .padding(.horizontal, HAGroupedList<EmptyView>.rowPadding)
         .frame(maxWidth: .infinity, minHeight: Self.minHeight)
+        .haThemedText()
         .background(Color.haCardBackground)
         .accessibilityElement(children: .combine)
     }

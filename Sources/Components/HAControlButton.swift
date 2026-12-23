@@ -5,6 +5,8 @@ import SwiftUI
 /// A square, quietly-filled icon button sized to sit beside a slider or a switch in a tile. The
 /// SwiftUI counterpart of the frontend's `ha-control-button`.
 public struct HAControlButton: View {
+    @Environment(\.haTextColors) private var textColors
+
     private let icon: MaterialDesignIcons?
     private let title: String?
     private let label: String
@@ -82,7 +84,7 @@ public struct HAControlButton: View {
             return .white
         }
         // A glyph takes the tint as well as the fill; words keep the text's colour.
-        return (icon == nil ? nil : tint) ?? Color(uiColor: .label)
+        return (icon == nil ? nil : tint) ?? textColors.primary
     }
 
     @Environment(\.haControlCornerRadius) private var containerCornerRadius

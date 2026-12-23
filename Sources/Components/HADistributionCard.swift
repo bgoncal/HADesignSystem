@@ -83,7 +83,7 @@ public struct HADistributionCard: View {
                     if barSegments.allSatisfy({ hiddenSegmentIDs.contains($0.id) }) {
                         Text(noDataMessage ?? "")
                             .font(DesignSystem.Font.body)
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .haTextStyle(.secondary)
                             .multilineTextAlignment(.center)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, DesignSystem.Spaces.two)
@@ -157,12 +157,12 @@ public struct HADistributionCard: View {
                 .fill(segment.color)
                 .frame(width: Self.bulletSize, height: Self.bulletSize)
             Text(segment.label ?? "")
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
                 .strikethrough(isHidden)
                 .lineLimit(1)
             if let value = segment.formattedValue {
                 Text(value)
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
                     .lineLimit(1)
                     .padding(.leading, DesignSystem.Spaces.half)
             }
@@ -183,11 +183,11 @@ public struct HADistributionCard: View {
     private var emptyState: some View {
         VStack(spacing: DesignSystem.Spaces.one) {
             MaterialDesignIconsImage(icon: .chartBoxIcon, size: 48)
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
                 .opacity(0.3)
             Text(emptyMessage ?? "")
                 .font(DesignSystem.Font.body)
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }

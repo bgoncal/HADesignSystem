@@ -81,7 +81,7 @@ public struct HAInput<Start: View, End: View>: View {
                     HStack(spacing: .zero) {
                         if let prefix {
                             Text(prefix)
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                         }
                         Group {
                             if type.isSecure, !isRevealed {
@@ -97,7 +97,7 @@ public struct HAInput<Start: View, End: View>: View {
                         .autocorrectionDisabled(keepsCase)
                         if let suffix {
                             Text(suffix)
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                                 .padding(.leading, DesignSystem.Spaces.half)
                         }
                     }

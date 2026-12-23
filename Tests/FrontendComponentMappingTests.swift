@@ -28,6 +28,8 @@ struct FrontendComponentMappingTests {
         // What stands in for a card, a feature or a picture the app cannot draw yet, and the
         // line that says the app is still connecting: the native renderer's own.
         .cardPlaceholder,
+        // Not an element: the text colours every themed surface gives what stands on it.
+        .themedText,
         .featurePlaceholder,
         .picturePlaceholder,
         .statusLine,

@@ -69,7 +69,7 @@ public struct HAMoreInfoBattery: View {
             }
             MaterialDesignIconsImage(icon: icon, size: 20)
         }
-        .foregroundStyle(.secondary)
+        .haSecondaryText()
         .accessibilityElement(children: .combine)
     }
 }

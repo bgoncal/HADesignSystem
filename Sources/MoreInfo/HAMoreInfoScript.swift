@@ -83,7 +83,7 @@ public struct HAMoreInfoScript<Fields: View>: View {
             if let description, !description.isEmpty {
                 Text(description)
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom, DesignSystem.Spaces.two)
             }
@@ -91,7 +91,7 @@ public struct HAMoreInfoScript<Fields: View>: View {
             // whether or not anything waits.
             Text(queueText ?? " ")
                 .font(.system(size: 14))
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, minHeight: Self.queueHeight, maxHeight: Self.queueHeight)
                 .padding(.bottom, DesignSystem.Spaces.two)
@@ -101,12 +101,12 @@ public struct HAMoreInfoScript<Fields: View>: View {
                 VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
                     Text(fieldsTitle)
                         .font(.system(size: 14, weight: .bold))
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                     fields
                     if let fieldsNote {
                         Text(fieldsNote)
                             .font(.system(size: 12))
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .haTextStyle(.secondary)
                     }
                 }
                 .padding(DesignSystem.Spaces.two)
@@ -138,7 +138,7 @@ public struct HAMoreInfoScript<Fields: View>: View {
                     .font(.system(size: 14, weight: .medium))
                     .lineLimit(1)
             }
-            .foregroundStyle(isEnabled ? Color(uiColor: .label) : Color.haDisabledText)
+            .haTextStyle(.primary, unless: isEnabled ? nil : Color.haDisabledText)
             .frame(maxWidth: .infinity, minHeight: Self.buttonHeight, maxHeight: Self.buttonHeight)
             .background(Color.haDisabled.opacity(0.2))
             .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.one))

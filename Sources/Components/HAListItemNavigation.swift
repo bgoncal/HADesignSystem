@@ -25,7 +25,7 @@ public struct HAListItemNavigation: View {
                 HAListItemText(headline: headline, supportingText: supportingText, wrapsSupportingText: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 MaterialDesignIconsImage(icon: .chevronRightIcon, size: 24)
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
             }
             .padding(.vertical, DesignSystem.Spaces.oneAndHalf)
             .contentShape(Rectangle())

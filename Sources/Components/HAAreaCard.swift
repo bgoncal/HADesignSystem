@@ -85,7 +85,7 @@ public struct HAAreaCard: View {
                     Color.haNeutralQuietFill
                     if let icon {
                         MaterialDesignIconsImage(icon: icon, size: 44)
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                     }
                 }
             }
@@ -123,7 +123,7 @@ public struct HAAreaCard: View {
             if !sensors.isEmpty {
                 Text(sensors.joined(separator: " · "))
                     .font(DesignSystem.Font.subheadline)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -150,7 +150,7 @@ public struct HAAreaCard: View {
     private func controlButton(_ control: HAAreaCardControl) -> some View {
         Button(action: control.action) {
             MaterialDesignIconsImage(icon: control.icon, size: 20)
-                .foregroundStyle(control.isActive ? Color.white : Color(uiColor: .label))
+                .haTextStyle(.primary, unless: control.isActive ? Color.white : nil)
                 .frame(width: 40, height: 40)
                 .background(control.isActive ? Color.haPrimary : Color.haNeutralQuietFill)
                 .clipShape(Circle())

@@ -50,7 +50,7 @@ public struct HAHeadingButtonBadge: View {
                         .padding(.horizontal, DesignSystem.Spaces.half)
                 }
             }
-            .foregroundStyle(color ?? Color(uiColor: .label))
+            .haTextStyle(.primary, unless: color)
             .padding(.horizontal, text == nil ? .zero : DesignSystem.Spaces.one)
             .frame(minWidth: Self.height, minHeight: Self.height)
             .background((color ?? Color.haDisabled).opacity(0.2), in: Capsule())

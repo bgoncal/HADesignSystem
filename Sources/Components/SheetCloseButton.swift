@@ -20,7 +20,7 @@ public struct SheetCloseButton: View {
             Image(systemSymbol: .xmark)
         }
         .font(.title2)
-        .foregroundStyle(Color(uiColor: .secondaryLabel))
+        .haTextStyle(.secondary)
     }
 }
 

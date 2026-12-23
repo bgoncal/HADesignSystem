@@ -51,7 +51,7 @@ public struct HAQRScanner: View {
             if let descriptionText {
                 Text(descriptionText)
                     .font(DesignSystem.Font.body)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     .fixedSize(horizontal: false, vertical: true)
             }
             switch status {

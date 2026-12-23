@@ -75,6 +75,7 @@ public struct HAErrorCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         // `ha-card::after`: the card, borderless, washed with the severity's colour at 12%.
+        .haThemedText()
         .background(Color.haCardBackground)
         .overlay(severity.color.opacity(0.12).allowsHitTesting(false))
         .clipShape(RoundedRectangle(cornerRadius: Self.cornerRadius))

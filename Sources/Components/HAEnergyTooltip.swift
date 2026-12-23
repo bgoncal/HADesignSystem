@@ -24,7 +24,7 @@ public struct HAEnergyTooltip: ViewModifier {
                 .popover(isPresented: $isPresented) {
                     Text(text)
                         .font(.system(size: 14))
-                        .foregroundStyle(Color(uiColor: .label))
+                        .haTextStyle(.primary)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: 280, alignment: .leading)

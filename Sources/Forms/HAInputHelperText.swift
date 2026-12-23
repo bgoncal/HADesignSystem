@@ -17,7 +17,7 @@ public struct HAInputHelperText: View {
     public var body: some View {
         Text(text)
             .font(.system(size: 12))
-            .foregroundStyle(isError ? Color.haErrorColor : Color(uiColor: .secondaryLabel))
+            .haTextStyle(.secondary, unless: isError ? Color.haErrorColor : nil)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, DesignSystem.Spaces.two)

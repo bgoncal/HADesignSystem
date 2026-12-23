@@ -5,6 +5,8 @@ import SwiftUI
 /// An icon button that stays pressed, filling a circle behind its glyph while it is on. The SwiftUI
 /// counterpart of the frontend's `ha-icon-button-toggle`.
 public struct HAIconButtonToggle: View {
+    @Environment(\.haTextColors) private var textColors
+
     private let icon: MaterialDesignIcons?
     private let swatch: AnyShapeStyle?
     private let label: String
@@ -64,9 +66,9 @@ public struct HAIconButtonToggle: View {
                     Circle()
                         .modify { circle in
                             if borderOnly {
-                                circle.stroke(Color(uiColor: .label), lineWidth: 2)
+                                circle.stroke(textColors.primary, lineWidth: 2)
                             } else {
-                                circle.fill(Color(uiColor: .label))
+                                circle.fill(textColors.primary)
                             }
                         }
                 }
@@ -80,7 +82,7 @@ public struct HAIconButtonToggle: View {
     /// Selected fills the circle with the text colour, so the glyph has to flip to the background
     /// colour to stay readable — the frontend's `--primary-background-color`.
     private var foreground: Color {
-        isSelected && !borderOnly ? Color(uiColor: .systemBackground) : Color(uiColor: .label)
+        isSelected && !borderOnly ? Color(uiColor: .systemBackground) : textColors.primary
     }
 }
 

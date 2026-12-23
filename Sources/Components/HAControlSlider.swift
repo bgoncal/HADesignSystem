@@ -7,6 +7,8 @@ import SwiftUI
 /// Dragging anywhere on the track moves the value — the whole bar is the control, not a thumb on it.
 /// The value maths lives in ``HASliderScale`` so it can be tested apart from the drawing.
 public struct HAControlSlider: View {
+    @Environment(\.haTextColors) private var textColors
+
     /// How the filled part of the track is drawn, the frontend's `SliderMode`.
     public enum Mode: String, CaseIterable, Sendable {
         /// Fills from the start of the track to the value. The default.
@@ -182,7 +184,7 @@ public struct HAControlSlider: View {
                 .fill(.white)
                 .overlay {
                     Capsule()
-                        .fill(Color(uiColor: .label))
+                        .fill(textColors.primary)
                         .frame(
                             width: vertical ? thickness / 4 : 2,
                             height: vertical ? 2 : thickness / 4

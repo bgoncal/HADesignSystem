@@ -138,7 +138,7 @@ public struct HATodoListCard: View {
         HStack(spacing: DesignSystem.Spaces.one) {
             Text(title)
                 .font(DesignSystem.Font.body.weight(.medium))
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: .zero)
             if !actions.isEmpty {

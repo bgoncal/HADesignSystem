@@ -44,7 +44,7 @@ public struct HADateRangeNav: View {
                         .font(.system(size: 14))
                         .lineLimit(1)
                 }
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
                 .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)
                 .frame(height: Self.buttonSize)
                 .contentShape(Rectangle())
@@ -72,7 +72,7 @@ public struct HADateRangeNav: View {
     private func arrow(_ icon: MaterialDesignIcons, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             MaterialDesignIconsImage(icon: icon, size: Self.iconSize)
-                .foregroundStyle(Color(uiColor: .label))
+                .haTextStyle(.primary)
                 .frame(width: Self.buttonSize, height: Self.buttonSize)
                 .contentShape(Rectangle())
         }

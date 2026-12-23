@@ -43,7 +43,7 @@ public struct HAMultiPickerField: View {
             if let label {
                 Text(label)
                     .font(.system(size: 14))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
             }
             FlowLayout(spacing: DesignSystem.Spaces.one) {
                 ForEach(values, id: \.self) { value in
@@ -81,6 +81,7 @@ public struct HAMultiPickerField: View {
                     }
                 }
             }
+            .haSystemText()
         }
     }
 }

@@ -23,7 +23,7 @@ struct HAMapPin: View {
                     .fill(Color.haCardBackground)
                 Text(label)
                     .font(.system(size: 20))
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .padding(3)

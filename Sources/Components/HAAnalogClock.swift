@@ -7,6 +7,8 @@ import SwiftUI
 /// one: a view that ticked itself could not be snapshotted, and the caller usually has a `now` from
 /// its own refresh already.
 public struct HAAnalogClock: View {
+    @Environment(\.haTextColors) private var textColors
+
     /// Which marks go around the dial, the frontend's `ticks` config.
     public enum Ticks: Sendable {
         case none
@@ -75,7 +77,7 @@ public struct HAAnalogClock: View {
             numeralLabels
             hands
             Circle()
-                .fill(Color.primary)
+                .fill(textColors.primary)
                 .frame(width: Self.centerDotSize, height: Self.centerDotSize)
         }
         .frame(width: diameter, height: diameter)
@@ -115,7 +117,7 @@ public struct HAAnalogClock: View {
     private var tickMarks: some View {
         ForEach(tickAngles, id: \.self) { angle in
             Capsule()
-                .fill(Color.primary)
+                .fill(textColors.primary)
                 .frame(width: tickWidth(at: angle), height: tickLength(at: angle))
                 .offset(y: -diameter / 2 + tickLength(at: angle) / 2 + DesignSystem.Spaces.half)
                 .rotationEffect(.degrees(angle))
@@ -126,7 +128,7 @@ public struct HAAnalogClock: View {
         ForEach(numerals == .none ? [] : Array(1 ... 12), id: \.self) { hour in
             Text(Self.numeral(hour, style: numerals))
                 .font(.system(size: diameter * 0.09))
-                .foregroundStyle(Color.primary)
+                .foregroundStyle(textColors.primary)
                 // Counter-rotated so every numeral stays upright, as the frontend's transform does.
                 .rotationEffect(.degrees(-Double(hour) * 30))
                 .offset(y: -diameter / 2 + diameter * 0.13)
@@ -140,13 +142,13 @@ public struct HAAnalogClock: View {
                 length: Self.hourHandLength,
                 width: 4,
                 angle: components.hour * 30,
-                color: .primary
+                color: textColors.primary
             )
             hand(
                 length: Self.minuteHandLength,
                 width: 3,
                 angle: components.minute * 6,
-                color: .primary
+                color: textColors.primary
             )
             .opacity(0.9)
             if showsSeconds {

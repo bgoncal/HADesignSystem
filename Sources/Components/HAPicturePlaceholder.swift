@@ -13,7 +13,7 @@ public struct HAPicturePlaceholder: View {
     public var body: some View {
         HACard {
             MaterialDesignIconsImage(icon: .imageOutlineIcon, size: 32)
-                .foregroundStyle(.secondary)
+                .haSecondaryText()
                 .frame(maxWidth: .infinity, minHeight: minHeight)
         }
         .accessibilityHidden(true)

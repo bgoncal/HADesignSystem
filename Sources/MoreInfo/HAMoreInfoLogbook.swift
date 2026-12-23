@@ -37,7 +37,7 @@ public struct HAMoreInfoLogbook: View {
         if days.isEmpty {
             Text(emptyText)
                 .font(.system(size: 14))
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
                 .frame(maxWidth: .infinity)
                 .padding(.top, Self.topMargin)
         } else {
@@ -80,11 +80,11 @@ public struct HAMoreInfoLogbook: View {
             if let time = entry.time {
                 Text(time)
                     .font(.system(size: 12))
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
             }
             // `ha-icon-next`: a row leads to what the entry was caused by.
             MaterialDesignIconsImage(icon: .chevronRightIcon, size: 24)
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
                 .accessibilityHidden(true)
         }
         .frame(height: Self.rowHeight)

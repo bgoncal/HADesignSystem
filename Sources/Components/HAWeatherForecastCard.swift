@@ -46,7 +46,7 @@ public struct HAWeatherForecastCard: View {
                             .minimumScaleFactor(0.6)
                         Text(name)
                             .font(DesignSystem.Font.body)
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                             .lineLimit(1)
                     }
                     Spacer(minLength: .zero)
@@ -59,7 +59,7 @@ public struct HAWeatherForecastCard: View {
                         ForEach(attributes, id: \.self) { attribute in
                             Text(attribute)
                                 .font(.system(size: 12))
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                         }
                     }
                 }
@@ -70,7 +70,7 @@ public struct HAWeatherForecastCard: View {
                             VStack(spacing: DesignSystem.Spaces.half) {
                                 Text(entry.label)
                                     .font(.system(size: 12))
-                                    .foregroundStyle(.secondary)
+                                    .haSecondaryText()
                                 MaterialDesignIconsImage(icon: entry.icon, size: 24)
                                     .foregroundStyle(.haPrimary)
                                 Text(entry.high)
@@ -78,7 +78,7 @@ public struct HAWeatherForecastCard: View {
                                 if let low = entry.low {
                                     Text(low)
                                         .font(.system(size: 12))
-                                        .foregroundStyle(.secondary)
+                                        .haSecondaryText()
                                 }
                             }
                             .frame(maxWidth: .infinity)

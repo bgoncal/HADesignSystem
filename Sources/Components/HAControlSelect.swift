@@ -88,7 +88,7 @@ public struct HAControlSelect: View {
                                 .multilineTextAlignment(.center)
                         }
                     }
-                    .foregroundStyle(isSelected ? Color.white : Color(uiColor: .label))
+                    .haTextStyle(.primary, unless: isSelected ? Color.white : nil)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(isSelected ? tint : .clear)
                     .clipShape(

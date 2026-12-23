@@ -16,7 +16,7 @@ public struct PillView: View {
 
     public var body: some View {
         Text(text)
-            .foregroundStyle(selected ? .white : Color(uiColor: .label))
+            .haTextStyle(.primary, unless: selected ? .white : nil)
             .padding(DesignSystem.Spaces.one)
             .padding(.horizontal)
             .modify { view in

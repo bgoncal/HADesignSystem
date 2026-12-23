@@ -6,6 +6,8 @@ import SwiftUI
 /// was said), when, and what happened that led to it. The SwiftUI counterpart of the body of the
 /// frontend's `dialog-logbook-detail`.
 public struct HALogbookDetails: View {
+    @Environment(\.haTextColors) private var textColors
+
     /// What the entry is about.
     public struct Subject {
         public let name: String
@@ -103,7 +105,7 @@ public struct HALogbookDetails: View {
                             .monospacedDigit()
                         Text(relativeTime)
                             .font(.system(size: 12))
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .haTextStyle(.secondary)
                     }
                 }
             }
@@ -117,14 +119,16 @@ public struct HALogbookDetails: View {
                     } else {
                         Text(labels.noCause)
                             .font(.system(size: 14))
-                            .foregroundStyle(Color(uiColor: .secondaryLabel))
+                            .haTextStyle(.secondary)
                             .padding(DesignSystem.Spaces.oneAndHalf)
                             .frame(maxWidth: .infinity, alignment: .leading)
+                            .haThemedText()
                             .background(Color.haCardBackground)
                     }
                 } else {
                     ProgressView()
                         .frame(maxWidth: .infinity, minHeight: 114)
+                        .haThemedText()
                         .background(Color.haCardBackground)
                 }
             }
@@ -134,7 +138,7 @@ public struct HALogbookDetails: View {
     @ViewBuilder private var subjectRow: some View {
         let row = HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
             MaterialDesignIconsImage(icon: subject.icon, size: 24)
-                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                .haTextStyle(.secondary)
                 .frame(width: 32)
             VStack(alignment: .leading, spacing: 2) {
                 Text(subject.name)
@@ -142,7 +146,7 @@ public struct HALogbookDetails: View {
                 if let context = subject.context {
                     Text(context)
                         .font(.system(size: 12))
-                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                        .haTextStyle(.secondary)
                 }
             }
             Spacer(minLength: .zero)
@@ -155,11 +159,12 @@ public struct HALogbookDetails: View {
                 EmptyView()
             } end: {
                 MaterialDesignIconsImage(icon: .chevronRightIcon, size: 24)
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
             }
         } else {
             row
                 .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)
+                .haThemedText()
                 .background(Color.haCardBackground)
         }
     }
@@ -170,7 +175,7 @@ public struct HALogbookDetails: View {
         guard let old else {
             return newText
         }
-        return Text(old).foregroundColor(Color(uiColor: .secondaryLabel))
+        return Text(old).foregroundColor(textColors.secondary)
             + Text(" → ").foregroundColor(Color.haDisabled) + newText
     }
 }

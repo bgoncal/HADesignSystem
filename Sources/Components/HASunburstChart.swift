@@ -56,7 +56,7 @@ public struct HASunburstChart: View {
                                 .frame(width: 8, height: 8)
                             Text(segment.name)
                                 .font(.system(size: 12))
-                                .foregroundStyle(.secondary)
+                                .haSecondaryText()
                         }
                     }
                 }

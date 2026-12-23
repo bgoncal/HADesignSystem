@@ -42,11 +42,11 @@ public struct HAFormExpandable<Content: View>: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title)
                             .font(.system(size: 16, weight: .medium))
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                         if let description, !description.isEmpty {
                             Text(description)
                                 .font(.system(size: 14))
-                                .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                .haTextStyle(.secondary)
                         }
                     }
                     .multilineTextAlignment(.leading)

@@ -39,17 +39,20 @@ public struct HAListItemButton<Content: View, Start: View, End: View>: View {
         Button(action: action) {
             HStack(spacing: isCompact ? DesignSystem.Spaces.oneAndHalf : DesignSystem.Spaces.two) {
                 start
-                    .foregroundStyle(Color(uiColor: .label).opacity(0.75))
+                    .haTextStyle(.primary)
+                    .opacity(0.75)
                 content
                     .frame(maxWidth: .infinity, alignment: .leading)
                 end
-                    .foregroundStyle(Color(uiColor: .label).opacity(0.75))
+                    .haTextStyle(.primary)
+                    .opacity(0.75)
             }
             .font(.system(size: 14))
-            .foregroundStyle(Color(uiColor: .label))
+            .haTextStyle(.primary)
             .padding(.vertical, isCompact ? DesignSystem.Spaces.one : DesignSystem.Spaces.oneAndHalf)
             .padding(.horizontal, HAGroupedList<EmptyView>.rowPadding)
             .frame(maxWidth: .infinity, minHeight: isCompact ? HAListItemValue<Text>.minHeight : 48)
+            .haThemedText()
             .background(Color.haCardBackground)
             .contentShape(Rectangle())
         }

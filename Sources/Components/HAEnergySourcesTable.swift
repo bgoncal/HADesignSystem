@@ -93,7 +93,7 @@ public struct HAEnergySourcesTable: View {
                             if let previous = columns.previousEnergy {
                                 Text(previous)
                                     .font(.system(size: 12))
-                                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                    .haTextStyle(.secondary)
                                     .multilineTextAlignment(.trailing)
                             }
                         }
@@ -105,7 +105,7 @@ public struct HAEnergySourcesTable: View {
                                 if let previous = columns.previousCost {
                                     Text(previous)
                                         .font(.system(size: 12))
-                                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                        .haTextStyle(.secondary)
                                         .multilineTextAlignment(.trailing)
                                 }
                             }
@@ -115,7 +115,7 @@ public struct HAEnergySourcesTable: View {
                     }
                     .font(.system(size: 14, weight: .medium))
                     .tracking(0.1)
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                 }
 
                 ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
@@ -151,7 +151,7 @@ public struct HAEnergySourcesTable: View {
                             if let compare = row.compareEnergy {
                                 Text(compare)
                                     .font(.system(size: 12))
-                                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                    .haTextStyle(.secondary)
                             }
                         }
                         .lineLimit(1)
@@ -164,7 +164,7 @@ public struct HAEnergySourcesTable: View {
                                 if let compare = row.compareCost {
                                     Text(compare)
                                         .font(.system(size: 12))
-                                        .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                        .haTextStyle(.secondary)
                                 }
                             }
                             .lineLimit(1)
@@ -175,7 +175,7 @@ public struct HAEnergySourcesTable: View {
                     }
                     .font(.system(size: 14, weight: row.isTotal ? .medium : .regular))
                     .tracking(0.25)
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .contentShape(Rectangle())
                     .modify { view in
                         if let onTap = row.onTap {

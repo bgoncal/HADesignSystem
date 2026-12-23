@@ -50,7 +50,7 @@ public struct HALightCard: View {
                 if let onMore {
                     Button(action: onMore) {
                         MaterialDesignIconsImage(icon: .dotsVerticalIcon, size: 24)
-                            .foregroundStyle(.secondary)
+                            .haSecondaryText()
                     }
                     .buttonStyle(.plain)
                     .frame(maxWidth: .infinity, alignment: .trailing)

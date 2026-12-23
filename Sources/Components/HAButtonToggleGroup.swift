@@ -52,7 +52,7 @@ public struct HAButtonToggleGroup: View {
                     .frame(maxWidth: fullWidth ? .infinity : nil)
                     .padding(.horizontal, DesignSystem.Spaces.two)
                     .frame(height: 40)
-                    .foregroundStyle(isActive ? Color.white : Color(uiColor: .label))
+                    .haTextStyle(.primary, unless: isActive ? Color.white : nil)
                     .background(isActive ? Color.haPrimary : .clear)
                 }
                 .buttonStyle(.plain)

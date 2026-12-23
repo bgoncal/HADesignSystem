@@ -44,7 +44,7 @@ public struct HAPickerList: View {
             }
             if found.isEmpty, !(allowsCustomValue && !custom.isEmpty) {
                 Text(strings.noMatchingItems)
-                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                    .haTextStyle(.secondary)
             }
             ForEach(found) { item in
                 Button {
@@ -57,11 +57,11 @@ public struct HAPickerList: View {
                         }
                         VStack(alignment: .leading, spacing: 2) {
                             Text(item.primary)
-                                .foregroundStyle(Color(uiColor: .label))
+                                .haTextStyle(.primary)
                             if let secondary = item.secondary, !secondary.isEmpty {
                                 Text(secondary)
                                     .font(.subheadline)
-                                    .foregroundStyle(Color(uiColor: .secondaryLabel))
+                                    .haTextStyle(.secondary)
                             }
                         }
                         .lineLimit(2)

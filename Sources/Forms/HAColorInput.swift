@@ -57,7 +57,7 @@ public struct HAColorInput: View {
                             .foregroundStyle(Color.haOnNeutralQuiet)
                         Text(value.map(Self.hex(of:)) ?? "")
                             .font(.system(size: HAFormFieldMetrics.valueFontSize, design: .monospaced))
-                            .foregroundStyle(Color(uiColor: .label))
+                            .haTextStyle(.primary)
                     }
                     Spacer(minLength: .zero)
                     ColorPicker(label, selection: color, supportsOpacity: false)

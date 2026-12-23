@@ -19,15 +19,16 @@ public struct HAListItemLink: View {
         HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
             HAListItemValueLayout {
                 Text(label)
-                    .foregroundStyle(.secondary)
+                    .haSecondaryText()
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Text(value)
-                    .foregroundStyle(Color(uiColor: .label))
+                    .haTextStyle(.primary)
                     .multilineTextAlignment(.trailing)
             }
             if let valueIcon {
                 MaterialDesignIconsImage(icon: valueIcon, size: 24)
-                    .foregroundStyle(Color(uiColor: .label).opacity(0.75))
+                    .haTextStyle(.primary)
+                    .opacity(0.75)
                     .accessibilityHidden(true)
             }
         }
