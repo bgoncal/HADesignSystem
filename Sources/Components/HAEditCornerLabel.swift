@@ -4,10 +4,14 @@ import SwiftUI
 
 /// The round icon that sits on the corner of a card being edited, over what the card shows: the label
 /// of the menu that edits it. The "more" button of the frontend's `hui-card-edit-mode`.
+///
+/// It is drawn small in its own top trailing corner, and touched further in, over the card it belongs to:
+/// further out it would cover the card beside it.
 public struct HAEditCornerLabel: View {
     private let icon: MaterialDesignIcons
 
     private static let size: CGFloat = 28
+    private static let touchSize: CGFloat = 44
 
     public init(icon: MaterialDesignIcons = .dotsVerticalIcon) {
         self.icon = icon
@@ -19,7 +23,8 @@ public struct HAEditCornerLabel: View {
             .frame(width: Self.size, height: Self.size)
             .background(Color.haSecondaryBackground, in: Circle())
             .overlay { Circle().strokeBorder(Color.haDivider, lineWidth: 1) }
-            .contentShape(Circle())
+            .frame(width: Self.touchSize, height: Self.touchSize, alignment: .topTrailing)
+            .contentShape(Rectangle())
     }
 }
 
