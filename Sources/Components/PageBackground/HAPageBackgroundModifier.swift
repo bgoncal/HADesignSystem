@@ -35,8 +35,8 @@ struct HAPageBackgroundModifier: ViewModifier {
                     .ignoresSafeArea()
             }
             .coordinateSpace(name: HAPageBackdrop.space)
-            // The bar's title and buttons only: the phone's clock and battery keep to the app's
-            // appearance, whatever the bar says.
+            // The bar's title and buttons only: the system picks the colour of the phone's clock and
+            // battery itself, white over a black page but black over a dark picture.
             .toolbarColorScheme(barColorScheme, for: .navigationBar)
             .onAppear { update(source) }
             .onChange(of: source) { update($0) }
