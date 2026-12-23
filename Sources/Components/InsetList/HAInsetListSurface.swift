@@ -8,6 +8,8 @@ struct HAInsetListSurface: ViewModifier {
     func body(content: Content) -> some View {
         content
             .modifier(HAInsetListTextLevels(colors: colors))
+            // The headers and footers of the sections are in the system's own fonts.
+            .haSystemFont()
             .haThemedText()
             .transformEnvironment(\.haThemePalette) { palette in
                 if let colors {

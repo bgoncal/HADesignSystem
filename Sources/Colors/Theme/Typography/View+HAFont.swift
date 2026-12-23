@@ -13,6 +13,12 @@ public extension View {
     func haThemedFont() -> some View {
         modifier(HAThemedFontModifier())
     }
+
+    /// The way back from ``haThemedFont()``: text under it that names no font is in the one the
+    /// system has for its place, as the header of a list's section is. A font named around it stays.
+    func haSystemFont() -> some View {
+        modifier(HASystemFontModifier())
+    }
 }
 
 private struct HAFontModifier: ViewModifier {
@@ -31,6 +37,18 @@ private struct HAThemedFontModifier: ViewModifier {
         content.transformEnvironment(\.font) { font in
             if fonts.isThemed, font == nil {
                 font = fonts.font(.body)
+            }
+        }
+    }
+}
+
+private struct HASystemFontModifier: ViewModifier {
+    @Environment(\.haFonts) private var fonts
+
+    func body(content: Content) -> some View {
+        content.transformEnvironment(\.font) { font in
+            if fonts.isThemed, font == fonts.font(.body) {
+                font = nil
             }
         }
     }

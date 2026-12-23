@@ -11,11 +11,12 @@ public extension View {
         modifier(HAThemedTextModifier())
     }
 
-    /// The way back to the system's text colours, for what a themed surface presents over itself on
-    /// the system's own background: a sheet inherits the text colours of the view it is presented
-    /// from. It changes nothing where the text is not themed.
+    /// The way back to the system's text colours and font, for what a themed surface presents over itself on
+    /// the system's own background: a sheet inherits those of the view it is presented from. It
+    /// changes nothing where the text is not themed.
     func haSystemText() -> some View {
         modifier(HASystemTextModifier())
+            .haSystemFont()
     }
 
     /// Draws a text or a glyph as the frontend's primary or secondary text: in the theme's colour
@@ -58,7 +59,7 @@ private struct HAThemedTextModifier: ViewModifier {
             // A part of the page with a theme of its own, which has nothing to say about text, or
             // no theme at all.
             content
-                .haSystemText()
+                .modifier(HASystemTextModifier())
                 .haThemedFont()
         }
     }

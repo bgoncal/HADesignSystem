@@ -16,6 +16,7 @@ private struct HAInsetListPageModifier: ViewModifier {
     func body(content: Content) -> some View {
         let colors = HAInsetListColors(palette: palette ?? HAThemeStore.current, isDark: colorScheme == .dark)
         content
+            .haThemedFont()
             .modifier(HAInsetListSurface(colors: colors))
             .background {
                 if colors == nil {

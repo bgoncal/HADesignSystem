@@ -4,6 +4,7 @@ import SwiftUI
 /// Gives SwiftUI's own fainter levels of text (`.secondary`, a row's value) the theme's colours for
 /// them, which rows written for the system's list are drawn in.
 struct HAInsetListTextLevels: ViewModifier {
+    @Environment(\.haFonts) private var fonts
     let colors: HAInsetListColors?
 
     func body(content: Content) -> some View {
@@ -14,6 +15,9 @@ struct HAInsetListTextLevels: ViewModifier {
             content
                 .labeledContentStyle(HAInsetListValueStyle())
                 .foregroundStyle(primary, secondary, tertiary)
+        } else if fonts.isThemed {
+            content
+                .labeledContentStyle(HAInsetListValueStyle())
         } else {
             content
         }
