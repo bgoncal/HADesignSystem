@@ -17,6 +17,7 @@ struct HAPageBackgroundModifier: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
     @State private var frame = CGRect.zero
     @State private var backdrop: HAPageBackdrop?
+    @State private var barColorScheme: ColorScheme?
 
     let background: HAPageBackground
 
@@ -35,6 +36,8 @@ struct HAPageBackgroundModifier: ViewModifier {
                     .ignoresSafeArea()
             }
             .coordinateSpace(name: HAPageBackdrop.space)
+            // The phone's clock too, which takes after the bar over the page.
+            .toolbarColorScheme(barColorScheme, for: .navigationBar)
             .onAppear { update(source) }
             .onChange(of: source) { update($0) }
             .onChange(of: frame) { frame in
@@ -58,6 +61,11 @@ struct HAPageBackgroundModifier: ViewModifier {
     }
 
     private func update(_ source: Source) {
+        barColorScheme = background.barColorScheme(
+            size: source.size,
+            palette: source.palette,
+            colorScheme: source.isDark ? .dark : .light
+        )
         guard !source.filter.isNone, source.size.width > 0, source.size.height > 0 else {
             backdrop = nil
             return
