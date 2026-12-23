@@ -154,6 +154,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case listItemNavigation
     case statusLine
     case sectionPanel
+    case addCardButton
+    case cardEditFrame
+    case sectionEditFrame
     case messageCard
     case picture
     case cardWash
@@ -395,6 +398,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .listItemNavigation: HAListItemNavigation.frontendComponentName
         case .statusLine: nil
         case .sectionPanel: HASectionPanel<AnyView>.frontendComponentName
+        case .addCardButton: HAAddCardButton.frontendComponentName
+        case .cardEditFrame: HACardEditFrame<AnyView, AnyView>.frontendComponentName
+        case .sectionEditFrame: HASectionEditFrame<AnyView, AnyView>.frontendComponentName
         case .messageCard: HAMessageCard.frontendComponentName
         case .picture: HAPicture.frontendComponentName
         case .cardWash: HATileCard<AnyView>.frontendComponentName
@@ -631,6 +637,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .listItemNavigation: HAListItemNavigation.frontendComponentVersion
         case .statusLine: nil
         case .sectionPanel: HASectionPanel<AnyView>.frontendComponentVersion
+        case .addCardButton: HAAddCardButton.frontendComponentVersion
+        case .cardEditFrame: HACardEditFrame<AnyView, AnyView>.frontendComponentVersion
+        case .sectionEditFrame: HASectionEditFrame<AnyView, AnyView>.frontendComponentVersion
         case .messageCard: HAMessageCard.frontendComponentVersion
         case .picture: HAPicture.frontendComponentVersion
         case .cardWash: HATileCard<AnyView>.frontendComponentVersion
@@ -868,6 +877,9 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .listItemNavigation: "List Item Navigation"
         case .statusLine: "Status Line"
         case .sectionPanel: "Section Panel"
+        case .addCardButton: "Add Card Button"
+        case .cardEditFrame: "Card Edit Frame"
+        case .sectionEditFrame: "Section Edit Frame"
         case .messageCard: "Message Card"
         case .picture: "Picture"
         case .cardWash: "Card Wash"
@@ -1006,7 +1018,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .webFrameCard, .map, .mapCard, .calendarMonth, .calendarMonthGrid, .fullCalendar, .timerList,
              .dateCard, .pictureElements, .logbookList, .logbookChain,
              .logbookDetails, .mapOverview, .listItemBase, .startupProgressList, .haCardThemed,
-             .themedText, .themedScales, .pageBackground, .insetList, .pageBackdrop, .dialogSurface:
+             .themedText, .themedScales, .pageBackground, .insetList, .pageBackdrop, .dialogSurface,
+             .cardEditFrame, .sectionEditFrame:
             .containers
         case .progressView, .fullScreenLoader, .pill, .bar, .progressRing, .progressBar,
              .assistVoiceOrb, .statusLine, .startupProgressStatus:
@@ -1015,7 +1028,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .emptyStateCard:
             .feedback
         case .assistChip, .filterChip, .inputChip, .buttonToggleGroup, .iconButtonToggle,
-             .progressButton, .tabGroup, .iconButtonGroup, .addChipButton, .dateRangeNav, .filterPaneChip:
+             .progressButton, .tabGroup, .iconButtonGroup, .addChipButton, .dateRangeNav, .filterPaneChip,
+             .addCardButton:
             .buttons
         case .metric, .label, .bigNumber, .treeIndicator, .badge, .segmentedBar, .marqueeText,
              .tileIcon, .tileBadge, .tileInfo, .historyChart, .historyTimeline, .statisticsChart,
@@ -3581,6 +3595,42 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                 .init("Around a section's cards") {
                     HASectionPanel(fill: Color.haPrimary.opacity(0.2)) {
                         HATileCard(icon: .lightbulbIcon, primary: "Ceiling", secondary: "On")
+                    }
+                },
+            ]
+        case .addCardButton:
+            [
+                .init("A plus alone") { HAAddCardButton("Add card") {}.fixedSize(horizontal: false, vertical: true) },
+                .init("With its words") {
+                    HAAddCardButton("Create section", icon: .viewGridPlusIcon, showsTitle: true) {}
+                        .fixedSize(horizontal: false, vertical: true)
+                },
+            ]
+        case .cardEditFrame:
+            [
+                .init("A card with its menu") {
+                    HACardEditFrame {} content: {
+                        HATileCard(icon: .lightbulbIcon, primary: "Ceiling", secondary: "On")
+                    } corner: {
+                        HAEditCornerLabel()
+                    }
+                },
+            ]
+        case .sectionEditFrame:
+            [
+                .init("A section with its buttons") {
+                    HASectionEditFrame {
+                        HATileCard(icon: .lightbulbIcon, primary: "Ceiling", secondary: "On")
+                    } toolbar: {
+                        MaterialDesignIconsImage(icon: .dragHorizontalVariantIcon, size: 20)
+                        MaterialDesignIconsImage(icon: .dotsVerticalIcon, size: 20)
+                    }
+                },
+                .init("One that fills itself") {
+                    HASectionEditFrame(isAutomatic: true) {
+                        HATileCard(icon: .lightbulbIcon, primary: "Ceiling", secondary: "On")
+                    } toolbar: {
+                        MaterialDesignIconsImage(icon: .dotsVerticalIcon, size: 20)
                     }
                 },
             ]

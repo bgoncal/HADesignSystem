@@ -23,46 +23,12 @@ public struct HATabGroup: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: .zero) {
                 ForEach(tabs) { tab in
-                    let isActive = selection == tab.id
-                    Button {
+                    HATab(tab, isActive: selection == tab.id, narrow: narrow) {
                         selection = tab.id
-                    } label: {
-                        // Icon over name when narrow, beside it otherwise — the frontend flips the
-                        // flex direction on the same markup.
-                        Group {
-                            if narrow {
-                                VStack(spacing: DesignSystem.Spaces.half) { tabContent(tab) }
-                            } else {
-                                HStack(spacing: DesignSystem.Spaces.one) { tabContent(tab) }
-                            }
-                        }
-                        .haTextStyle(.primary, unless: isActive ? Color.haPrimary : nil)
-                        .padding(.horizontal, DesignSystem.Spaces.four)
-                        .frame(height: 48)
-                        .overlay(alignment: .bottom) {
-                            if isActive {
-                                Rectangle()
-                                    .fill(Color.haPrimary)
-                                    .frame(height: 2)
-                            }
-                        }
                     }
-                    .buttonStyle(.plain)
-                    .haHapticOnTap(.step)
-                    .accessibilityAddTraits(isActive ? .isSelected : [])
                 }
             }
         }
-    }
-
-    @ViewBuilder
-    private func tabContent(_ tab: HATabItem) -> some View {
-        if let icon = tab.icon {
-            MaterialDesignIconsImage(icon: icon, size: 20)
-        }
-        Text(tab.name)
-            .haFont(.body)
-            .lineLimit(1)
     }
 }
 
