@@ -71,6 +71,8 @@ public struct HAPickerField: View {
                     if let icon = picked?.icon ?? (picked == nil ? placeholderIcon : nil) {
                         MaterialDesignIconsImage(icon: icon, size: 24)
                             .foregroundStyle(HAFormLabelStyle())
+                    } else if let color = picked?.color {
+                        HAColorSwatch(color)
                     }
                     VStack(alignment: .leading, spacing: 1) {
                         if let picked {

@@ -9,6 +9,8 @@ public struct HAPickerItem: Identifiable, Equatable {
     public let primary: String
     public let secondary: String?
     public let icon: MaterialDesignIcons?
+    /// The color it is, for a picker of colors: shown as a dot where the icon would be.
+    public let color: Color?
     /// More text the item is found by, besides what it shows: an entity's id, a device's model.
     public let searchTerms: [String]
     /// The heading it is listed under, for a picker that keeps its items in sections.
@@ -19,6 +21,7 @@ public struct HAPickerItem: Identifiable, Equatable {
         primary: String,
         secondary: String? = nil,
         icon: MaterialDesignIcons? = nil,
+        color: Color? = nil,
         searchTerms: [String] = [],
         section: String? = nil
     ) {
@@ -26,6 +29,7 @@ public struct HAPickerItem: Identifiable, Equatable {
         self.primary = primary
         self.secondary = secondary
         self.icon = icon
+        self.color = color
         self.searchTerms = searchTerms
         self.section = section
     }
@@ -72,6 +76,7 @@ public struct HAPickerItem: Identifiable, Equatable {
 
     public static func == (lhs: HAPickerItem, rhs: HAPickerItem) -> Bool {
         lhs.id == rhs.id && lhs.primary == rhs.primary && lhs.secondary == rhs.secondary
-            && lhs.icon == rhs.icon && lhs.searchTerms == rhs.searchTerms && lhs.section == rhs.section
+            && lhs.icon == rhs.icon && lhs.color == rhs.color
+            && lhs.searchTerms == rhs.searchTerms && lhs.section == rhs.section
     }
 }

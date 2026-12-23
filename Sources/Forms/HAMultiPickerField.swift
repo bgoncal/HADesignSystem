@@ -7,17 +7,20 @@ import SwiftUI
 /// value draws it, its chips in an `ha-chip-set`.
 public struct HAMultiPickerField: View {
     @State private var isPicking = false
+    @State private var listID = UUID().uuidString
     private let label: String?
     private let values: [String]
     private let items: [HAPickerItem]
     private let helper: String?
     private let allowsCustomValue: Bool
+    private let allowsReordering: Bool
     private let isDisabled: Bool
     private let onChange: ([String]) -> Void
 
     /// - Parameters:
     ///   - values: The ids picked, in the order they were. One the items do not hold is shown as
     ///     it is.
+    ///   - allowsReordering: Lets a chip be dragged onto another, to come before it.
     ///   - onChange: Called with every id picked, after one was added or taken out.
     public init(
         label: String?,
@@ -25,6 +28,7 @@ public struct HAMultiPickerField: View {
         items: [HAPickerItem],
         helper: String? = nil,
         allowsCustomValue: Bool = false,
+        allowsReordering: Bool = false,
         isDisabled: Bool = false,
         onChange: @escaping ([String]) -> Void
     ) {
@@ -33,6 +37,7 @@ public struct HAMultiPickerField: View {
         self.items = items
         self.helper = helper
         self.allowsCustomValue = allowsCustomValue
+        self.allowsReordering = allowsReordering
         self.isDisabled = isDisabled
         self.onChange = onChange
     }
@@ -47,10 +52,12 @@ public struct HAMultiPickerField: View {
             }
             FlowLayout(spacing: DesignSystem.Spaces.one) {
                 ForEach(values, id: \.self) { value in
-                    let item = items.first { $0.id == value }
-                    HAInputChip(item?.primary ?? value, icon: item?.icon, onRemove: isDisabled ? nil : {
-                        onChange(values.filter { $0 != value })
-                    })
+                    if allowsReordering, !isDisabled {
+                        chip(value)
+                            .haReorderable(values, value: value, listID: listID, onChange: onChange)
+                    } else {
+                        chip(value)
+                    }
                 }
                 HAAddChipButton(strings.add, icon: .plusIcon) {
                     isPicking = true
@@ -83,6 +90,13 @@ public struct HAMultiPickerField: View {
             }
             .haSystemText()
         }
+    }
+
+    private func chip(_ value: String) -> some View {
+        let item = items.first { $0.id == value }
+        return HAInputChip(item?.primary ?? value, icon: item?.icon, onRemove: isDisabled ? nil : {
+            onChange(values.filter { $0 != value })
+        })
     }
 }
 

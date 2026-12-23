@@ -1,5 +1,6 @@
 #if os(iOS)
 @testable import HADesignSystemKit
+import SwiftUI
 import Testing
 import UIKit
 
@@ -83,6 +84,15 @@ struct HAFormInputsTests {
     @Test func targetKindsAreTheFrontendsInItsOrder() {
         #expect(HATargetKind.allCases.map(\.rawValue) == ["floor", "area", "label", "device", "entity"])
         #expect(HATargetKind.device.targetKey == "device_id")
+    }
+
+    @Test func aRowMovesToWhereItWasDropped() {
+        #expect(["a", "b", "c"].moving(from: 0, to: 2) == ["b", "c", "a"])
+        #expect(["a", "b", "c"].moving(from: 2, to: 0) == ["c", "a", "b"])
+        #expect(["a"].moving(from: 3, to: 0) == ["a"])
+        #expect(HASortableRows<EmptyView>.source(of: "list/2", in: "list") == 2)
+        #expect(HASortableRows<EmptyView>.source(of: "other/2", in: "list") == nil)
+        #expect(HASortableRows<EmptyView>.source(of: nil, in: "list") == nil)
     }
 }
 #endif

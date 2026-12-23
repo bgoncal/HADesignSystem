@@ -149,6 +149,14 @@ extension DesignSystemComponent {
                         onChange: { _ in }
                     )
                 },
+                .init("A color") {
+                    HAPickerField(
+                        label: "Color",
+                        value: "red",
+                        items: [HAPickerItem(id: "red", primary: "Red", color: .red)],
+                        onChange: { _ in }
+                    )
+                },
                 .init("Not one of the items") {
                     HAPickerField(
                         label: "Device",
@@ -245,6 +253,19 @@ extension DesignSystemComponent {
                 .init("A picture that could not be loaded") {
                     HAImageCropperDialog(image: nil, labels: HAImageCropperLabels(), onCrop: { _ in })
                         .frame(height: 200)
+                },
+            ]
+        case .sortableRows:
+            [
+                .init("Three entities") {
+                    HASortableRows(count: Self.samplePickerItems.count, name: { "\($0)" }, onMove: { _, _ in }) {
+                        HAPickerField(
+                            label: "Entity",
+                            value: Self.samplePickerItems[$0].id,
+                            items: Self.samplePickerItems,
+                            onChange: { _ in }
+                        )
+                    }
                 },
             ]
         case .formExpandable:

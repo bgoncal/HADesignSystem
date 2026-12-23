@@ -191,6 +191,13 @@ public struct HADesignSystemEnvironment {
         public var search = "Search"
         /// What `HAPickerList` says when nothing matches what was typed.
         public var noMatchingItems = "No matching items found"
+        /// Accessibility label for the handle a row of `HASortableRows` is dragged by; the row's
+        /// name goes in.
+        public var reorderItem = "Reorder %@"
+        /// The handle's action that moves its row up, and a chip's that moves it forward.
+        public var moveUp = "Move up"
+        /// The handle's action that moves its row down, and a chip's that moves it back.
+        public var moveDown = "Move down"
         /// The row of `HAPickerList` that takes what was typed as it is, `%@` being what was typed.
         public var useCustomValue = "Use \u{201C}%@\u{201D}"
         /// The button that closes a picker's list.
