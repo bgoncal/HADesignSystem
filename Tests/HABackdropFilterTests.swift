@@ -99,6 +99,63 @@ struct HABackdropFilterTests {
         }
     }
 
+    /// A page is drawn before its theme's pictures and gradients are there: its cards have to show the
+    /// background it ends up with, not the plain colour it started from.
+    @Test func cardsFollowABackgroundThatComesLater() async throws {
+        let seen = SeenBackdrop()
+        let palette = HAThemePalette(
+            id: "later",
+            light: [:],
+            dark: [:],
+            lightMetrics: HAThemeMetrics(filters: ["ha-card-backdrop-filter": HABackdropFilter([.blur(2)])])
+        )
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+        func page(_ background: HAPageBackground) -> some View {
+            BackdropProbe(seen: seen)
+                .haPageBackground(background)
+                .environment(\.haThemePalette, palette)
+                .environment(\.colorScheme, .light)
+        }
+        let host = UIHostingController(rootView: page(HAPageBackground(color: .black)))
+        window.rootViewController = host
+        window.isHidden = false
+        defer { window.isHidden = true }
+        try await waitUntil { seen.picture != nil }
+        let first = try #require(seen.picture)
+        host.rootView = page(Self.halves)
+        try await waitUntil { seen.picture !== first }
+        let picture = try #require(seen.picture?.cgImage)
+        let right = try #require(picture.cropping(to: CGRect(
+            x: picture.width - 1,
+            y: picture.height / 2,
+            width: 1,
+            height: 1
+        )))
+        #expect(try brightness(of: right) > 0.95)
+    }
+
+    private func waitUntil(_ condition: () -> Bool) async throws {
+        for _ in 0 ..< 200 where !condition() {
+            try await Task.sleep(nanoseconds: 20_000_000)
+        }
+        #expect(condition())
+    }
+
+    private func brightness(of pixel: CGImage) throws -> Double {
+        var value = [UInt8](repeating: 0, count: 1)
+        let context = try #require(CGContext(
+            data: &value,
+            width: 1,
+            height: 1,
+            bitsPerComponent: 8,
+            bytesPerRow: 1,
+            space: CGColorSpaceCreateDeviceGray(),
+            bitmapInfo: CGImageAlphaInfo.none.rawValue
+        ))
+        context.draw(pixel, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        return Double(value[0]) / 255
+    }
+
     @Test func aPaletteHasItsFiltersByMode() {
         let filter = HABackdropFilter([.blur(8)])
         let palette = HAThemePalette(
@@ -113,6 +170,22 @@ struct HABackdropFilterTests {
         #expect(palette.filter("ha-dialog-surface-backdrop-filter", isDark: false) == nil)
         #expect(HACardSurface(palette: palette, isDark: false).backdropFilter == filter)
         #expect(HACardSurface(palette: nil, isDark: false).backdropFilter.isNone)
+    }
+}
+
+/// What a card on the page has behind it.
+@MainActor
+private final class SeenBackdrop {
+    var picture: UIImage?
+}
+
+private struct BackdropProbe: View {
+    @Environment(\.haPageBackdrop) private var backdrop
+    let seen: SeenBackdrop
+
+    var body: some View {
+        seen.picture = backdrop?.picture
+        return Color.clear
     }
 }
 #endif

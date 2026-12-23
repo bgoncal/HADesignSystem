@@ -6,8 +6,7 @@ struct HAPageBackgroundModifier: ViewModifier {
     /// What the filtered picture depends on.
     private struct Source: Equatable {
         let filter: HABackdropFilter
-        let layers: [HAPageBackgroundLayer]
-        let opacity: Double
+        let background: HAPageBackground
         let palette: HAThemePalette?
         let isDark: Bool
         let size: CGSize
@@ -52,16 +51,17 @@ struct HAPageBackgroundModifier: ViewModifier {
         let isDark = colorScheme == .dark
         return Source(
             filter: palette?.filter("ha-card-backdrop-filter", isDark: isDark) ?? .none,
-            layers: background.layers,
-            opacity: background.opacity,
+            background: background,
             palette: palette,
             isDark: isDark,
             size: frame.size
         )
     }
 
+    /// Everything is read from what is given: when a value changes, the closure told of it still has
+    /// the view from before the change, whose background is the one the page had.
     private func update(_ source: Source) {
-        barColorScheme = background.barColorScheme(
+        barColorScheme = source.background.barColorScheme(
             size: source.size,
             palette: source.palette,
             colorScheme: source.isDark ? .dark : .light
@@ -71,7 +71,7 @@ struct HAPageBackgroundModifier: ViewModifier {
             return
         }
         let picture = Self.picture(
-            of: background,
+            of: source.background,
             filter: source.filter,
             size: source.size,
             palette: source.palette,
