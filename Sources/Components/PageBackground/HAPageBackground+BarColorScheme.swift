@@ -2,10 +2,10 @@
 import SwiftUI
 
 extension HAPageBackground {
-    /// The strip the phone's clock and the navigation bar are over, in points.
+    /// The strip at the top of the screen, down to the end of the navigation bar, in points.
     private static let topHeight: CGFloat = 100
 
-    /// The scheme in which the clock and the bar over the top of the page can be read, going by how
+    /// The scheme in which the bar over the top of the page can be read, going by how
     /// light the page is there: `nil` when it is the app's own.
     @MainActor
     func barColorScheme(size: CGSize, palette: HAThemePalette?, colorScheme: ColorScheme) -> ColorScheme? {

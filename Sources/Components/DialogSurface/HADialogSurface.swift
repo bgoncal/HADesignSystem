@@ -12,7 +12,14 @@ struct HADialogSurface: Equatable {
         case thick
     }
 
-    /// The colour of the surface, `nil` when it is the card's.
+    /// The card's own can be see-through too, and then the dialog is.
+    private static let colorVariables = [
+        "ha-bottom-sheet-surface-background",
+        "ha-dialog-surface-background",
+        "card-background-color",
+    ]
+
+    /// The colour of the surface, `nil` when the theme has none of its own.
     let color: HAThemeRGBA?
     /// The radius of the corners, `nil` when the system's stay.
     let cornerRadius: Double?
@@ -20,7 +27,7 @@ struct HADialogSurface: Equatable {
     let blur: Blur
 
     init(palette: HAThemePalette?, isDark: Bool) {
-        color = ["ha-bottom-sheet-surface-background", "ha-dialog-surface-background"].lazy
+        color = Self.colorVariables.lazy
             .compactMap { palette?.ownColor($0, isDark: isDark) }
             .first
         cornerRadius = ["ha-bottom-sheet-border-radius", "ha-dialog-border-radius"].lazy

@@ -52,6 +52,17 @@ struct HADialogSurfaceTests {
         #expect(!dialog.isSeeThrough)
     }
 
+    @Test("A theme with see-through cards and no colour for dialogs has see-through dialogs")
+    func cardsColour() {
+        let cards = surface(["card-background-color": Self.glass])
+        #expect(cards.color == Self.glass)
+        #expect(cards.isSeeThrough)
+        #expect(cards.blur == .none)
+        #expect(!surface(["card-background-color": Self.red]).isSeeThrough)
+        let both = surface(["card-background-color": Self.glass, "ha-dialog-surface-background": Self.red])
+        #expect(both.color == Self.red)
+    }
+
     @Test("The nearest material stands in for the filter", arguments: [
         (0.0, HADialogSurface.Blur.none), (4, .thin), (18, .regular), (40, .thick),
     ])

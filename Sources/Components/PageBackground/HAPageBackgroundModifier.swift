@@ -35,7 +35,8 @@ struct HAPageBackgroundModifier: ViewModifier {
                     .ignoresSafeArea()
             }
             .coordinateSpace(name: HAPageBackdrop.space)
-            // The phone's clock too, which takes after the bar over the page.
+            // The bar's title and buttons only: the phone's clock and battery keep to the app's
+            // appearance, whatever the bar says.
             .toolbarColorScheme(barColorScheme, for: .navigationBar)
             .onAppear { update(source) }
             .onChange(of: source) { update($0) }
