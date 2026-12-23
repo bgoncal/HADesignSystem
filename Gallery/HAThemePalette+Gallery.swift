@@ -54,6 +54,29 @@ extension HAThemePalette {
         return HAThemePalette(id: "gallery-night", light: colors, dark: colors, lightOwn: own, darkOwn: own)
     }()
 
+    /// The night palette with the page and the lines a list is drawn with.
+    static let galleryNightList = list(id: "gallery-night-list", colors: [
+        "primary-text-color": HAThemeRGBA(red: 255, green: 204, blue: 153),
+        "secondary-text-color": HAThemeRGBA(red: 153, green: 153, blue: 204),
+        "primary-background-color": HAThemeRGBA(red: 0, green: 0, blue: 0),
+        "card-background-color": HAThemeRGBA(red: 32, green: 32, blue: 60),
+        "divider-color": HAThemeRGBA(red: 102, green: 102, blue: 136),
+    ])
+
+    /// Cards that let half of a coloured page through, with dark text.
+    static let galleryGlassList = list(id: "gallery-glass-list", colors: [
+        "primary-text-color": HAThemeRGBA(red: 32, green: 32, blue: 60),
+        "secondary-text-color": HAThemeRGBA(red: 80, green: 80, blue: 120),
+        "primary-background-color": HAThemeRGBA(red: 190, green: 215, blue: 240),
+        "ha-card-background": HAThemeRGBA(red: 255, green: 255, blue: 255, alpha: 0.5),
+        "divider-color": HAThemeRGBA(red: 32, green: 32, blue: 60, alpha: 0.2),
+    ])
+
+    private static func list(id: String, colors: [String: HAThemeRGBA]) -> HAThemePalette {
+        let own = Set(colors.keys)
+        return HAThemePalette(id: id, light: colors, dark: colors, lightOwn: own, darkOwn: own)
+    }
+
     private static func surface(
         id: String,
         colors: [String: HAThemeRGBA],

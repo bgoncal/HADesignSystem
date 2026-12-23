@@ -13,4 +13,26 @@ public struct HAThemeRGBA: Equatable, Hashable, Sendable {
         self.blue = blue
         self.alpha = alpha
     }
+
+    /// This colour as it is seen over another.
+    func over(_ below: HAThemeRGBA) -> HAThemeRGBA {
+        let total = alpha + below.alpha * (1 - alpha)
+        guard total > 0 else {
+            return below
+        }
+        func channel(_ above: Double, _ under: Double) -> Double {
+            (above * alpha + under * below.alpha * (1 - alpha)) / total
+        }
+        return HAThemeRGBA(
+            red: channel(red, below.red),
+            green: channel(green, below.green),
+            blue: channel(blue, below.blue),
+            alpha: total
+        )
+    }
+
+    /// How light it is, from 0 for black to 1 for white (WCAG's relative luminance).
+    var luminance: Double {
+        ColorContrast.relativeLuminance(red: red / 255, green: green / 255, blue: blue / 255)
+    }
 }

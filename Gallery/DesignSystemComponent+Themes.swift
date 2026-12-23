@@ -63,6 +63,21 @@ extension DesignSystemComponent {
                     PageBackgroundExample(background: PageBackgroundExample.gradient(.ellipse(center: .top)))
                 },
             ]
+        case .insetList:
+            [
+                .init("No theme: the system's own") {
+                    InsetListExample(palette: nil)
+                },
+                .init("A theme with dark cards and light text in either mode") {
+                    InsetListExample(palette: .galleryNightList)
+                },
+                .init("A theme with see-through cards") {
+                    InsetListExample(palette: .galleryGlassList)
+                },
+                .init("A theme that says nothing of pages, cards or text") {
+                    InsetListExample(palette: .galleryFlat)
+                },
+            ]
         default:
             []
         }

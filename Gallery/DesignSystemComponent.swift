@@ -240,6 +240,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case haCardThemed
     case themedText
     case pageBackground
+    case insetList
 
     /// The `home-assistant/frontend` element this component is the counterpart of, or `nil` when it
     /// has none and is the app's own.
@@ -477,6 +478,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .haCardThemed: HACard<AnyView>.frontendComponentName
         case .themedText: nil
         case .pageBackground: HAPageBackgroundView.frontendComponentName
+        case .insetList: nil
         }
     }
 
@@ -712,6 +714,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .haCardThemed: HACard<AnyView>.frontendComponentVersion
         case .themedText: nil
         case .pageBackground: HAPageBackgroundView.frontendComponentVersion
+        case .insetList: nil
         }
     }
 
@@ -948,6 +951,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .haCardThemed: "HA Card, Themed"
         case .themedText: "Themed Text"
         case .pageBackground: "HA Page Background"
+        case .insetList: "HA Inset List"
         }
     }
 
@@ -996,7 +1000,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .webFrameCard, .map, .mapCard, .calendarMonth, .calendarMonthGrid, .fullCalendar, .timerList,
              .dateCard, .pictureElements, .logbookList, .logbookChain,
              .logbookDetails, .mapOverview, .listItemBase, .startupProgressList, .haCardThemed,
-             .themedText, .pageBackground:
+             .themedText, .pageBackground, .insetList:
             .containers
         case .progressView, .fullScreenLoader, .pill, .bar, .progressRing, .progressBar,
              .assistVoiceOrb, .statusLine, .startupProgressStatus:
@@ -4141,7 +4145,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
             formVariants
         case .listItemBase, .startupProgressStatus, .startupProgressList:
             startupVariants
-        case .haCardThemed, .themedText, .pageBackground:
+        case .haCardThemed, .themedText, .pageBackground, .insetList:
             themeVariants
         case .assistVoiceOrb:
             // The orb animates, so every variant pins its timeline — otherwise the recorded image

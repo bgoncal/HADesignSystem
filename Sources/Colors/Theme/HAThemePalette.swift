@@ -70,6 +70,23 @@ public struct HAThemePalette: Equatable, Hashable, Sendable {
         (isDark ? darkMetrics : lightMetrics).shadows[Self.name(of: variable)]
     }
 
+    /// The same theme with one mode's values in both, for a part of the screen that is drawn in the
+    /// other mode than the app is in and still has to be the theme's as the app shows it.
+    func fixed(toDark isDark: Bool) -> HAThemePalette {
+        let colors = isDark ? light.merging(dark) { _, dark in dark } : light
+        let metrics = isDark ? darkMetrics : lightMetrics
+        let own = isDark ? darkOwn : lightOwn
+        return HAThemePalette(
+            id: "\(id)|\(isDark ? "dark" : "light")",
+            light: colors,
+            dark: colors,
+            lightMetrics: metrics,
+            darkMetrics: metrics,
+            lightOwn: own,
+            darkOwn: own
+        )
+    }
+
     private static func name(of variable: String) -> String {
         variable.hasPrefix("--") ? String(variable.dropFirst(2)) : variable
     }
