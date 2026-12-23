@@ -17,14 +17,17 @@ public struct HAPickerField: View {
     private let unknownItemText: String?
     private let allowsCustomValue: Bool
     private let isRequired: Bool
+    private let isClearable: Bool
     private let isDisabled: Bool
     private let onChange: (String?) -> Void
 
     /// - Parameters:
     ///   - value: The id of the thing picked. One the items do not hold is shown as it is, with
     ///     `unknownItemText` under it.
+    ///   - placeholder: What stands while nothing is picked, under the field's label.
     ///   - placeholderIcon: The icon in front of the field while nothing is picked.
     ///   - allowsCustomValue: Takes what is typed in the list's search as a value of its own.
+    ///   - isClearable: Offers to clear what is picked, where the field is not required.
     ///   - onChange: Called with the id picked, or `nil` once cleared.
     public init(
         label: String,
@@ -36,6 +39,7 @@ public struct HAPickerField: View {
         unknownItemText: String? = nil,
         allowsCustomValue: Bool = false,
         isRequired: Bool = false,
+        isClearable: Bool = true,
         isDisabled: Bool = false,
         onChange: @escaping (String?) -> Void
     ) {
@@ -48,6 +52,7 @@ public struct HAPickerField: View {
         self.unknownItemText = unknownItemText
         self.allowsCustomValue = allowsCustomValue
         self.isRequired = isRequired
+        self.isClearable = isClearable
         self.isDisabled = isDisabled
         self.onChange = onChange
     }
@@ -63,6 +68,17 @@ public struct HAPickerField: View {
         )
     }
 
+    /// The label with the star of a field that has to be filled in.
+    private func marked(_ text: String) -> String {
+        isRequired ? "\(text) *" : text
+    }
+
+    private var smallLabel: some View {
+        Text(marked(label))
+            .haFont(.system(size: HAFormFieldMetrics.labelFontSize))
+            .foregroundStyle(HAFormLabelStyle())
+    }
+
     public var body: some View {
         let picked = picked
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
@@ -76,9 +92,7 @@ public struct HAPickerField: View {
                     }
                     VStack(alignment: .leading, spacing: 1) {
                         if let picked {
-                            Text(isRequired ? "\(label) *" : label)
-                                .haFont(.system(size: HAFormFieldMetrics.labelFontSize))
-                                .foregroundStyle(HAFormLabelStyle())
+                            smallLabel
                             Text(picked.primary)
                                 .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
                                 .haTextStyle(.primary)
@@ -87,15 +101,20 @@ public struct HAPickerField: View {
                                     .haFont(.system(size: 12))
                                     .haTextStyle(.secondary)
                             }
+                        } else if let placeholder, placeholder != label {
+                            smallLabel
+                            Text(placeholder)
+                                .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
+                                .haTextStyle(.secondary)
                         } else {
-                            Text((placeholder ?? label) + (isRequired ? " *" : ""))
+                            Text(marked(label))
                                 .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
                                 .foregroundStyle(HAFormLabelStyle())
                         }
                     }
                     .lineLimit(1)
                     Spacer(minLength: .zero)
-                    if picked != nil, !isRequired, !isDisabled {
+                    if picked != nil, isClearable, !isRequired, !isDisabled {
                         Button {
                             onChange(nil)
                         } label: {
@@ -116,7 +135,7 @@ public struct HAPickerField: View {
             }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(label)
-            .accessibilityValue(picked?.primary ?? "")
+            .accessibilityValue(picked?.primary ?? (placeholder == label ? nil : placeholder) ?? "")
             .accessibilityAddTraits(.isButton)
             .opacity(isDisabled ? 0.5 : 1)
             if let helper {
