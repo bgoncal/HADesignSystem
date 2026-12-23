@@ -9,19 +9,31 @@ extension View {
     /// Shared so `HAAssistChip`, `HAFilterChip` and `HAInputChip` cannot drift apart in the metrics
     /// they are supposed to have in common — they differ only in corner radius and fill.
     func haChipShape(cornerRadius: CGFloat, background: Color, showsOutline: Bool) -> some View {
-        font(.system(size: 14))
+        modifier(HAChipShape(cornerRadius: cornerRadius, background: background, showsOutline: showsOutline))
+    }
+}
+
+private struct HAChipShape: ViewModifier {
+    @Environment(\.haRadii) private var radii
+    let cornerRadius: CGFloat
+    let background: Color
+    let showsOutline: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .haFont(.system(size: 14))
             .foregroundStyle(Color(uiColor: .label))
             .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)
             .frame(height: 32)
             .background(background)
             .overlay(
-                RoundedRectangle(cornerRadius: cornerRadius)
+                RoundedRectangle(cornerRadius: radii(cornerRadius))
                     .strokeBorder(
                         showsOutline ? Color.haDivider : .clear,
                         lineWidth: DesignSystem.Border.Width.default
                     )
             )
-            .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+            .clipShape(RoundedRectangle(cornerRadius: radii(cornerRadius)))
     }
 }
 #endif

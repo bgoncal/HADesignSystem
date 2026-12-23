@@ -41,11 +41,11 @@ public struct HALogbookChain: View {
             node(item)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
-                    .font(.system(size: 14, weight: .medium))
+                    .haFont(.system(size: 14, weight: .medium))
                     .lineLimit(1)
                 if let secondary = item.secondary {
                     Text(secondary)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haTextStyle(.secondary)
                         .lineLimit(1)
                 }
@@ -54,11 +54,11 @@ public struct HALogbookChain: View {
             VStack(alignment: .trailing, spacing: 2) {
                 if let value = item.value {
                     Text(value)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                 }
                 if let time = item.time {
                     Text(time)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haTextStyle(.secondary)
                         .monospacedDigit()
                 }
@@ -81,7 +81,7 @@ public struct HALogbookChain: View {
             if let initials = item.initials {
                 Circle().fill(Color.haPrimary.opacity(0.3))
                 Text(initials)
-                    .font(.system(size: 14, weight: .medium))
+                    .haFont(.system(size: 14, weight: .medium))
             } else {
                 shape.fill(Color.haCardBackground)
                 shape.fill(item.color.opacity(0.15))

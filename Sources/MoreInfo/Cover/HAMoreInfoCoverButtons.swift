@@ -4,6 +4,8 @@ import SwiftUI
 /// The row of open, stop and close under a cover's drawing. The SwiftUI counterpart of the
 /// frontend's `ha-more-info-cover-buttons`.
 public struct HAMoreInfoCoverButtons: View {
+    @Environment(\.haRadii) private var radii
+
     /// `max-width: 104px; height: 64px` of each button, and `max-width: 360px` of the row.
     private static let buttonMaxWidth: CGFloat = 104
     private static let buttonHeight: CGFloat = 64
@@ -23,14 +25,14 @@ public struct HAMoreInfoCoverButtons: View {
                     VStack(spacing: DesignSystem.Spaces.half) {
                         MaterialDesignIconsImage(icon: button.icon, size: Self.iconSize)
                         Text(button.title)
-                            .font(.system(size: 12, weight: .medium))
+                            .haFont(.system(size: 12, weight: .medium))
                             .lineLimit(1)
                     }
                     .haTextStyle(.primary, unless: button.isDisabled ? Color.haDisabledText : nil)
                     .frame(maxWidth: Self.buttonMaxWidth)
                     .frame(height: Self.buttonHeight)
                     .background(Color.haDisabled.opacity(0.2))
-                    .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.two))
+                    .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.two)))
                 }
                 .buttonStyle(.haControl)
                 .disabled(button.isDisabled)

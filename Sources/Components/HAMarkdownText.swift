@@ -12,6 +12,7 @@ import SwiftUI
 /// Its blocks are set where `multilineTextAlignment(_:)` says, as the frontend's follow
 /// `text-align`: centred in the header of a view, leading anywhere else.
 public struct HAMarkdownText: View {
+    @Environment(\.haRadii) private var radii
     @Environment(\.multilineTextAlignment) private var textAlignment
 
     /// Indent per nesting level in a list, matching the step the frontend's `ul` gets from its
@@ -53,11 +54,11 @@ public struct HAMarkdownText: View {
         case let .heading(level, text):
             Text(Self.inline(text))
                 // Bold, as a browser draws every heading and `ha-markdown` restates for `h2`.
-                .font(Self.headingFont(level: level).weight(.bold))
+                .haFont(Self.headingFont(level: level).weight(.bold))
                 .fixedSize(horizontal: false, vertical: true)
         case let .paragraph(text):
             Text(Self.inline(text))
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
                 .fixedSize(horizontal: false, vertical: true)
         case let .list(ordered, items):
             list(ordered: ordered, items: items)
@@ -84,7 +85,7 @@ public struct HAMarkdownText: View {
                     // bullet nested under "1." stays a bullet and the next numbered item is "2.".
                     marker(for: item, position: Self.number(of: item, at: index, in: items))
                     Text(Self.inline(item.text))
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: .zero)
                 }
@@ -129,26 +130,26 @@ public struct HAMarkdownText: View {
             .haTextStyle(.secondary, unless: checked ? Color.haPrimary : nil)
         } else if ordered {
             Text("\(position).")
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
                 .haSecondaryText()
                 .monospacedDigit()
         } else {
             Text("•")
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
                 .haSecondaryText()
         }
     }
 
     private func codeBlock(_ code: String) -> some View {
         Text(code)
-            .font(.system(.footnote, design: .monospaced))
+            .haFont(.system(.footnote, design: .monospaced))
             // Without this the whole block collapses to a single truncated line: text answers a
             // short height proposal by dropping to one line, and `sizeThatFits` offers exactly that.
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(DesignSystem.Spaces.one)
             .background(Color.haNeutralQuietFill)
-            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half))
+            .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half)))
     }
 
     private func quote(_ lines: [String]) -> some View {
@@ -158,7 +159,7 @@ public struct HAMarkdownText: View {
                 .fill(Color.haDivider)
                 .frame(width: 3)
             Text(Self.inline(lines.joined(separator: " ")))
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
                 .haSecondaryText()
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: .zero)
@@ -177,7 +178,7 @@ public struct HAMarkdownText: View {
             }
         }
         .overlay {
-            RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half)
+            RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half))
                 .strokeBorder(Color.haDivider, lineWidth: DesignSystem.Border.Width.default)
         }
     }
@@ -186,7 +187,7 @@ public struct HAMarkdownText: View {
         HStack(alignment: .top, spacing: DesignSystem.Spaces.one) {
             ForEach(Array(cells.enumerated()), id: \.offset) { _, cell in
                 Text(Self.inline(cell))
-                    .font(DesignSystem.Font.body)
+                    .haFont(.body)
                     .fontWeight(isHeader ? .semibold : .regular)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -208,16 +209,16 @@ public struct HAMarkdownText: View {
         )) ?? AttributedString(text)
     }
 
-    private static func headingFont(level: Int) -> Font {
+    private static func headingFont(level: Int) -> HAFont {
         switch level {
-        case 1: DesignSystem.Font.title
-        case 2: DesignSystem.Font.title2
-        case 3: DesignSystem.Font.title3
-        case 4: DesignSystem.Font.headline
-        case 5: DesignSystem.Font.subheadline
+        case 1: .title
+        case 2: .title2
+        case 3: .title3
+        case 4: .headline
+        case 5: .subheadline
         // The frontend keeps shrinking to h6, which ends up below body size. Collapsing 5 and 6
         // into one size would lose the only thing that tells them apart.
-        default: DesignSystem.Font.footnote
+        default: .footnote
         }
     }
 }

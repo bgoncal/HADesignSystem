@@ -16,7 +16,7 @@ public struct HAStartingCard: View {
             ProgressView()
                 .controlSize(.large)
             Text(message)
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
                 .haSecondaryText()
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)

@@ -30,7 +30,7 @@ struct HADialogSurface: Equatable {
         color = Self.colorVariables.lazy
             .compactMap { palette?.ownColor($0, isDark: isDark) }
             .first
-        cornerRadius = ["ha-bottom-sheet-border-radius", "ha-dialog-border-radius"].lazy
+        cornerRadius = ["ha-bottom-sheet-border-radius", "ha-dialog-border-radius", "ha-border-radius-2xl"].lazy
             .compactMap { palette?.length($0, isDark: isDark) }
             .first
         let filter = ["ha-bottom-sheet-surface-backdrop-filter", "ha-dialog-surface-backdrop-filter"].lazy

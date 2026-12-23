@@ -144,7 +144,7 @@ public struct HAEnergyDistributionCard: View {
                                     Text(source.value)
                                 }
                                 Text(source.name)
-                                    .font(.system(size: 12))
+                                    .haFont(.system(size: 12))
                                     .haTextStyle(.secondary)
                                     .lineLimit(1)
                             }
@@ -156,7 +156,7 @@ public struct HAEnergyDistributionCard: View {
                             Text(consumption.value)
                         }
                         Text(consumption.name)
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .haTextStyle(.secondary)
                             .lineLimit(1)
                     }
@@ -189,7 +189,7 @@ public struct HAEnergyDistributionCard: View {
                     if let lowCarbon {
                         VStack(spacing: .zero) {
                             Text(labels.lowCarbon)
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .foregroundStyle(secondary)
                                 .lineLimit(1)
                                 .frame(maxWidth: Self.circle, minHeight: Self.labelHeight, maxHeight: Self.labelHeight)
@@ -223,7 +223,7 @@ public struct HAEnergyDistributionCard: View {
                     if let solar {
                         VStack(spacing: .zero) {
                             Text(labels.solar)
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .foregroundStyle(secondary)
                                 .lineLimit(1)
                                 .frame(maxWidth: Self.circle, minHeight: Self.labelHeight, maxHeight: Self.labelHeight)
@@ -241,7 +241,7 @@ public struct HAEnergyDistributionCard: View {
                         let color = isGas ? gasColor : waterColor
                         VStack(spacing: .zero) {
                             Text(isGas ? labels.gas : labels.water)
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .foregroundStyle(secondary)
                                 .lineLimit(1)
                                 .frame(maxWidth: Self.circle, minHeight: Self.labelHeight, maxHeight: Self.labelHeight)
@@ -286,7 +286,7 @@ public struct HAEnergyDistributionCard: View {
                             .foregroundStyle(consumptionColor)
                         }
                         Text(labels.grid)
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .foregroundStyle(secondary)
                             .lineLimit(1)
                             .frame(maxWidth: Self.circle, minHeight: Self.labelHeight, maxHeight: Self.labelHeight)
@@ -329,7 +329,7 @@ public struct HAEnergyDistributionCard: View {
                     }
                     if gas == nil || water == nil {
                         Text(labels.home)
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .foregroundStyle(secondary)
                             .lineLimit(1)
                             .frame(maxWidth: Self.circle, minHeight: Self.labelHeight, maxHeight: Self.labelHeight)
@@ -364,7 +364,7 @@ public struct HAEnergyDistributionCard: View {
                                 .foregroundStyle(batteryOutColor)
                             }
                             Text(labels.battery)
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .foregroundStyle(secondary)
                                 .lineLimit(1)
                                 .frame(maxWidth: Self.circle, minHeight: Self.labelHeight, maxHeight: Self.labelHeight)
@@ -388,7 +388,7 @@ public struct HAEnergyDistributionCard: View {
                                 Text(water)
                             }
                             Text(labels.water)
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .foregroundStyle(secondary)
                                 .lineLimit(1)
                                 .frame(maxWidth: Self.circle, minHeight: Self.labelHeight, maxHeight: Self.labelHeight)

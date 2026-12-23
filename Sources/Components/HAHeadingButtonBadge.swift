@@ -45,7 +45,7 @@ public struct HAHeadingButtonBadge: View {
                 }
                 if let text {
                     Text(text)
-                        .font(.system(size: 12, weight: .medium))
+                        .haFont(.system(size: 12, weight: .medium))
                         .lineLimit(1)
                         .padding(.horizontal, DesignSystem.Spaces.half)
                 }

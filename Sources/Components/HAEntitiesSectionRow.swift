@@ -15,7 +15,7 @@ public struct HAEntitiesSectionRow: View {
             Divider()
             if let label, !label.isEmpty {
                 Text(label)
-                    .font(DesignSystem.Font.subheadline.weight(.medium))
+                    .haFont(.subheadline.weight(.medium))
                     .foregroundStyle(Color.haPrimary)
                     .accessibilityAddTraits(.isHeader)
             }

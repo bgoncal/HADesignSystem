@@ -7,6 +7,8 @@ import SwiftUI
 ///
 /// ``HAPictureCard`` is the same card at a ratio of its own, for where nothing gives it a frame.
 public struct HAPictureEntityCard: View {
+    @Environment(\.haRadii) private var radii
+
     private let image: Image
     private let caption: String?
 
@@ -24,11 +26,11 @@ public struct HAPictureEntityCard: View {
                     .resizable()
                     .scaledToFill()
             }
-            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf))
+            .clipShape(RoundedRectangle(cornerRadius: radii.card))
             .overlay(alignment: .bottomLeading) {
                 if let caption {
                     Text(caption)
-                        .font(DesignSystem.Font.footnote.weight(.medium))
+                        .haFont(.footnote.weight(.medium))
                         .foregroundStyle(.white)
                         .padding(.horizontal, DesignSystem.Spaces.one)
                         .padding(.vertical, DesignSystem.Spaces.half)

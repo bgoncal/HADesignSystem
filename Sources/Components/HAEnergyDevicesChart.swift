@@ -129,7 +129,7 @@ public struct HAEnergyDevicesChart: View {
             VStack(alignment: .trailing, spacing: .zero) {
                 ForEach(items) { item in
                     Text(item.name)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haTextStyle(.primary)
                         .lineLimit(1)
                         .truncationMode(.tail)
@@ -156,7 +156,7 @@ public struct HAEnergyDevicesChart: View {
                             .frame(width: 1, height: plotHeight)
                             .position(x: x, y: plotHeight / 2)
                         Text(mark.formatted(.number.locale(locale)))
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .haTextStyle(.primary)
                             .fixedSize()
                             .position(x: x, y: plotHeight + axisLabelHeight / 2)
@@ -192,7 +192,7 @@ public struct HAEnergyDevicesChart: View {
                 .overlay(alignment: .bottomTrailing) {
                     // The value axis' name, past its end.
                     Text(unit)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haTextStyle(.primary)
                         .fixedSize()
                         .offset(x: 30, y: -axisLabelHeight - 2)
@@ -281,7 +281,7 @@ public struct HAEnergyDevicesChart: View {
                         // breaks mid-word (`overflow: break` wraps between words).
                         let labelWidth = max((isRight ? size.width - end.x : end.x) - 5, 96)
                         Text(item.name)
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .haTextStyle(.primary)
                             .multilineTextAlignment(isRight ? .leading : .trailing)
                             .frame(width: labelWidth, alignment: isRight ? .leading : .trailing)
@@ -301,7 +301,7 @@ public struct HAEnergyDevicesChart: View {
                     Text(totalLabel)
                     Text(totalText(total))
                 }
-                .font(.system(size: 14, weight: .bold))
+                .haFont(.system(size: 14, weight: .bold))
                 .haTextStyle(.secondary)
                 .lineSpacing(24 - 17)
                 .multilineTextAlignment(.center)

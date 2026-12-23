@@ -22,7 +22,7 @@ public struct HAAddChipButton: View {
             HStack(spacing: DesignSystem.Spaces.one) {
                 MaterialDesignIconsImage(icon: icon, size: 20)
                 Text(title)
-                    .font(.system(size: 14, weight: .medium))
+                    .haFont(.system(size: 14, weight: .medium))
             }
             .foregroundStyle(Color.haPrimary)
             .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)

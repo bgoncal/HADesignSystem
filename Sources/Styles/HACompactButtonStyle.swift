@@ -6,6 +6,8 @@ import SwiftUI
 /// counterpart of `ha-button` at its default size, where ``HAButtonStyle`` is the app's own
 /// full-width button.
 public struct HACompactButtonStyle: ButtonStyle {
+    @Environment(\.haRadii) private var radii
+
     /// What the button is for, which decides its colour.
     public enum Variant: String, CaseIterable, Sendable {
         /// The action the form is for.
@@ -42,13 +44,13 @@ public struct HACompactButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 14, weight: .medium))
+            .haFont(.system(size: 14, weight: .medium))
             .foregroundStyle(foreground)
             .padding(.horizontal, DesignSystem.Spaces.two)
             .frame(minHeight: Self.height)
             .background(background.opacity(configuration.isPressed ? 0.8 : 1))
-            .clipShape(Capsule())
-            .contentShape(Capsule())
+            .clipShape(HAPillShape(radius: radii.pill("ha-button-border-radius")))
+            .contentShape(HAPillShape(radius: radii.pill("ha-button-border-radius")))
             .onChange(of: configuration.isPressed) { isPressed in
                 if isPressed {
                     HADesignSystemEnvironment.current.playHaptic(.tap)

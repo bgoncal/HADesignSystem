@@ -106,7 +106,7 @@ public struct HAAreaCard: View {
         HStack(spacing: DesignSystem.Spaces.micro) {
             MaterialDesignIconsImage(icon: alert.icon, size: 14)
             Text(alert.text)
-                .font(.system(size: 12))
+                .haFont(.system(size: 12))
         }
         .foregroundStyle(.white)
         .padding(.horizontal, DesignSystem.Spaces.one)
@@ -118,11 +118,11 @@ public struct HAAreaCard: View {
     private var summary: some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
             Text(name)
-                .font(DesignSystem.Font.title3)
+                .haFont(.title3)
                 .fixedSize(horizontal: false, vertical: true)
             if !sensors.isEmpty {
                 Text(sensors.joined(separator: " · "))
-                    .font(DesignSystem.Font.subheadline)
+                    .haFont(.subheadline)
                     .haSecondaryText()
                     .fixedSize(horizontal: false, vertical: true)
             }

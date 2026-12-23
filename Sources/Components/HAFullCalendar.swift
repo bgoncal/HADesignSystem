@@ -10,6 +10,8 @@ import SwiftUI
 ///
 /// The view and the date shown are the caller's, which reads the events of ``range(of:around:calendar:)``.
 public struct HAFullCalendar: View {
+    @Environment(\.haRadii) private var radii
+
     /// `.ha-fc-day-number-today`: 26 tall, 24 wide at least.
     private static let todaySize: CGFloat = 26
     /// The height of a month's day: its number and a line of events.
@@ -101,7 +103,7 @@ public struct HAFullCalendar: View {
                         } icon: {
                             MaterialDesignIconsImage(icon: .plusIcon, size: 18)
                         }
-                        .font(.system(size: 14, weight: .medium))
+                        .haFont(.system(size: 14, weight: .medium))
                         .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)
                         .frame(height: 32)
                         .foregroundStyle(Color.white)
@@ -121,7 +123,7 @@ public struct HAFullCalendar: View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             HStack(spacing: DesignSystem.Spaces.one) {
                 Text(title)
-                    .font(.system(size: 22))
+                    .haFont(.system(size: 22))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .accessibilityAddTraits(.isHeader)
@@ -133,7 +135,7 @@ public struct HAFullCalendar: View {
                 Button(strings.today) {
                     date = now
                 }
-                .font(.system(size: 14, weight: .medium))
+                .haFont(.system(size: 14, weight: .medium))
                 .foregroundStyle(Color.haPrimary)
                 .buttonStyle(.plain)
                 .disabled(Self.range(of: view, around: date, calendar: calendar).contains(now))
@@ -229,7 +231,7 @@ public struct HAFullCalendar: View {
             HStack(spacing: .zero) {
                 ForEach(Array(weekdays.enumerated()), id: \.offset) { _, weekday in
                     Text(weekday)
-                        .font(.system(size: 12, weight: .medium))
+                        .haFont(.system(size: 12, weight: .medium))
                         .haSecondaryText()
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, DesignSystem.Spaces.half)
@@ -260,7 +262,7 @@ public struct HAFullCalendar: View {
         } label: {
             VStack(spacing: 2) {
                 Text(day.formatted(style.day()))
-                    .font(.system(size: 13))
+                    .haFont(.system(size: 13))
                     .haTextStyle(.primary, unless: isToday ? Color.white : isInMonth ? nil : .secondary)
                     .frame(minWidth: 24, minHeight: Self.todaySize)
                     .background(isToday ? Circle().fill(Color.haPrimary) : nil)
@@ -278,7 +280,7 @@ public struct HAFullCalendar: View {
                     }
                     if dayEvents.count > Self.monthDayEvents {
                         Text(verbatim: "+\(dayEvents.count - Self.monthDayEvents)")
-                            .font(.system(size: 9))
+                            .haFont(.system(size: 9))
                             .haSecondaryText()
                     }
                 }
@@ -300,7 +302,7 @@ public struct HAFullCalendar: View {
         let dayEvents = events(on: date)
         return VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             Text(date.formatted(style.weekday(.wide)))
-                .font(.system(size: 13, weight: .medium))
+                .haFont(.system(size: 13, weight: .medium))
                 .haSecondaryText()
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, DesignSystem.Spaces.half)
@@ -315,13 +317,13 @@ public struct HAFullCalendar: View {
                     if event.isAllDay || !calendar.isDate(event.start, inSameDayAs: event.end - 1) {
                         // A row event: the title on its calendar's colour.
                         Text(event.title)
-                            .font(.system(size: 13, weight: .medium))
+                            .haFont(.system(size: 13, weight: .medium))
                             .lineLimit(1)
                             .foregroundStyle(Color.white)
                             .padding(.horizontal, DesignSystem.Spaces.half)
                             .padding(.vertical, 2)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(RoundedRectangle(cornerRadius: 4).fill(event.color))
+                            .background(RoundedRectangle(cornerRadius: radii(4)).fill(event.color))
                     } else {
                         HStack(spacing: DesignSystem.Spaces.half) {
                             Circle().fill(event.color).frame(width: Self.dotSize, height: Self.dotSize)
@@ -331,7 +333,7 @@ public struct HAFullCalendar: View {
                                 .lineLimit(1)
                             Spacer(minLength: .zero)
                         }
-                        .font(.system(size: 13))
+                        .haFont(.system(size: 13))
                         .contentShape(Rectangle())
                     }
                 }
@@ -360,7 +362,7 @@ public struct HAFullCalendar: View {
                     Spacer(minLength: DesignSystem.Spaces.one)
                     Text(day.formatted(style.month(.wide).day().year()))
                 }
-                .font(.system(size: 14, weight: .medium))
+                .haFont(.system(size: 14, weight: .medium))
                 .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)
                 .padding(.vertical, DesignSystem.Spaces.one)
                 .frame(maxWidth: .infinity)
@@ -383,7 +385,7 @@ public struct HAFullCalendar: View {
                                 .fixedSize(horizontal: false, vertical: true)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .multilineTextAlignment(.leading)
                         .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)
                         .padding(.vertical, DesignSystem.Spaces.one)
@@ -416,7 +418,7 @@ public struct HAFullCalendar: View {
 
     private var noEvents: some View {
         Text(strings.noEvents)
-            .font(.system(size: 14))
+            .haFont(.system(size: 14))
             .haSecondaryText()
             .frame(maxWidth: .infinity)
             .padding(.vertical, DesignSystem.Spaces.three)

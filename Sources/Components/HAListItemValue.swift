@@ -25,7 +25,7 @@ public struct HAListItemValue<Value: View>: View {
             value
                 .multilineTextAlignment(.trailing)
         }
-        .font(.system(size: 14))
+        .haFont(.system(size: 14))
         .padding(.vertical, DesignSystem.Spaces.one)
         .padding(.horizontal, HAGroupedList<EmptyView>.rowPadding)
         .frame(maxWidth: .infinity, minHeight: Self.minHeight)

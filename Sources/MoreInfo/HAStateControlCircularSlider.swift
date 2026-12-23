@@ -225,7 +225,7 @@ public struct HAStateControlCircularSlider: View {
 
             VStack(spacing: DesignSystem.Spaces.one) {
                 Text(label ?? " ")
-                    .font(.system(size: 16, weight: .medium))
+                    .haFont(.system(size: 16, weight: .medium))
                     .haTextStyle(.primary, unless: isDisabled ? Color.secondary : labelColor)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
@@ -237,7 +237,7 @@ public struct HAStateControlCircularSlider: View {
                     }
                     Text(secondary ?? " ")
                 }
-                .font(.system(size: 16, weight: .medium))
+                .haFont(.system(size: 16, weight: .medium))
             }
             .allowsHitTesting(target == .dual)
 
@@ -286,7 +286,7 @@ public struct HAStateControlCircularSlider: View {
         case .none:
             if let state {
                 Text(state)
-                    .font(.system(size: 36))
+                    .haFont(.system(size: 36))
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
             }

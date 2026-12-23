@@ -9,6 +9,8 @@ import SwiftUI
 /// Takes the place of the broken card rather than being hidden, because a card that silently
 /// vanishes is harder to diagnose than one that says what went wrong.
 public struct HAErrorCard: View {
+    @Environment(\.haRadii) private var radii
+
     /// How bad it is. The frontend's `severity`, which picks the icon and the tint.
     public enum Severity: Sendable {
         case warning
@@ -59,7 +61,7 @@ public struct HAErrorCard: View {
                     .foregroundStyle(severity.color)
                 if showsTitle {
                     Text(title)
-                        .font(DesignSystem.Font.body.weight(.bold))
+                        .haFont(.body.weight(.bold))
                         .lineLimit(1)
                         .truncationMode(.tail)
                 }
@@ -68,7 +70,7 @@ public struct HAErrorCard: View {
             .padding(DesignSystem.Spaces.two)
             if let message {
                 Text(message)
-                    .font(DesignSystem.Font.body)
+                    .haFont(.body)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding([.horizontal, .bottom], DesignSystem.Spaces.two)
             }
@@ -78,7 +80,7 @@ public struct HAErrorCard: View {
         .haThemedText()
         .background(Color.haCardBackground)
         .overlay(severity.color.opacity(0.12).allowsHitTesting(false))
-        .clipShape(RoundedRectangle(cornerRadius: Self.cornerRadius))
+        .clipShape(RoundedRectangle(cornerRadius: radii(Self.cornerRadius)))
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(title))
     }

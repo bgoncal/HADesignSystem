@@ -41,7 +41,7 @@ public struct HADateRangeNav: View {
                 HStack(spacing: DesignSystem.Spaces.one) {
                     MaterialDesignIconsImage(icon: .calendarIcon, size: 18)
                     Text(label)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .lineLimit(1)
                 }
                 .haTextStyle(.primary)

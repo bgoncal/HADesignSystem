@@ -31,11 +31,11 @@ public struct HAEmptyStateView<Actions: View>: View {
             }
             if let heading {
                 Text(heading)
-                    .font(DesignSystem.Font.title3)
+                    .haFont(.title3)
             }
             if let description {
                 Text(description)
-                    .font(DesignSystem.Font.body)
+                    .haFont(.body)
                     .haSecondaryText()
             }
             actions

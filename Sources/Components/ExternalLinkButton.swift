@@ -8,6 +8,8 @@ import SwiftUI
 /// Frontend counterpart: none as a single element — the frontend writes an `ha-button` with
 /// `mdiOpenInNew` at each call site. This is that composition, named.
 public struct ExternalLinkButton: View {
+    @Environment(\.haRadii) private var radii
+
     let icon: Image
     let title: String
     let url: URL
@@ -36,13 +38,13 @@ public struct ExternalLinkButton: View {
             HStack(spacing: DesignSystem.Spaces.two) {
                 icon
                     .frame(width: 30, height: 30)
-                    .font(.title2)
+                    .haFont(.title2)
                     .foregroundStyle(tint)
                 Text(title)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .multilineTextAlignment(.leading)
                     .haTextStyle(.primary)
-                    .font(.body.bold())
+                    .haFont(.body.bold())
             }
         }
         // The row draws its own background below; without this Mac Catalyst adds the bordered
@@ -51,11 +53,13 @@ public struct ExternalLinkButton: View {
         .frame(maxWidth: 600)
         .padding()
         .background(background)
-        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf))
+        .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.oneAndHalf)))
     }
 }
 
 public struct ActionLinkButton: View {
+    @Environment(\.haRadii) private var radii
+
     let icon: Image
     let title: String
     let tint: Color
@@ -75,13 +79,13 @@ public struct ActionLinkButton: View {
             HStack(spacing: DesignSystem.Spaces.two) {
                 icon
                     .frame(width: 30, height: 30)
-                    .font(.title2)
+                    .haFont(.title2)
                     .foregroundStyle(tint)
                 Text(title)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .multilineTextAlignment(.leading)
                     .haTextStyle(.primary)
-                    .font(.body.bold())
+                    .haFont(.body.bold())
             }
         })
         // The row draws its own background below; without this Mac Catalyst adds the bordered
@@ -90,7 +94,7 @@ public struct ActionLinkButton: View {
         .frame(maxWidth: 600)
         .padding()
         .background(Color(uiColor: .secondarySystemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf))
+        .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.oneAndHalf)))
     }
 }
 

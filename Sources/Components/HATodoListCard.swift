@@ -91,7 +91,7 @@ public struct HATodoListCard: View {
                 if let emptyText {
                     // `.empty`: `--ha-space-4` above and below, `--ha-space-8` either side.
                     Text(emptyText)
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                         .padding(.vertical, DesignSystem.Spaces.two)
                         .padding(.horizontal, DesignSystem.Spaces.four)
                 }
@@ -137,7 +137,7 @@ public struct HATodoListCard: View {
     private func header(_ title: String, actions: [HATodoListAction]) -> some View {
         HStack(spacing: DesignSystem.Spaces.one) {
             Text(title)
-                .font(DesignSystem.Font.body.weight(.medium))
+                .haFont(.body.weight(.medium))
                 .haTextStyle(.primary)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: .zero)

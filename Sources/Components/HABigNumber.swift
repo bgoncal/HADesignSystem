@@ -59,7 +59,7 @@ public struct HABigNumber: View {
     public var body: some View {
         HStack(alignment: unitPosition == .top && parts.fraction.isEmpty ? .top : .bottom, spacing: .zero) {
             Text(parts.integer)
-                .font(.system(size: size))
+                .haFont(.system(size: size))
                 .contentTransition(.numericText())
             // `.addon` in the frontend. The two positions differ in child order as well as axis —
             // a reversed column puts the unit above the decimals, a row puts it after them — so
@@ -69,11 +69,11 @@ public struct HABigNumber: View {
                 VStack(alignment: .leading, spacing: .zero) {
                     if let unit {
                         Text(unit)
-                            .font(.system(size: size * 0.33))
+                            .haFont(.system(size: size * 0.33))
                     }
                     if !parts.fraction.isEmpty {
                         Text(parts.fraction)
-                            .font(.system(size: size * 0.42))
+                            .haFont(.system(size: size * 0.42))
                             .contentTransition(.numericText())
                     }
                 }
@@ -82,12 +82,12 @@ public struct HABigNumber: View {
                 HStack(alignment: .lastTextBaseline, spacing: DesignSystem.Spaces.micro) {
                     if !parts.fraction.isEmpty {
                         Text(parts.fraction)
-                            .font(.system(size: size * 0.42))
+                            .haFont(.system(size: size * 0.42))
                             .contentTransition(.numericText())
                     }
                     if let unit {
                         Text(unit)
-                            .font(.system(size: size * 0.33))
+                            .haFont(.system(size: size * 0.33))
                     }
                 }
                 .padding(.vertical, DesignSystem.Spaces.half)

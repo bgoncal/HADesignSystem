@@ -41,7 +41,7 @@ public struct HAMoreInfoStateHeader<Accessory: View>: View {
     public var body: some View {
         VStack(spacing: .zero) {
             Text(state)
-                .font(.system(size: 36))
+                .haFont(.system(size: 36))
                 .contentTransition(.numericText())
                 .haTextStyle(.primary, unless: isAccented ? Color.haPrimary : nil)
                 .multilineTextAlignment(.center)
@@ -59,7 +59,7 @@ public struct HAMoreInfoStateHeader<Accessory: View>: View {
                             HARelativeTime(date: min(lastChanged, now), now: now)
                         }
                     }
-                    .font(.system(size: 16, weight: .medium))
+                    .haFont(.system(size: 16, weight: .medium))
                     .padding(.vertical, DesignSystem.Spaces.half)
                     .frame(maxWidth: .infinity)
                 }

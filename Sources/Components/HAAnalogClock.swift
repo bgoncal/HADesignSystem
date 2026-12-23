@@ -127,7 +127,7 @@ public struct HAAnalogClock: View {
     private var numeralLabels: some View {
         ForEach(numerals == .none ? [] : Array(1 ... 12), id: \.self) { hour in
             Text(Self.numeral(hour, style: numerals))
-                .font(.system(size: diameter * 0.09))
+                .haFont(.system(size: diameter * 0.09))
                 .foregroundStyle(textColors.primary)
                 // Counter-rotated so every numeral stays upright, as the frontend's transform does.
                 .rotationEffect(.degrees(-Double(hour) * 30))

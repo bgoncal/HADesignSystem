@@ -5,6 +5,8 @@ import SwiftUI
 /// and a line under it, which thickens and takes the primary colour while the field is in use.
 /// What `ha-input` and `ha-select` share in their Material appearance.
 public struct HAFormFieldBox<Content: View>: View {
+    @Environment(\.haRadii) private var radii
+
     private let isFocused: Bool
     private let content: Content
 
@@ -26,7 +28,7 @@ public struct HAFormFieldBox<Content: View>: View {
                     .fill(isFocused ? Color.haPrimary : Color.haBorderNeutralLoud)
                     .frame(height: isFocused ? 2 : 1)
             }
-            .clipShape(TopRoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half))
+            .clipShape(TopRoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half)))
     }
 }
 

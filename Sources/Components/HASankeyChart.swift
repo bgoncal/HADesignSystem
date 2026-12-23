@@ -71,7 +71,7 @@ public struct HASankeyChart: View {
                                 .fill(node.color)
                                 .frame(width: 8, height: 8)
                             Text(node.label ?? "")
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .haSecondaryText()
                         }
                     }

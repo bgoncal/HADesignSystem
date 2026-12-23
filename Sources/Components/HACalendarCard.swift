@@ -69,7 +69,7 @@ public struct HACalendarCard: View {
 
     private var monthHeader: some View {
         Text(month.formatted(Date.FormatStyle(locale: locale, timeZone: timeZone).month(.wide).year()))
-            .font(DesignSystem.Font.headline)
+            .haFont(.headline)
     }
 
     private var weekdayHeader: some View {
@@ -79,7 +79,7 @@ public struct HACalendarCard: View {
             // `ForEach` duplicate identities and let SwiftUI reuse or drop header cells.
             ForEach(Array(orderedWeekdaySymbols.enumerated()), id: \.offset) { _, symbol in
                 Text(symbol)
-                    .font(.system(size: 11))
+                    .haFont(.system(size: 11))
                     .haSecondaryText()
                     .frame(maxWidth: .infinity)
             }
@@ -131,7 +131,7 @@ public struct HACalendarCard: View {
         let dots = events(on: day).prefix(Self.maximumDots)
         return VStack(spacing: DesignSystem.Spaces.micro) {
             Text(String(workingCalendar.component(.day, from: day)))
-                .font(.system(size: 14))
+                .haFont(.system(size: 14))
                 .foregroundStyle(isSelected ? Color.white : textColors.primary)
                 .frame(width: 26, height: 26)
                 .background(isSelected ? Color.haPrimary : .clear)
@@ -187,10 +187,10 @@ public struct HACalendarCard: View {
                         .frame(width: 3)
                     VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
                         Text(event.title)
-                            .font(DesignSystem.Font.body)
+                            .haFont(.body)
                             .fixedSize(horizontal: false, vertical: true)
                         Text(timeLabel(for: event))
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .haSecondaryText()
                     }
                     Spacer(minLength: .zero)

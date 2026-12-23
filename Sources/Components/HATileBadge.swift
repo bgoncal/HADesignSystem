@@ -5,6 +5,8 @@ import SwiftUI
 /// The small marker pinned to a tile's icon — a battery warning, an unavailable mark. The SwiftUI
 /// counterpart of the frontend's `ha-tile-badge`.
 public struct HATileBadge: View {
+    @Environment(\.haRadii) private var radii
+
     private let icon: MaterialDesignIcons
     private let color: Color
 
@@ -19,7 +21,7 @@ public struct HATileBadge: View {
         HAStateGlyph(icon: icon, size: 12, color: .white)
             .frame(width: 16, height: 16)
             .background(color)
-            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.one))
+            .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.one)))
             .animation(HAStateTransition.animation(reducesMotion: reducesMotion), value: color)
     }
 }

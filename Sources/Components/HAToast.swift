@@ -9,6 +9,8 @@ import SwiftUI
 /// the bottom edge and drive it from your own state — that also keeps it snapshottable, since a
 /// toast that dismissed itself on a timer could not be captured twice the same way.
 public struct HAToast: View {
+    @Environment(\.haRadii) private var radii
+
     private let message: String
     private let actionTitle: String?
     private let action: (() -> Void)?
@@ -22,12 +24,12 @@ public struct HAToast: View {
     public var body: some View {
         HStack(spacing: DesignSystem.Spaces.two) {
             Text(message)
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
                 .foregroundStyle(Color(uiColor: .systemBackground))
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let actionTitle, let action {
                 Button(actionTitle, action: action)
-                    .font(DesignSystem.Font.body.weight(.medium))
+                    .haFont(.body.weight(.medium))
                     .foregroundStyle(.haPrimary)
             }
         }
@@ -36,7 +38,7 @@ public struct HAToast: View {
         // Inverted against the interface, as a toast is on both platforms: it has to read over
         // whatever content it covers.
         .background(Color(uiColor: .label))
-        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.one))
+        .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.one)))
         .accessibilityElement(children: .combine)
     }
 }

@@ -80,10 +80,10 @@ public struct HALightCard: View {
                 VStack(spacing: .zero) {
                     if let secondary {
                         Text(secondary)
-                            .font(DesignSystem.Font.body)
+                            .haFont(.body)
                     }
                     Text(name)
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                         .lineLimit(1)
                 }
             }

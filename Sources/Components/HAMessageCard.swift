@@ -15,7 +15,7 @@ public struct HAMessageCard: View {
     public var body: some View {
         HACard(header: header) {
             Text(message)
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding([.horizontal, .bottom], DesignSystem.Spaces.two)

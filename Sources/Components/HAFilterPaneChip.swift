@@ -40,7 +40,7 @@ public struct HAFilterPaneChip: View {
         .overlay(alignment: .topTrailing) {
             if badge > 0 {
                 Text(String(badge))
-                    .font(.system(size: 11, weight: .medium))
+                    .haFont(.system(size: 11, weight: .medium))
                     .foregroundStyle(FrontendColors.textPrimaryColor.color)
                     .padding(.horizontal, 4)
                     .frame(minWidth: Self.badgeSize, minHeight: Self.badgeSize)

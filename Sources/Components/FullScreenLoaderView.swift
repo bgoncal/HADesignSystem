@@ -124,9 +124,9 @@ private struct FullScreenLoaderPreviewDashboard: View {
                             .clipShape(Circle())
                         VStack(alignment: .leading) {
                             Text(tile.name)
-                                .font(DesignSystem.Font.footnote.bold())
+                                .haFont(.footnote.bold())
                             Text(tile.state)
-                                .font(DesignSystem.Font.caption)
+                                .haFont(.caption)
                                 .haSecondaryText()
                         }
                         Spacer(minLength: 0)

@@ -27,7 +27,7 @@ public struct LabsLabel: View {
             Image(uiImage: Self.labsIcon)
                 .padding(.leading, DesignSystem.Spaces.one)
             Text("Labs")
-                .font(.caption2.bold())
+                .haFont(.caption2.bold())
                 .padding(.leading, DesignSystem.Spaces.half)
                 .padding(.trailing, DesignSystem.Spaces.one)
             if info != nil {

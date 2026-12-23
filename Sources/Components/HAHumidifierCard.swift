@@ -54,7 +54,7 @@ public struct HAHumidifierCard<Features: View>: View {
         HACard {
             VStack(spacing: DesignSystem.Spaces.two) {
                 Text(name)
-                    .font(DesignSystem.Font.body)
+                    .haFont(.body)
                     .haSecondaryText()
                 ZStack {
                     HAControlCircularSlider(
@@ -67,19 +67,19 @@ public struct HAHumidifierCard<Features: View>: View {
                     VStack(spacing: .zero) {
                         HStack(alignment: .firstTextBaseline, spacing: DesignSystem.Spaces.micro) {
                             Text(primaryText)
-                                .font(.system(size: 40, weight: .medium))
+                                .haFont(.system(size: 40, weight: .medium))
                             Text("%")
-                                .font(DesignSystem.Font.body)
+                                .haFont(.body)
                                 .haSecondaryText()
                         }
                         if let secondaryText {
                             Text(secondaryText)
-                                .font(DesignSystem.Font.footnote)
+                                .haFont(.footnote)
                                 .haSecondaryText()
                         }
                         if let action {
                             Text(action)
-                                .font(DesignSystem.Font.footnote)
+                                .haFont(.footnote)
                                 .haSecondaryText()
                         }
                     }

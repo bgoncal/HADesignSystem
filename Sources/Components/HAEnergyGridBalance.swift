@@ -73,7 +73,7 @@ public struct HAEnergyGridBalance: View {
                     )
                     VStack(alignment: .leading, spacing: .zero) {
                         Text(title)
-                            .font(.system(size: 14, weight: .medium))
+                            .haFont(.system(size: 14, weight: .medium))
                             .haTextStyle(.primary)
                             .lineLimit(1)
                             .frame(minHeight: 20)
@@ -92,7 +92,7 @@ public struct HAEnergyGridBalance: View {
                                 .foregroundStyle(isConsumption ? consumption : returned)
                                 .haEnergyTooltip(netTooltip)
                         }
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .frame(minHeight: 16)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)

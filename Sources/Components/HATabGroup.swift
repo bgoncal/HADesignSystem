@@ -61,7 +61,7 @@ public struct HATabGroup: View {
             MaterialDesignIconsImage(icon: icon, size: 20)
         }
         Text(tab.name)
-            .font(DesignSystem.Font.body)
+            .haFont(.body)
             .lineLimit(1)
     }
 }

@@ -37,16 +37,16 @@ public struct HADialogHeader<Actions: View>: View {
             VStack(alignment: .leading, spacing: .zero) {
                 if let overline {
                     Text(overline)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haSecondaryText()
                         .lineLimit(1)
                 }
                 Text(title)
-                    .font(DesignSystem.Font.headline)
+                    .haFont(.headline)
                     .lineLimit(1)
                 if let subtitle {
                     Text(subtitle)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haSecondaryText()
                         .lineLimit(1)
                 }

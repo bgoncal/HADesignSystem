@@ -7,6 +7,8 @@ import SwiftUI
 /// Both lines truncate rather than wrap. A tile sits in a grid beside its neighbours, so a name
 /// growing to two lines would push the whole row taller.
 public struct HATileInfo: View {
+    @Environment(\.haRadii) private var radii
+
     private let primary: String
     private let secondary: String?
     private let isSecondaryLoading: Bool
@@ -31,7 +33,7 @@ public struct HATileInfo: View {
     public var body: some View {
         VStack(alignment: alignment, spacing: .zero) {
             Text(primary)
-                .font(.system(size: 14, weight: .medium))
+                .haFont(.system(size: 14, weight: .medium))
                 .lineLimit(1)
                 .truncationMode(.tail)
                 .contentTransition(.opacity)
@@ -43,12 +45,12 @@ public struct HATileInfo: View {
                 // further apart than the fonts alone would put them.
                 .frame(minHeight: 20)
             if isSecondaryLoading {
-                RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half)
+                RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half))
                     .fill(Color.haDisabled.opacity(0.3))
                     .frame(width: 100, height: 12)
             } else if let secondary {
                 Text(secondary)
-                    .font(.system(size: 12))
+                    .haFont(.system(size: 12))
                     .lineLimit(1)
                     .truncationMode(.tail)
                     .frame(minHeight: 16)

@@ -50,15 +50,16 @@ public struct HAControlSelect: View {
         self.iconSize = iconSize
     }
 
+    @Environment(\.haRadii) private var radii
     @Environment(\.haControlCornerRadius) private var containerCornerRadius
 
     /// The radius of the track and of each option: the control's own, or its container's for both.
     private var trackCornerRadius: CGFloat {
-        containerCornerRadius ?? cornerRadius
+        containerCornerRadius ?? radii(cornerRadius)
     }
 
     private var optionCornerRadius: CGFloat {
-        containerCornerRadius ?? (cornerRadius - padding)
+        containerCornerRadius ?? (radii(cornerRadius) - padding)
     }
 
     private var layout: AnyLayout {
@@ -84,7 +85,7 @@ public struct HAControlSelect: View {
                         if !hidesOptionLabels || option.icon == nil {
                             // The frontend's body size at medium weight, with lines set close.
                             Text(option.label)
-                                .font(.system(size: 14, weight: .medium))
+                                .haFont(.system(size: 14, weight: .medium))
                                 .multilineTextAlignment(.center)
                         }
                     }

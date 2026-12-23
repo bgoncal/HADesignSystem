@@ -7,6 +7,8 @@ import SwiftUI
 /// The selection is the caller's: this reports taps and draws whichever button matches `selection`,
 /// rather than owning the state, so it can be driven from a binding the rest of a screen shares.
 public struct HAButtonToggleGroup: View {
+    @Environment(\.haRadii) private var radii
+
     private let buttons: [HAToggleButton]
     private let fullWidth: Bool
     private let isDisabled: Bool
@@ -41,7 +43,7 @@ public struct HAButtonToggleGroup: View {
                             MaterialDesignIconsImage(icon: icon, size: 20)
                         } else {
                             Text(button.label)
-                                .font(.system(size: 14))
+                                .haFont(.system(size: 14))
                                 // A segment is a quarter of the bar at most; a label that wraps
                                 // makes the row two lines tall and misaligns it with its siblings,
                                 // so it shrinks to fit instead.
@@ -62,10 +64,10 @@ public struct HAButtonToggleGroup: View {
         }
         .frame(maxWidth: fullWidth ? .infinity : nil)
         .overlay(
-            RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.one)
+            RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.one))
                 .strokeBorder(Color.haDivider, lineWidth: DesignSystem.Border.Width.default)
         )
-        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.one))
+        .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.one)))
         .disabled(isDisabled)
         .opacity(isDisabled ? 0.5 : 1)
     }

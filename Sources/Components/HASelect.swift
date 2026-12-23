@@ -44,7 +44,7 @@ public struct HASelect<ID: Hashable>: View {
                     }
                     ZStack(alignment: .topLeading) {
                         Text(label)
-                            .font(.system(
+                            .haFont(.system(
                                 size: selectedTitle == nil
                                     ? HAFormFieldMetrics.valueFontSize
                                     : HAFormFieldMetrics.labelFontSize
@@ -54,7 +54,7 @@ public struct HASelect<ID: Hashable>: View {
                             .padding(.top, selectedTitle == nil ? .zero : HAFormFieldMetrics.labelTop)
                         if let selectedTitle {
                             Text(selectedTitle)
-                                .font(.system(size: HAFormFieldMetrics.valueFontSize))
+                                .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
                                 .haTextStyle(.primary)
                                 .padding(.top, HAFormFieldMetrics.valueTop)
                         }

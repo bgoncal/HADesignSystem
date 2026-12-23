@@ -68,21 +68,21 @@ public struct HAMoreInfoCalendar: View {
             // `.header { justify-content: space-between; margin-bottom: var(--ha-space-2) }`
             HStack(alignment: .firstTextBaseline) {
                 Text(title)
-                    .font(.system(size: 20, weight: .medium))
+                    .haFont(.system(size: 20, weight: .medium))
                     .lineLimit(1)
                     .haTextStyle(.primary)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: DesignSystem.Spaces.one)
                 if let onShowMore {
                     Button(showMoreTitle, action: onShowMore)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .foregroundStyle(Color.haPrimary)
                 }
             }
             if let days {
                 if days.isEmpty {
                     Text(emptyText)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .haTextStyle(.secondary)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, DesignSystem.Spaces.three)
@@ -107,7 +107,7 @@ public struct HAMoreInfoCalendar: View {
             // `var(--ha-font-size-l)`.
             Divider()
             Text(day.title)
-                .font(.system(size: 16))
+                .haFont(.system(size: 16))
                 .haTextStyle(.primary)
                 .padding(.vertical, DesignSystem.Spaces.one)
                 .accessibilityAddTraits(.isHeader)
@@ -125,7 +125,7 @@ public struct HAMoreInfoCalendar: View {
                         .haTextStyle(.primary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .font(.system(size: 14))
+                .haFont(.system(size: 14))
                 .padding(.vertical, DesignSystem.Spaces.oneAndHalf)
                 .accessibilityElement(children: .combine)
             }

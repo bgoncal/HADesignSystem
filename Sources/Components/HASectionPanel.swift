@@ -5,6 +5,8 @@ import SwiftUI
 /// around the section's cards, on a wash of colour. The frontend's `.section-container` with
 /// `has-background`.
 public struct HASectionPanel<Content: View>: View {
+    @Environment(\.haRadii) private var radii
+
     private let fill: Color
     private let content: Content
 
@@ -27,7 +29,7 @@ public struct HASectionPanel<Content: View>: View {
         content
             .padding(Self.padding)
             .background {
-                RoundedRectangle(cornerRadius: Self.cornerRadius)
+                RoundedRectangle(cornerRadius: radii(Self.cornerRadius, for: "ha-section-border-radius"))
                     .fill(fill)
             }
     }

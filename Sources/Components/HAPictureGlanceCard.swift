@@ -39,7 +39,7 @@ public struct HAPictureGlanceCard: View {
                             }
                             if let state = item.state {
                                 Text(state)
-                                    .font(.system(size: 12))
+                                    .haFont(.system(size: 12))
                             }
                         }
                         // White on its own scrim: the chips sit over a picture whose colours the

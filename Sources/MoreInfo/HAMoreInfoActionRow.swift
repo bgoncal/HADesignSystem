@@ -15,7 +15,7 @@ struct HAMoreInfoActionRow: View {
                 Button(action.title, action: action.action)
                     .buttonStyle(.plain)
                     .haHapticOnTap()
-                    .font(.system(size: 14, weight: .medium))
+                    .haFont(.system(size: 14, weight: .medium))
                     .foregroundStyle(action.isDisabled ? Color.haDisabledText : Color.haPrimary)
                     .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)
                     .frame(height: Self.buttonHeight)

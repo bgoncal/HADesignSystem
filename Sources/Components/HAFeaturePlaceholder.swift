@@ -5,6 +5,8 @@ import SwiftUI
 /// What stands where a card's feature would be while the app has no control for it: its type in
 /// a quiet bar the height of a feature. Tapping it says what is missing.
 public struct HAFeaturePlaceholder: View {
+    @Environment(\.haRadii) private var radii
+
     private let title: String
     private let accessibilityLabel: String
     private let onTap: () -> Void
@@ -27,7 +29,7 @@ public struct HAFeaturePlaceholder: View {
             HStack(spacing: DesignSystem.Spaces.one) {
                 MaterialDesignIconsImage(icon: .hammerWrenchIcon, size: 16)
                 Text(title)
-                    .font(.system(size: 12, weight: .medium))
+                    .haFont(.system(size: 12, weight: .medium))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
@@ -35,7 +37,7 @@ public struct HAFeaturePlaceholder: View {
             .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)
             .frame(maxWidth: .infinity, minHeight: Self.height)
             .background(Color.haNeutralQuietFill)
-            .clipShape(RoundedRectangle(cornerRadius: Self.cornerRadius))
+            .clipShape(RoundedRectangle(cornerRadius: radii(Self.cornerRadius)))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel)

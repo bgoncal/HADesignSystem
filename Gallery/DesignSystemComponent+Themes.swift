@@ -38,6 +38,18 @@ extension DesignSystemComponent {
                     ThemedTextExample(palette: .galleryFlat, page: .haNeutralQuietFill)
                 },
             ]
+        case .themedScales:
+            [
+                .init("No theme") {
+                    ThemedScalesExample(palette: nil)
+                },
+                .init("Larger, bolder, in a serif, with corners twice as round") {
+                    ThemedScalesExample(palette: .galleryScales)
+                },
+                .init("An installed font, smaller, and nothing rounded") {
+                    ThemedScalesExample(palette: .gallerySquare)
+                },
+            ]
         case .pageBackground:
             [
                 .init("Picture: cover") {

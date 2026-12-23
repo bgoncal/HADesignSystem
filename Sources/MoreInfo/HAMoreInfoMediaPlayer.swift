@@ -10,6 +10,8 @@ import SwiftUI
 /// player supports and the state it is in. The artwork is a resolved `Image`, as
 /// ``HAPictureCard`` takes one: the package fetches nothing.
 public struct HAMoreInfoMediaPlayer: View {
+    @Environment(\.haRadii) private var radii
+
     /// One of the round buttons under the volume: it does something, or opens a menu.
     public enum RowItem: Identifiable {
         case command(HAMoreInfoCommand)
@@ -123,11 +125,11 @@ public struct HAMoreInfoMediaPlayer: View {
                         .resizable()
                         .scaledToFill()
                         .frame(width: coverSize, height: coverSize)
-                        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half))
+                        .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half)))
                         .shadow(color: .black.opacity(0.15), radius: 4, y: 2)
                         .accessibilityLabel(Text(title ?? state))
                 } else {
-                    RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half)
+                    RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half))
                         .fill(Color.haSecondaryBackground)
                         .frame(width: Self.restingCoverSize, height: Self.restingCoverSize)
                         .shadow(color: .black.opacity(0.15), radius: 4, y: 2)
@@ -135,7 +137,7 @@ public struct HAMoreInfoMediaPlayer: View {
                             if isUnavailable {
                                 // `font-size: 1.5em`
                                 Text(state)
-                                    .font(.system(size: 21))
+                                    .haFont(.system(size: 21))
                             } else {
                                 MaterialDesignIconsImage(icon: .musicNoteIcon, size: 36)
                             }
@@ -152,12 +154,12 @@ public struct HAMoreInfoMediaPlayer: View {
                     VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
                         if let title {
                             HAMarqueeText(title, speed: 30)
-                                .font(.system(size: 20, weight: .bold))
+                                .haFont(.system(size: 20, weight: .bold))
                                 .frame(height: 30)
                         }
                         if let artist {
                             HAMarqueeText(artist, speed: 30)
-                                .font(.system(size: 16))
+                                .haFont(.system(size: 16))
                                 .haTextStyle(.secondary)
                                 .frame(height: 24)
                         }
@@ -182,7 +184,7 @@ public struct HAMoreInfoMediaPlayer: View {
                             Spacer()
                             Text(Self.formatted(duration))
                         }
-                        .font(.system(size: 11))
+                        .haFont(.system(size: 11))
                         .haTextStyle(.secondary)
                         .monospacedDigit()
                     }

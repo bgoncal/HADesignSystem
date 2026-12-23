@@ -82,7 +82,7 @@ public struct HADistributionCard: View {
                 } else {
                     if barSegments.allSatisfy({ hiddenSegmentIDs.contains($0.id) }) {
                         Text(noDataMessage ?? "")
-                            .font(DesignSystem.Font.body)
+                            .haFont(.body)
                             .haTextStyle(.secondary)
                             .multilineTextAlignment(.center)
                             .frame(maxWidth: .infinity)
@@ -167,7 +167,7 @@ public struct HADistributionCard: View {
                     .padding(.leading, DesignSystem.Spaces.half)
             }
         }
-        .font(.system(size: Self.fontSize))
+        .haFont(.system(size: Self.fontSize))
         .opacity(isHidden || isDisabled ? 0.5 : 1)
         .contentShape(Rectangle())
         .onTapGesture {
@@ -186,7 +186,7 @@ public struct HADistributionCard: View {
                 .haTextStyle(.secondary)
                 .opacity(0.3)
             Text(emptyMessage ?? "")
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
                 .haTextStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)

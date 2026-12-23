@@ -6,6 +6,8 @@ import SwiftUI
 /// outlined, neutral, negative, critical, plain — is in ``HAButtonStyle`` alongside; this one
 /// predates it and is what the app's existing screens use.
 public struct TextButton: ButtonStyle {
+    @Environment(\.haRadii) private var radii
+
     private let backgroundColor = Color.haPrimary
 
     public func makeBody(configuration: Configuration) -> some View {
@@ -16,7 +18,7 @@ public struct TextButton: ButtonStyle {
             .padding(.vertical, 10)
             .foregroundColor(Color.haPrimary)
             .background(configuration.isPressed ? backgroundColor.opacity(0.08) : backgroundColor.opacity(0.12))
-            .clipShape(RoundedRectangle(cornerRadius: .infinity))
+            .clipShape(HAPillShape(radius: radii.pill("ha-button-border-radius")))
     }
 }
 

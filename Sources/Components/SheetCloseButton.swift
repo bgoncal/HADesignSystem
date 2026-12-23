@@ -19,7 +19,7 @@ public struct SheetCloseButton: View {
         } label: {
             Image(systemSymbol: .xmark)
         }
-        .font(.title2)
+        .haFont(.title2)
         .haTextStyle(.secondary)
     }
 }

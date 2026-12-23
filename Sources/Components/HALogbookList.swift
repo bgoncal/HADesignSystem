@@ -6,6 +6,7 @@ import SwiftUI
 /// SwiftUI counterpart of the frontend's `ha-logbook-renderer` and its `ha-logbook-entry` rows, in
 /// their `list` layout on a phone and their `timeline` layout where there is room.
 public struct HALogbookList: View {
+    @Environment(\.haFonts) private var fonts
     @Environment(\.haTextColors) private var textColors
     @Environment(\.horizontalSizeClass) private var sizeClass
 
@@ -29,7 +30,7 @@ public struct HALogbookList: View {
             ForEach(days) { day in
                 // `h4.date`: medium, 8 above and 8 around.
                 Text(day.title)
-                    .font(.system(size: 14, weight: .medium))
+                    .haFont(.system(size: 14, weight: .medium))
                     .padding(.horizontal, Self.horizontalPadding)
                     .padding(.top, DesignSystem.Spaces.two)
                     .padding(.bottom, DesignSystem.Spaces.one)
@@ -66,12 +67,12 @@ public struct HALogbookList: View {
                 VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
                     HStack(alignment: .firstTextBaseline, spacing: DesignSystem.Spaces.one) {
                         Text(entry.subject)
-                            .font(.system(size: 14, weight: .medium))
+                            .haFont(.system(size: 14, weight: .medium))
                             .lineLimit(1)
                         Spacer(minLength: .zero)
                         if let value = entry.value {
                             Text(value)
-                                .font(.system(size: 14))
+                                .haFont(.system(size: 14))
                                 .multilineTextAlignment(.trailing)
                                 .layoutPriority(1)
                         }
@@ -83,7 +84,7 @@ public struct HALogbookList: View {
                         Text(entry.time)
                             .monospacedDigit()
                     }
-                    .font(.system(size: 12))
+                    .haFont(.system(size: 12))
                     .haTextStyle(.secondary)
                     if let cause = entry.cause {
                         causeLine(cause)
@@ -108,7 +109,7 @@ public struct HALogbookList: View {
     private func timelineRow(_ entry: HALogbookListEntry, isFirst: Bool, isLast: Bool) -> some View {
         HStack(alignment: .center, spacing: DesignSystem.Spaces.oneAndHalf) {
             Text(entry.time)
-                .font(.system(size: 12))
+                .haFont(.system(size: 12))
                 .haTextStyle(.secondary)
                 .monospacedDigit()
                 .lineLimit(1)
@@ -121,7 +122,7 @@ public struct HALogbookList: View {
                 primaryLine(entry)
                 if let context = entry.context {
                     Text(context)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haTextStyle(.secondary)
                         .lineLimit(1)
                 }
@@ -138,13 +139,13 @@ public struct HALogbookList: View {
     }
 
     private func primaryLine(_ entry: HALogbookListEntry) -> Text {
-        var text = Text(entry.subject).font(.system(size: 14, weight: .medium))
+        var text = Text(entry.subject).font(fonts.font(.system(size: 14, weight: .medium)))
         if let value = entry.value {
             text = text
                 + (entry.valueIsState ? Text(" → ").foregroundColor(Color.haDisabled) : Text(" "))
                 + Text(value)
         }
-        return text.font(.system(size: 14))
+        return text.font(fonts.font(.system(size: 14)))
     }
 
     // MARK: - Pieces
@@ -154,7 +155,7 @@ public struct HALogbookList: View {
             Text(cause.phrase)
                 + (cause.name.map { Text($0).fontWeight(.medium).foregroundColor(textColors.primary) } ?? Text(""))
         )
-        .font(.system(size: 12))
+        .haFont(.system(size: 12))
         .haTextStyle(.secondary)
         .lineLimit(1)
     }

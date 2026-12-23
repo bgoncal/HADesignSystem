@@ -8,6 +8,7 @@ import SwiftUI
 /// `color` tints the icon only — the pill itself always uses the card surface, which is what keeps a
 /// row of badges reading as one strip however differently their contents are tinted.
 public struct HABadge<Content: View>: View {
+    @Environment(\.haRadii) private var radii
     @Environment(\.haThemePalette) private var palette
     @Environment(\.colorScheme) private var colorScheme
 
@@ -66,13 +67,13 @@ public struct HABadge<Content: View>: View {
                 VStack(alignment: .leading, spacing: .zero) {
                     if let label {
                         Text(label)
-                            .font(.system(size: 10, weight: .medium))
+                            .haFont(.system(size: 10, weight: .medium))
                             .haSecondaryText()
                     }
                     content
                         // A state that changes inside an animation rolls to what it now says.
                         .contentTransition(.numericText())
-                        .font(.system(size: 12, weight: .medium))
+                        .haFont(.system(size: 12, weight: .medium))
                 }
                 // `white-space: nowrap` in the frontend. A badge is as wide as its words: in a row
                 // with too many of them it is the row that wraps or scrolls, never the badge, whose
@@ -88,10 +89,11 @@ public struct HABadge<Content: View>: View {
             HAPageBackdropView(filter: surface.backdropFilter)
             surface.background
         }
-        .overlay(Capsule().strokeBorder(surface.border, lineWidth: surface.borderWidth))
+        .overlay(HAPillShape(radius: radii.pill("ha-badge-border-radius"))
+            .strokeBorder(surface.border, lineWidth: surface.borderWidth))
         // Clipped after the border, not before: an inset stroke still antialiases a hairline past
         // the capsule's widest points, which shows as nicks against the surface behind it.
-        .clipShape(Capsule())
+        .clipShape(HAPillShape(radius: radii.pill("ha-badge-border-radius")))
 
         if let action {
             Button(action: action) { badge }

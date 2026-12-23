@@ -32,7 +32,7 @@ public struct PrivacyNoteView: View {
     public var body: some View {
         VStack(spacing: DesignSystem.Spaces.one) {
             Text(HADesignSystemEnvironment.current.strings.privacyLabel)
-                .font(.caption.bold())
+                .haFont(.caption.bold())
                 .padding(.horizontal, DesignSystem.Spaces.one)
                 .padding(.vertical, DesignSystem.Spaces.half)
                 .background(.thickMaterial)
@@ -41,7 +41,7 @@ public struct PrivacyNoteView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text(verbatim: content)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .font(.caption)
+                .haFont(.caption)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(.gray)

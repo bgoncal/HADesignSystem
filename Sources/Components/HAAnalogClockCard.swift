@@ -39,7 +39,7 @@ public struct HAAnalogClockCard: View {
         VStack(spacing: DesignSystem.Spaces.one) {
             if let title {
                 Text(title)
-                    .font(DesignSystem.Font.body)
+                    .haFont(.body)
                     // `--primary-text-color`, as the web writes it.
                     .foregroundStyle(.primary)
             }

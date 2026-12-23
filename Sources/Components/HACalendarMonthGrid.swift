@@ -102,7 +102,7 @@ public struct HACalendarMonthGrid: View {
             } label: {
                 HStack(spacing: DesignSystem.Spaces.half) {
                     Text(monthTitle)
-                        .font(.headline)
+                        .haFont(.headline)
                         .haTextStyle(.primary, unless: isPickingMonth ? Color.haPrimary : nil)
                     Image(systemSymbol: .chevronRight)
                         .font(.subheadline.weight(.semibold))
@@ -162,7 +162,7 @@ public struct HACalendarMonthGrid: View {
             // By position: some locales repeat a short name.
             ForEach(Array(ordered.enumerated()), id: \.offset) { _, symbol in
                 Text(symbol.uppercased(with: locale))
-                    .font(.caption2.weight(.semibold))
+                    .haFont(.caption2.weight(.semibold))
                     .haTextStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -223,7 +223,7 @@ public struct HACalendarMonthGrid: View {
         } label: {
             VStack(spacing: DesignSystem.Spaces.micro) {
                 Text(date.formatted(number))
-                    .font(.title3.weight(isToday || isSelected ? .semibold : .regular))
+                    .haFont(.title3.weight(isToday || isSelected ? .semibold : .regular))
                     .monospacedDigit()
                     .haTextStyle(.primary, unless: isSelected ? Color.white : isToday ? Color.haPrimary : nil)
                     .lineLimit(1)

@@ -6,6 +6,8 @@ import SwiftUI
 ///
 /// ``HAPictureCard`` crops a picture to a ratio and can caption it; this one shows all of it.
 public struct HAPicture: View {
+    @Environment(\.haRadii) private var radii
+
     private let image: Image
 
     public init(image: Image) {
@@ -16,7 +18,7 @@ public struct HAPicture: View {
         image
             .resizable()
             .scaledToFit()
-            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf))
+            .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.oneAndHalf)))
             .frame(maxWidth: .infinity)
     }
 }

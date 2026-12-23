@@ -120,7 +120,7 @@ public struct HAMoreInfoUpdate: View {
                 }
                 if let title {
                     Text(title)
-                        .font(.headline)
+                        .haFont(.headline)
                         // The heading's margin below it (`h3`).
                         .padding(.bottom, DesignSystem.Spaces.one)
                 }
@@ -134,11 +134,11 @@ public struct HAMoreInfoUpdate: View {
                         Text(version.value)
                             .multilineTextAlignment(.trailing)
                     }
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
                 }
                 if let releaseURL {
                     Link(strings.updateReleaseAnnouncement, destination: releaseURL)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .foregroundStyle(Color.haPrimary)
                 }
             }
@@ -164,10 +164,10 @@ public struct HAMoreInfoUpdate: View {
                 Toggle(isOn: backup.isOn) {
                     VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
                         Text(backup.title)
-                            .font(.system(size: 14))
+                            .haFont(.system(size: 14))
                         if let description = backup.description {
                             Text(description)
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .haSecondaryText()
                         }
                     }

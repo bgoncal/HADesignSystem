@@ -13,7 +13,7 @@ public struct HAGlassButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.callout.bold())
+            .haFont(.callout.bold())
             .foregroundColor(Color.haPrimary)
             .haButtonFlexSizing()
             .padding(.horizontal, HAButtonStylesConstants.horizontalPadding)

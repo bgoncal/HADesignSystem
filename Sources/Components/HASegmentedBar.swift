@@ -8,6 +8,8 @@ import SwiftUI
 /// fill the width rather than leaving a gap. That is what makes tapping a legend entry to exclude a
 /// source useful.
 public struct HASegmentedBar: View {
+    @Environment(\.haRadii) private var radii
+
     private let segments: [HABarSegment]
     private let heading: String?
     private let description: String?
@@ -60,7 +62,7 @@ public struct HASegmentedBar: View {
                             .haSecondaryText()
                     }
                 }
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
             }
 
             GeometryReader { proxy in
@@ -80,7 +82,9 @@ public struct HASegmentedBar: View {
             // The track shows through wherever the segments do not reach, e.g. when everything is
             // hidden and the total is zero.
             .background(Color.haSecondaryBackground)
-            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half))
+            .clipShape(RoundedRectangle(
+                cornerRadius: radii(DesignSystem.CornerRadius.half, for: "ha-bar-border-radius")
+            ))
 
             if showsLegend {
                 FlowLayout(spacing: DesignSystem.Spaces.oneAndHalf) {
@@ -91,7 +95,7 @@ public struct HASegmentedBar: View {
                                 .fill(segment.color)
                                 .frame(width: 12, height: 12)
                             Text(segment.label ?? "")
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .strikethrough(isHidden)
                         }
                         .opacity(isHidden ? 0.5 : 1)

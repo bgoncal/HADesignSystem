@@ -104,7 +104,7 @@ public struct HALogbookDetails: View {
                         Text(time)
                             .monospacedDigit()
                         Text(relativeTime)
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .haTextStyle(.secondary)
                     }
                 }
@@ -118,7 +118,7 @@ public struct HALogbookDetails: View {
                         HALogbookChain(items: chain, onOpen: onOpenStep)
                     } else {
                         Text(labels.noCause)
-                            .font(.system(size: 14))
+                            .haFont(.system(size: 14))
                             .haTextStyle(.secondary)
                             .padding(DesignSystem.Spaces.oneAndHalf)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -142,10 +142,10 @@ public struct HALogbookDetails: View {
                 .frame(width: 32)
             VStack(alignment: .leading, spacing: 2) {
                 Text(subject.name)
-                    .font(.system(size: 14, weight: .medium))
+                    .haFont(.system(size: 14, weight: .medium))
                 if let context = subject.context {
                     Text(context)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haTextStyle(.secondary)
                 }
             }

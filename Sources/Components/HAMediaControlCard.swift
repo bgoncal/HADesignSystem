@@ -182,7 +182,7 @@ public struct HAMediaControlCard: View {
         HStack(spacing: DesignSystem.Spaces.one) {
             MaterialDesignIconsImage(icon: icon, size: 24)
             Text(name)
-                .font(.system(size: 14))
+                .haFont(.system(size: 14))
                 .lineLimit(1)
             Spacer(minLength: Self.trailingSize - Self.padding)
         }
@@ -211,12 +211,12 @@ public struct HAMediaControlCard: View {
                 // With no title the description takes its place and its size.
                 Text(title ?? subtitle ?? "")
                     // `hui-marquee { font-size: 1.2em }` over a 14px card.
-                    .font(.system(size: 16.8))
+                    .haFont(.system(size: 16.8))
                     .lineLimit(1)
                     .frame(minHeight: 21)
                 if title != nil, let subtitle, !subtitle.isEmpty {
                     Text(subtitle)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .lineLimit(1)
                         .frame(minHeight: 21)
                 }
@@ -256,7 +256,7 @@ public struct HAMediaControlCard: View {
                 .overlay(alignment: .topTrailing) {
                     if let badge = control.badge {
                         Text(badge)
-                            .font(.system(size: 10))
+                            .haFont(.system(size: 10))
                             .foregroundStyle(.white)
                             .padding(.horizontal, DesignSystem.Spaces.half)
                             .frame(minWidth: 16, minHeight: 16)

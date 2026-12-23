@@ -47,7 +47,7 @@ public struct HAGlanceCard: View {
                     VStack(spacing: DesignSystem.Spaces.half) {
                         if showsNames {
                             Text(item.name)
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .haSecondaryText()
                                 .lineLimit(1)
                         }
@@ -56,7 +56,7 @@ public struct HAGlanceCard: View {
                         }
                         if showsStates, let state = item.state {
                             Text(state)
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .lineLimit(1)
                         }
                     }

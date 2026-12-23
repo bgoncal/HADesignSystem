@@ -8,6 +8,8 @@ import SwiftUI
 /// state all day is one long band, which is the point — a timeline answers "when", where a line chart
 /// answers "how much".
 public struct HAHistoryTimeline: View {
+    @Environment(\.haRadii) private var radii
+
     /// One entity's row.
     public struct Row: Identifiable {
         public let id: String
@@ -150,13 +152,13 @@ public struct HAHistoryTimeline: View {
                 VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
                     if showsNames, !namesBelowBars, !namesBesideBars {
                         Text(row.name)
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .haSecondaryText()
                     }
                     HStack(spacing: Self.sideNameMargin) {
                     if let sideNameWidth {
                         Text(row.name)
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .haTextStyle(.primary)
                             .lineLimit(1)
                             .truncationMode(.tail)
@@ -172,7 +174,7 @@ public struct HAHistoryTimeline: View {
                                             // Cut by the band's own edge: a state too short to
                                             // name is a stripe of its colour.
                                             Text(segment.label)
-                                                .font(.system(size: 12))
+                                                .haFont(.system(size: 12))
                                                 .foregroundStyle(
                                                     ColorContrast.contrastingForeground(on: segment.color)
                                                 )
@@ -194,11 +196,11 @@ public struct HAHistoryTimeline: View {
                     }
                     .frame(height: rowHeight)
                     .background(showsTrack ? Color.haDisabled.opacity(0.2) : Color.clear)
-                    .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+                    .clipShape(RoundedRectangle(cornerRadius: radii(cornerRadius)))
                     }
                     if showsNames, namesBelowBars {
                         Text(row.name)
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .haTextStyle(.primary)
                             .lineLimit(1)
                             .padding(.leading, 2)
@@ -253,7 +255,7 @@ fileprivate extension HAHistoryTimeline {
                     .fill(Color.haDivider)
                     .frame(width: 1, height: HAHistoryTimeline.axisMarkHeight)
                 Text(text)
-                    .font(.system(size: 12, weight: isEmphasized ? .bold : .regular))
+                    .haFont(.system(size: 12, weight: isEmphasized ? .bold : .regular))
                     .haTextStyle(.primary)
                     .lineLimit(1)
                     .fixedSize()

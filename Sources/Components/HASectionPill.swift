@@ -31,7 +31,7 @@ public struct HASectionPill: View {
             }
             Text(title)
         }
-        .font(DesignSystem.Font.headline)
+        .haFont(.headline)
         .foregroundStyle(tint)
         .padding(.vertical, DesignSystem.Spaces.one)
         .padding(.horizontal, DesignSystem.Spaces.two)

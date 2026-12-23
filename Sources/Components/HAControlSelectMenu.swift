@@ -8,6 +8,8 @@ import SwiftUI
 /// The menu is the platform's: a `Picker` inside a `Menu`, so the selected choice carries the
 /// system checkmark.
 public struct HAControlSelectMenu: View {
+    @Environment(\.haRadii) private var radii
+
     private let label: String
     private let icon: MaterialDesignIcons?
     private let options: [HAControlSelectOption]
@@ -86,11 +88,11 @@ public struct HAControlSelectMenu: View {
                 VStack(alignment: .leading, spacing: .zero) {
                     if !hidesLabel {
                         Text(label)
-                            .font(.system(size: selected == nil ? 14 : 12))
+                            .haFont(.system(size: selected == nil ? 14 : 12))
                     }
                     if let selected {
                         Text(selected.label)
-                            .font(.system(size: 14))
+                            .haFont(.system(size: 14))
                     }
                 }
                 .lineLimit(1)
@@ -104,8 +106,8 @@ public struct HAControlSelectMenu: View {
             .padding(.horizontal, DesignSystem.Spaces.oneAndMicro)
             .frame(height: 48)
             .background(Color.haDisabled.opacity(0.2))
-            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf))
-            .contentShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf))
+            .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.oneAndHalf)))
+            .contentShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.oneAndHalf)))
         }
         .buttonStyle(.plain)
         .disabled(isDisabled)

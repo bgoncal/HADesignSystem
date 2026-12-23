@@ -39,7 +39,7 @@ public struct HAEntityCard: View {
             VStack(alignment: .leading, spacing: DesignSystem.Spaces.two) {
                 HStack(alignment: .top) {
                     Text(name)
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                         .haSecondaryText()
                         .lineLimit(1)
                     Spacer(minLength: DesignSystem.Spaces.one)
@@ -51,16 +51,16 @@ public struct HAEntityCard: View {
                 // separately from the number.
                 HStack(alignment: .firstTextBaseline, spacing: DesignSystem.Spaces.half) {
                     Text(value)
-                        .font(.system(size: 28))
+                        .haFont(.system(size: 28))
                     if let unit {
                         Text(unit)
-                            .font(DesignSystem.Font.body)
+                            .haFont(.body)
                             .haSecondaryText()
                     }
                 }
                 if let footer {
                     Text(footer)
-                        .font(DesignSystem.Font.footnote)
+                        .haFont(.footnote)
                         .haSecondaryText()
                 }
             }

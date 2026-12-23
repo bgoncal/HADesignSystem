@@ -21,12 +21,12 @@ public struct HASwitchField: View {
         Toggle(isOn: $isOn) {
             VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
                 Text(label)
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
                     .haTextStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
                 if let helper {
                     Text(helper)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .haTextStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }

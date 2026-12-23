@@ -5,6 +5,8 @@ import SwiftUI
 /// One area a vacuum can be sent to: its icon over its name, and where it comes in the order
 /// once it is picked. The `.area-card` of the frontend's `ha-more-info-view-vacuum-clean-areas`.
 public struct HAMoreInfoVacuumAreaCard: View {
+    @Environment(\.haRadii) private var radii
+
     private let area: HAMoreInfoVacuumArea
     private let order: Int?
     private let onTap: () -> Void
@@ -29,7 +31,7 @@ public struct HAMoreInfoVacuumAreaCard: View {
                 MaterialDesignIconsImage(icon: area.icon, size: Self.iconSize)
                     .haTextStyle(.secondary, unless: order == nil ? nil : Color.haPrimary)
                 Text(area.name)
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
                     .haTextStyle(.primary)
                     .multilineTextAlignment(.center)
                     .frame(minHeight: Self.nameMinHeight)
@@ -42,15 +44,15 @@ public struct HAMoreInfoVacuumAreaCard: View {
                 Color.haCardBackground
                     .overlay(order == nil ? Color.clear : Color.haPrimary.opacity(0.2))
             }
-            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf))
+            .clipShape(RoundedRectangle(cornerRadius: radii.card))
             .overlay {
-                RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf)
+                RoundedRectangle(cornerRadius: radii.card)
                     .strokeBorder(Color.haDivider, lineWidth: DesignSystem.Border.Width.default)
             }
             .overlay(alignment: .topTrailing) {
                 if let order {
                     Text(String(order))
-                        .font(.system(size: 12, weight: .medium))
+                        .haFont(.system(size: 12, weight: .medium))
                         .foregroundStyle(.white)
                         .frame(width: Self.badgeSize, height: Self.badgeSize)
                         .background(Color.haPrimary, in: Circle())

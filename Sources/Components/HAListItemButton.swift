@@ -47,7 +47,7 @@ public struct HAListItemButton<Content: View, Start: View, End: View>: View {
                     .haTextStyle(.primary)
                     .opacity(0.75)
             }
-            .font(.system(size: 14))
+            .haFont(.system(size: 14))
             .haTextStyle(.primary)
             .padding(.vertical, isCompact ? DesignSystem.Spaces.one : DesignSystem.Spaces.oneAndHalf)
             .padding(.horizontal, HAGroupedList<EmptyView>.rowPadding)

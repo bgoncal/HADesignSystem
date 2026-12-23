@@ -15,6 +15,7 @@ enum HAButtonStylesConstants {
 }
 
 public struct HAButtonStyle: ButtonStyle {
+    @Environment(\.haRadii) private var radii
     @Environment(\.isEnabled) private var isEnabled: Bool
     @State private var isHovering = false
 
@@ -28,7 +29,7 @@ public struct HAButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline)
+            .haFont(.headline)
             .foregroundColor(.white)
             .haButtonBasicSizing()
             .padding(.horizontal, HAButtonStylesConstants.horizontalPadding)
@@ -37,7 +38,7 @@ public struct HAButtonStyle: ButtonStyle {
                 isPressed: configuration.isPressed,
                 isHovering: isHovering
             ))
-            .clipShape(Capsule())
+            .clipShape(HAPillShape(radius: radii.pill("ha-button-border-radius")))
             .opacity(isEnabled ? 1 : HAButtonStylesConstants.disabledOpacity)
             .scaleEffect(scaleForState(isPressed: configuration.isPressed, isHovering: isHovering))
             .animation(.easeInOut(duration: HAButtonStylesConstants.animationDuration), value: configuration.isPressed)
@@ -95,7 +96,7 @@ public struct HAWarningButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline)
+            .haFont(.headline)
             .foregroundColor(.white)
             .haButtonBasicSizing()
             .padding(.horizontal, HAButtonStylesConstants.horizontalPadding)
@@ -133,7 +134,7 @@ public struct HAPrimaryQuietButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline)
+            .haFont(.headline)
             .foregroundColor(Color.haPrimary)
             .haButtonBasicSizing()
             .padding(.horizontal, HAButtonStylesConstants.horizontalPadding)
@@ -160,7 +161,7 @@ public struct HAOutlinedButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline)
+            .haFont(.headline)
             .foregroundColor(isEnabled ? Color.haPrimary : Color.gray)
             .haButtonFlexSizing()
             .padding(.horizontal, HAButtonStylesConstants.horizontalPadding)
@@ -178,7 +179,7 @@ public struct HANeutralButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.callout.bold())
+            .haFont(.callout.bold())
             .foregroundColor(.white)
             .haButtonBasicSizing()
             .padding(.horizontal, HAButtonStylesConstants.horizontalPadding)
@@ -194,7 +195,7 @@ public struct HANegativeButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.callout.bold())
+            .haFont(.callout.bold())
             .foregroundColor(.white)
             .haButtonBasicSizing()
             .padding(.horizontal, HAButtonStylesConstants.horizontalPadding)
@@ -210,7 +211,7 @@ public struct HASecondaryButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.callout.bold())
+            .haFont(.callout.bold())
             .foregroundColor(Color.haPrimary)
             .haButtonBasicSizing()
             .padding(.horizontal, HAButtonStylesConstants.horizontalPadding)
@@ -225,7 +226,7 @@ public struct HASecondaryNegativeButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.callout.bold())
+            .haFont(.callout.bold())
             .foregroundColor(.red)
             .haButtonBasicSizing()
             .padding(.horizontal, HAButtonStylesConstants.horizontalPadding)
@@ -241,7 +242,7 @@ public struct HACriticalButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .multilineTextAlignment(.center)
-            .font(.callout.bold())
+            .haFont(.callout.bold())
             .foregroundColor(.black)
             .haButtonBasicSizing()
             .padding(.horizontal, HAButtonStylesConstants.horizontalPadding)
@@ -260,7 +261,7 @@ public struct HALinkButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.footnote)
+            .haFont(.footnote)
             .foregroundColor(Color.haPrimary)
             .frame(maxWidth: DesignSystem.Button.maxWidth)
             .haButtonHoverEffect(isEnabled: isEnabled, isPressed: configuration.isPressed)

@@ -49,7 +49,7 @@ public struct HAHeadingCard<Badges: View>: View {
                 Text(heading)
                     // `--ha-font-size-l` at normal weight for a title, `--ha-font-size-m` at medium
                     // weight for a subtitle: a heading is a label over its cards, not a page title.
-                    .font(style == .title ? .system(size: 16) : .system(size: 14, weight: .medium))
+                    .haFont(style == .title ? .headingCardTitle : .headingCardSubtitle)
                     .lineLimit(1)
                 if onTap != nil {
                     // `ha-icon-next` after the title of a heading that goes somewhere.

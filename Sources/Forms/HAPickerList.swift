@@ -77,7 +77,7 @@ public struct HAPickerList: View {
                             .haTextStyle(.primary)
                         if let secondary = item.secondary, !secondary.isEmpty {
                             Text(secondary)
-                                .font(.subheadline)
+                                .haFont(.subheadline)
                                 .haTextStyle(.secondary)
                         }
                     }

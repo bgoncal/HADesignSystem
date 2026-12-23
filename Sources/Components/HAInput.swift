@@ -70,7 +70,7 @@ public struct HAInput<Start: View, End: View>: View {
                 ZStack(alignment: .leading) {
                     Text(isRequired ? "\(label)*" : label)
                         // The value's size at rest, three quarters of it once raised.
-                        .font(.system(
+                        .haFont(.system(
                             size: isLabelRaised ? HAFormFieldMetrics.labelFontSize : HAFormFieldMetrics
                                 .valueFontSize
                         ))
@@ -101,7 +101,7 @@ public struct HAInput<Start: View, End: View>: View {
                                 .padding(.leading, DesignSystem.Spaces.half)
                         }
                     }
-                    .font(.system(size: HAFormFieldMetrics.valueFontSize))
+                    .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
                     .frame(maxHeight: .infinity, alignment: .top)
                     .padding(.top, HAFormFieldMetrics.valueTop)
                 }

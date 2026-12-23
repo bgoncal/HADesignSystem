@@ -11,6 +11,7 @@ import SwiftUI
 /// Which boxes appear is the caller's choice, because it is the wrapper's: `ha-duration-input`
 /// shows days and seconds for a script delay but hides both for a simple "wait 5 minutes".
 public struct HABaseTimeInput: View {
+    @Environment(\.haRadii) private var radii
     @Environment(\.haTextColors) private var textColors
 
     /// Whether hours run 0–23 or 1–12 beside an AM/PM select.
@@ -123,14 +124,14 @@ public struct HABaseTimeInput: View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             if let label {
                 Text(required ? "\(label) *" : label)
-                    .font(DesignSystem.Font.subheadline)
+                    .haFont(.subheadline)
                     .haTextStyle(.secondary, unless: disabled ? Color.haDisabled : nil)
                     .fixedSize(horizontal: false, vertical: true)
             }
             fields
             if let helper {
                 Text(helper)
-                    .font(.system(size: 12))
+                    .haFont(.system(size: 12))
                     .haTextStyle(.secondary, unless: disabled ? Color.haDisabled : nil)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -176,7 +177,7 @@ public struct HABaseTimeInput: View {
         .background(Color.haFormBackground)
         // Rounded at the top and square at the bottom, so the underline below reads as one
         // continuous rule under the whole row rather than as a border around each box.
-        .clipShape(TopRoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half))
+        .clipShape(TopRoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half)))
         .overlay(alignment: .bottom) {
             Rectangle()
                 .fill(Color.haBorderNeutralLoud)
@@ -186,7 +187,7 @@ public struct HABaseTimeInput: View {
 
     private var separator: some View {
         Text(":")
-            .font(.system(size: Self.valueFontSize))
+            .haFont(.system(size: Self.valueFontSize))
             .foregroundStyle(HAFormLabelStyle())
             .frame(width: Self.separatorWidth)
             .padding(.horizontal, -Self.separatorOverlap)
@@ -211,12 +212,12 @@ public struct HABaseTimeInput: View {
         ZStack(alignment: .topLeading) {
             // Its floating label, which starts at the same place in every box.
             Text(required ? "\(caption)*" : caption)
-                .font(.system(size: Self.captionFontSize))
+                .haFont(.system(size: Self.captionFontSize))
                 .foregroundStyle(HAFormLabelStyle())
                 .padding(.leading, Self.rowInset)
                 .padding(.top, Self.captionTop)
             TextField("", text: Self.textBinding(for: value, max: max, pad: pad))
-                .font(.system(size: Self.valueFontSize))
+                .haFont(.system(size: Self.valueFontSize))
                 .multilineTextAlignment(.center)
                 .keyboardType(.numberPad)
                 .disabled(disabled)
@@ -255,7 +256,7 @@ public struct HABaseTimeInput: View {
             // from the row's end, 80pt in all.
             HStack(spacing: .zero) {
                 Text(value.period.rawValue)
-                    .font(.system(size: Self.valueFontSize))
+                    .haFont(.system(size: Self.valueFontSize))
                     .foregroundStyle(textColors.primary)
                 Spacer(minLength: .zero)
                 MaterialDesignIconsImage(icon: .menuDownIcon, size: 22)

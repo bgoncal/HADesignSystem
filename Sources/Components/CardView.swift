@@ -7,6 +7,8 @@ import SwiftUI
 /// header and the frontend's own metrics. This predates it and is what the app's existing screens
 /// use. The two overlap and are a candidate for consolidation.
 public struct CardView<Content: View>: View {
+    @Environment(\.haRadii) private var radii
+
     public let content: () -> Content
     public let backgroundColor: Color?
     public let cornerRadius: CGFloat?
@@ -32,7 +34,7 @@ public struct CardView<Content: View>: View {
          keep the corner radius */
         .cornerRadius(cornerRadius ?? HACornerRadius.standard)
         .overlay(
-            RoundedRectangle(cornerRadius: cornerRadius ?? HACornerRadius.standard)
+            RoundedRectangle(cornerRadius: radii(cornerRadius ?? HACornerRadius.standard))
                 .stroke(
                     Color.onSurface, lineWidth: 1
                 )

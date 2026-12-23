@@ -40,7 +40,7 @@ public struct HAPlantStatusCard: View {
                     banner(picture)
                 } else {
                     Text(name)
-                        .font(DesignSystem.Font.title2)
+                        .haFont(.cardHeader)
                         .padding(.horizontal, DesignSystem.Spaces.two)
                         .padding(.top, DesignSystem.Spaces.oneAndHalf)
                 }
@@ -66,7 +66,7 @@ public struct HAPlantStatusCard: View {
                 }
                 .clipped()
             Text(name)
-                .font(DesignSystem.Font.headline)
+                .haFont(.headline)
                 .foregroundStyle(.white)
                 .padding(DesignSystem.Spaces.two)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -93,12 +93,12 @@ public struct HAPlantStatusCard: View {
             MaterialDesignIconsImage(icon: attribute.icon, size: 24)
                 .haSecondaryText()
             Text(attribute.value)
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
                 .fontWeight(attribute.isProblem ? .bold : .regular)
                 .foregroundStyle(attribute.isProblem ? Color.haErrorColor : textColors.primary)
             if let unit = attribute.unit {
                 Text(unit)
-                    .font(DesignSystem.Font.footnote)
+                    .haFont(.footnote)
                     .haSecondaryText()
             }
         }

@@ -144,10 +144,10 @@ public struct HAMoreInfoWeather: View {
                 VStack(alignment: .leading, spacing: .zero) {
                     // `--ha-font-size-3xl` on a condensed line.
                     Text(state)
-                        .font(.system(size: 28))
+                        .haFont(.system(size: 28))
                         .lineLimit(1)
                     Text(lastChangedText)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .haTextStyle(.secondary)
                         .lineLimit(1)
                 }
@@ -156,11 +156,11 @@ public struct HAMoreInfoWeather: View {
                     if let temperature {
                         HStack(alignment: .firstTextBaseline, spacing: DesignSystem.Spaces.one) {
                             Text(temperature)
-                                .font(.system(size: 28))
+                                .haFont(.system(size: 28))
                             if let temperatureUnit {
                                 // `--ha-font-size-2xl`, set against the figure.
                                 Text(temperatureUnit)
-                                    .font(.system(size: 24))
+                                    .haFont(.system(size: 24))
                             }
                         }
                         .lineLimit(1)
@@ -168,7 +168,7 @@ public struct HAMoreInfoWeather: View {
                     }
                     if let secondary {
                         Text(secondary)
-                            .font(.system(size: 14))
+                            .haFont(.system(size: 14))
                             .haTextStyle(.secondary)
                             .lineLimit(1)
                     }
@@ -187,7 +187,7 @@ public struct HAMoreInfoWeather: View {
                     Spacer(minLength: DesignSystem.Spaces.one)
                     Text(reading.value)
                 }
-                .font(.system(size: 14))
+                .haFont(.system(size: 14))
                 .frame(height: Self.readingHeight)
                 .accessibilityElement(children: .combine)
             }
@@ -195,7 +195,7 @@ public struct HAMoreInfoWeather: View {
             if let forecastTitle {
                 // `.section { font-size: 1.2em }`
                 Text(forecastTitle)
-                    .font(.system(size: 17))
+                    .haFont(.system(size: 17))
                     .padding(.top, DesignSystem.Spaces.two)
                     .padding(.bottom, DesignSystem.Spaces.one)
                     .accessibilityAddTraits(.isHeader)
@@ -220,7 +220,7 @@ public struct HAMoreInfoWeather: View {
 
             if let attribution {
                 Text(attribution)
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
                     .haTextStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
@@ -239,22 +239,22 @@ extension HAMoreInfoWeather {
                 VStack(spacing: DesignSystem.Spaces.half) {
                     if let header = day.header {
                         Text(header)
-                            .font(.system(size: 14, weight: .semibold))
+                            .haFont(.system(size: 14, weight: .semibold))
                     }
                     HStack(alignment: .top, spacing: .zero) {
                         ForEach(day.items) { item in
                             VStack(spacing: DesignSystem.Spaces.micro) {
                                 Text(item.label)
-                                    .font(.system(size: 14))
+                                    .haFont(.system(size: 14))
                                     .haTextStyle(day.header == nil ? .primary : .secondary)
                                 if let condition = item.condition {
                                     HAWeatherStateIcon(condition, isNight: item.isNight, size: Self.forecastIconSize)
                                         .padding(.vertical, DesignSystem.Spaces.half)
                                 }
                                 Text(item.temperature)
-                                    .font(.system(size: 16))
+                                    .haFont(.system(size: 16))
                                 Text(item.low ?? " ")
-                                    .font(.system(size: 14))
+                                    .haFont(.system(size: 14))
                                     .haTextStyle(.secondary)
                                     .padding(.top, DesignSystem.Spaces.micro)
                             }

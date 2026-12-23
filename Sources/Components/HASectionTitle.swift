@@ -12,7 +12,7 @@ public struct HASectionTitle: View {
 
     public var body: some View {
         Text(title)
-            .font(DesignSystem.Font.body.bold())
+            .haFont(.body.bold())
             .haSecondaryText()
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, DesignSystem.Spaces.three)

@@ -9,11 +9,20 @@ public extension View {
     func haCardWash(_ color: Color?) -> some View {
         overlay {
             if let color {
-                RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf)
-                    .fill(color.opacity(0.3))
-                    .allowsHitTesting(false)
+                HACardWash(color: color)
             }
         }
+    }
+}
+
+private struct HACardWash: View {
+    @Environment(\.haRadii) private var radii
+    let color: Color
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: radii.card)
+            .fill(color.opacity(0.3))
+            .allowsHitTesting(false)
     }
 }
 

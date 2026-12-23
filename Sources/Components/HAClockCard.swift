@@ -64,16 +64,16 @@ public struct HAClockCard: View {
         let clock = VStack(spacing: DesignSystem.Spaces.half) {
             if let title {
                 Text(title)
-                    .font(DesignSystem.Font.body)
+                    .haFont(.body)
                     .haSecondaryText()
             }
             Text(timeText)
-                .font(.system(size: size.rawValue, weight: .medium))
+                .haFont(.system(size: size.rawValue, weight: .medium))
                 // Digits of equal width, so the clock does not jitter as the minute changes.
                 .monospacedDigit()
             if showsDate {
                 Text(dateText)
-                    .font(DesignSystem.Font.footnote)
+                    .haFont(.footnote)
                     .haSecondaryText()
             }
         }

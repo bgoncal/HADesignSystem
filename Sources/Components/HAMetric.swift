@@ -38,10 +38,10 @@ public struct HAMetric: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             Text(heading)
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
             HStack(spacing: DesignSystem.Spaces.half) {
                 Text("\(roundedValue.formatted(.number.precision(.fractionLength(0 ... 1)).locale(locale))) %")
-                    .font(DesignSystem.Font.subheadline)
+                    .haFont(.subheadline)
                     .haSecondaryText()
                     // The frontend reserves a fixed 48px so bars in a column start at the same x.
                     // A minimum rather than a fixed width, because a value that needs more room

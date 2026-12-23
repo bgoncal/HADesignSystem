@@ -53,7 +53,7 @@ public struct HALabelBadge: View {
                         } else if let value {
                             // `.value`: what the badge reads, shrunk to fit inside the ring.
                             Text(value)
-                                .font(.system(size: 18, weight: .medium))
+                                .haFont(.system(size: 18, weight: .medium))
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.4)
                                 .padding(.horizontal, DesignSystem.Spaces.one)
@@ -64,7 +64,7 @@ public struct HALabelBadge: View {
                     .frame(width: Self.size, height: Self.size)
                 if let label {
                     Text(label.uppercased())
-                        .font(.system(size: 10, weight: .medium))
+                        .haFont(.system(size: 10, weight: .medium))
                         .foregroundStyle(.white)
                         .lineLimit(1)
                         .truncationMode(.tail)
@@ -81,7 +81,7 @@ public struct HALabelBadge: View {
             .padding(.bottom, label == nil ? .zero : DesignSystem.Spaces.oneAndHalf)
             if let description {
                 Text(description)
-                    .font(.system(size: 12))
+                    .haFont(.system(size: 12))
                     .lineLimit(1)
                     .truncationMode(.tail)
                     .frame(maxWidth: Self.size + DesignSystem.Spaces.two)

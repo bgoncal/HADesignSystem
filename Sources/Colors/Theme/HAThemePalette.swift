@@ -76,6 +76,11 @@ public struct HAThemePalette: Equatable, Hashable, Sendable {
         (isDark ? darkMetrics : lightMetrics).filters[Self.name(of: variable)]
     }
 
+    /// What the theme does to text in a mode other than colour it, `nil` when nothing.
+    func typography(isDark: Bool) -> HAThemeTypography? {
+        (isDark ? darkMetrics : lightMetrics).typography
+    }
+
     /// The same theme with one mode's values in both, for a part of the screen that is drawn in the
     /// other mode than the app is in and still has to be the theme's as the app shows it.
     func fixed(toDark isDark: Bool) -> HAThemePalette {

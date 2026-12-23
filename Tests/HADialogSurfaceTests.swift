@@ -52,6 +52,12 @@ struct HADialogSurfaceTests {
         #expect(!dialog.isSeeThrough)
     }
 
+    @Test("Without variables of its own a dialog has the scale's radius")
+    func scale() {
+        #expect(surface([:], lengths: ["ha-border-radius-2xl": 28]).cornerRadius == 28)
+        #expect(surface([:], lengths: ["ha-border-radius-2xl": 28, "ha-dialog-border-radius": 4]).cornerRadius == 4)
+    }
+
     @Test("A theme with see-through cards and no colour for dialogs has see-through dialogs")
     func cardsColour() {
         let cards = surface(["card-background-color": Self.glass])

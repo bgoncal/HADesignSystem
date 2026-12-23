@@ -6,6 +6,8 @@ import SwiftUI
 /// Frontend counterpart: `ha-textfield` and its outlined variant `ha-outlined-field`, both of which
 /// wrap a Material text field. This draws the outlined one.
 public struct HATextField: View {
+    @Environment(\.haRadii) private var radii
+
     let placeholder: String
     @Binding var text: String
     let isFocused: FocusState<Bool>.Binding?
@@ -38,7 +40,7 @@ public struct HATextField: View {
         }
         .padding(DesignSystem.Spaces.two)
         .overlay {
-            RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf)
+            RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.oneAndHalf))
                 .stroke(.tileBorder, lineWidth: 1)
         }
     }

@@ -23,7 +23,7 @@ public struct HALogbookCauseBadge: View {
             switch cause {
             case let .user(initials):
                 Text(initials)
-                    .font(.system(size: 9))
+                    .haFont(.system(size: 9))
                     .foregroundStyle(FrontendColors.textLightPrimaryColor.color)
                     .frame(width: Self.size, height: Self.size)
                     .background(FrontendColors.lightPrimaryColor.color, in: Circle())

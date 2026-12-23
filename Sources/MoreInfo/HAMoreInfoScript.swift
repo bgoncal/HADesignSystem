@@ -9,6 +9,8 @@ import SwiftUI
 /// A script that asks for values before it runs has a form for them in the frontend, which is
 /// the caller's to put in `fields`.
 public struct HAMoreInfoScript<Fields: View>: View {
+    @Environment(\.haRadii) private var radii
+
     private let state: String
     private let lastTriggered: Date?
     private let now: Date
@@ -82,7 +84,7 @@ public struct HAMoreInfoScript<Fields: View>: View {
             )
             if let description, !description.isEmpty {
                 Text(description)
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
                     .haTextStyle(.primary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom, DesignSystem.Spaces.two)
@@ -90,7 +92,7 @@ public struct HAMoreInfoScript<Fields: View>: View {
             // `.queue { height: 21px; margin-bottom: var(--ha-space-4) }`: a line that is there
             // whether or not anything waits.
             Text(queueText ?? " ")
-                .font(.system(size: 14))
+                .haFont(.system(size: 14))
                 .haTextStyle(.secondary)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, minHeight: Self.queueHeight, maxHeight: Self.queueHeight)
@@ -100,19 +102,19 @@ public struct HAMoreInfoScript<Fields: View>: View {
                 // `.fields`: a framed box under its title.
                 VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
                     Text(fieldsTitle)
-                        .font(.system(size: 14, weight: .bold))
+                        .haFont(.system(size: 14, weight: .bold))
                         .haTextStyle(.primary)
                     fields
                     if let fieldsNote {
                         Text(fieldsNote)
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .haTextStyle(.secondary)
                     }
                 }
                 .padding(DesignSystem.Spaces.two)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .overlay {
-                    RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.one)
+                    RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.one))
                         .strokeBorder(Color.haDivider, lineWidth: DesignSystem.Border.Width.default)
                 }
                 .padding(.bottom, DesignSystem.Spaces.two)
@@ -135,13 +137,13 @@ public struct HAMoreInfoScript<Fields: View>: View {
             HStack(spacing: DesignSystem.Spaces.one) {
                 MaterialDesignIconsImage(icon: icon, size: Self.iconSize)
                 Text(title)
-                    .font(.system(size: 14, weight: .medium))
+                    .haFont(.system(size: 14, weight: .medium))
                     .lineLimit(1)
             }
             .haTextStyle(.primary, unless: isEnabled ? nil : Color.haDisabledText)
             .frame(maxWidth: .infinity, minHeight: Self.buttonHeight, maxHeight: Self.buttonHeight)
             .background(Color.haDisabled.opacity(0.2))
-            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.one))
+            .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.one)))
         }
         .buttonStyle(.haControl)
         .disabled(!isEnabled)

@@ -9,6 +9,7 @@ import SwiftUI
 /// caller's call — see ``HAQRScannerStatus`` — because whether a camera exists and whether the user
 /// allowed it are questions the app answers, not the design system.
 public struct HAQRScanner: View {
+    @Environment(\.haRadii) private var radii
     @State private var manualEntry = ""
     private let status: HAQRScannerStatus
     private let title: String?
@@ -45,12 +46,12 @@ public struct HAQRScanner: View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.two) {
             if let title {
                 Text(title)
-                    .font(DesignSystem.Font.headline)
+                    .haFont(.headline)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let descriptionText {
                 Text(descriptionText)
-                    .font(DesignSystem.Font.body)
+                    .haFont(.body)
                     .haSecondaryText()
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -77,7 +78,7 @@ public struct HAQRScanner: View {
             content()
         }
         .frame(width: viewfinderSize, height: viewfinderSize)
-        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.one))
+        .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.one)))
     }
 
     private func errorAlert(_ message: String) -> some View {
@@ -95,7 +96,7 @@ public struct HAQRScanner: View {
     private var manualEntryFallback: some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
             Text(HADesignSystemEnvironment.current.strings.enterCodeManually)
-                .font(DesignSystem.Font.body)
+                .haFont(.body)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: DesignSystem.Spaces.one) {
                 // No placeholder: the line above already asks for the code, and repeating it in a

@@ -65,18 +65,18 @@ public struct HATodoItemRow: View {
         HStack(alignment: .top, spacing: Self.spacing) {
             // One line of the summary's height, so the tick is centred on that line at any text size.
             Text(verbatim: " ")
-                .font(.body)
+                .haFont(.body)
                 .hidden()
                 .frame(width: checkboxSize)
                 .overlay { tick }
             VStack(alignment: .leading, spacing: .zero) {
                 Text(summary)
-                    .font(.body)
+                    .haFont(.body)
                     .strikethrough(isCompleted)
                     .haTextStyle(.primary, unless: isCompleted ? Color.secondary : nil)
                 if let description {
                     Text(description)
-                        .font(.subheadline)
+                        .haFont(.subheadline)
                         .haSecondaryText()
                         .lineLimit(3)
                 }
@@ -86,7 +86,7 @@ public struct HATodoItemRow: View {
                         MaterialDesignIconsImage(icon: .clockIcon, size: dueIconSize)
                         Text(due)
                     }
-                    .font(.subheadline)
+                    .haFont(.subheadline)
                     .haTextStyle(.secondary, unless: isOverdue && !isCompleted ? Color.haWarningColor : nil)
                 }
             }

@@ -16,7 +16,7 @@ public struct HAInputHelperText: View {
 
     public var body: some View {
         Text(text)
-            .font(.system(size: 12))
+            .haFont(.system(size: 12))
             .haTextStyle(.secondary, unless: isError ? Color.haErrorColor : nil)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)

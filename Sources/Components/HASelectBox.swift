@@ -8,6 +8,8 @@ import SwiftUI
 /// Used where a plain picker would hide the differences between the choices — onboarding steps and
 /// setup flows, where each option needs a sentence explaining it.
 public struct HASelectBox: View {
+    @Environment(\.haRadii) private var radii
+
     private let options: [HASelectBoxOption]
     private let maxColumns: Int
     private let isDisabled: Bool
@@ -51,10 +53,10 @@ public struct HASelectBox: View {
                                     .frame(height: 40)
                             }
                             Text(option.label)
-                                .font(DesignSystem.Font.body)
+                                .haFont(.body)
                             if let description = option.description {
                                 Text(description)
-                                    .font(.system(size: 12))
+                                    .haFont(.system(size: 12))
                                     .haSecondaryText()
                                     .fixedSize(horizontal: false, vertical: true)
                             }
@@ -65,13 +67,13 @@ public struct HASelectBox: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(isSelected ? Color.haPrimary.opacity(0.08) : .clear)
                     .overlay(
-                        RoundedRectangle(cornerRadius: HACornerRadius.standard)
+                        RoundedRectangle(cornerRadius: radii.card(otherwise: HACornerRadius.standard))
                             .strokeBorder(
                                 isSelected ? Color.haPrimary : Color.haDivider,
                                 lineWidth: DesignSystem.Border.Width.default
                             )
                     )
-                    .clipShape(RoundedRectangle(cornerRadius: HACornerRadius.standard))
+                    .clipShape(RoundedRectangle(cornerRadius: radii.card(otherwise: HACornerRadius.standard)))
                 }
                 .buttonStyle(.plain)
                 .disabled(option.isDisabled)

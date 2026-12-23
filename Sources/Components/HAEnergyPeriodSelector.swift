@@ -47,7 +47,7 @@ public struct HAEnergyPeriodSelector: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text(HADesignSystemEnvironment.current.strings.previousPeriod))
                     Text(label)
-                        .font(DesignSystem.Font.headline)
+                        .haFont(.headline)
                         .frame(maxWidth: .infinity)
                     Button(action: onNext) {
                         Image(systemSymbol: .chevronRight)

@@ -8,6 +8,7 @@ import SwiftUI
 /// Shares ``HASliderScale`` with ``HAControlSlider``: the frontend applies the same clamp-after-snap
 /// rule in both, and keeping one implementation means one place for it to be right.
 public struct HAControlNumberButtons: View {
+    @Environment(\.haRadii) private var radii
     @Environment(\.locale) private var locale
     private let scale: HASliderScale
     private let unit: String?
@@ -53,7 +54,7 @@ public struct HAControlNumberButtons: View {
             Spacer(minLength: .zero)
             Text(formattedValue)
                 // `--ha-font-size-m` at medium weight, as the frontend sets the value.
-                .font(.system(size: 14, weight: .medium))
+                .haFont(.system(size: 14, weight: .medium))
                 .contentTransition(.numericText())
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -67,7 +68,7 @@ public struct HAControlNumberButtons: View {
         .frame(height: height)
         .background(Color.haDisabled.opacity(0.2))
         // `--control-number-buttons-border-radius`: `--ha-border-radius-md` unless what it is in says otherwise.
-        .clipShape(RoundedRectangle(cornerRadius: containerCornerRadius ?? DesignSystem.CornerRadius.one))
+        .clipShape(RoundedRectangle(cornerRadius: containerCornerRadius ?? radii(DesignSystem.CornerRadius.one)))
         .disabled(isDisabled)
         .opacity(isDisabled ? 0.5 : 1)
         .accessibilityElement(children: .contain)

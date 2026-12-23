@@ -5,6 +5,7 @@ import SwiftUI
 /// A square, quietly-filled icon button sized to sit beside a slider or a switch in a tile. The
 /// SwiftUI counterpart of the frontend's `ha-control-button`.
 public struct HAControlButton: View {
+    @Environment(\.haRadii) private var radii
     @Environment(\.haTextColors) private var textColors
 
     private let icon: MaterialDesignIcons?
@@ -97,7 +98,7 @@ public struct HAControlButton: View {
                 } else if let title {
                     Text(title)
                         // `--control-button-font-weight` on the body size.
-                        .font(.system(size: 14, weight: .medium))
+                        .haFont(.system(size: 14, weight: .medium))
                         .lineLimit(1)
                         .padding(.horizontal, DesignSystem.Spaces.two)
                 }
@@ -105,7 +106,7 @@ public struct HAControlButton: View {
             .foregroundStyle(foreground)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(activeColor ?? ((isDisabled ? nil : tint) ?? Color.haDisabled).opacity(0.2))
-            .clipShape(RoundedRectangle(cornerRadius: containerCornerRadius ?? cornerRadius))
+            .clipShape(RoundedRectangle(cornerRadius: containerCornerRadius ?? radii(cornerRadius)))
         }
         .buttonStyle(.haControl)
         .frame(width: size, height: size)

@@ -30,7 +30,7 @@ public struct HAEntitiesCard<Content: View>: View {
                     HStack {
                         if let title {
                             Text(title)
-                                .font(DesignSystem.Font.title2)
+                                .haFont(.cardHeader)
                         }
                         Spacer(minLength: DesignSystem.Spaces.one)
                         if let headerToggle {

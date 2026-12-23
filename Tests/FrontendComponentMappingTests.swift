@@ -30,6 +30,7 @@ struct FrontendComponentMappingTests {
         .cardPlaceholder,
         // Not an element: the text colours every themed surface gives what stands on it.
         .themedText,
+        .themedScales,
         // The system's list in the theme's colours: the app's settings are drawn on it, the
         // frontend's on its own cards.
         .insetList,

@@ -65,7 +65,7 @@ public struct HAMoreInfoBattery: View {
         HStack(spacing: DesignSystem.Spaces.micro) {
             if let level {
                 Text((level / 100).formatted(.percent.precision(.fractionLength(0)).locale(locale)))
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
             }
             MaterialDesignIconsImage(icon: icon, size: 20)
         }

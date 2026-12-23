@@ -32,7 +32,7 @@ public struct HAListItemLink: View {
                     .accessibilityHidden(true)
             }
         }
-        .font(.system(size: 14))
+        .haFont(.system(size: 14))
     }
 }
 

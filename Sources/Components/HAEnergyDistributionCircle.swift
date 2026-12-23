@@ -43,14 +43,14 @@ public struct HAEnergyDistributionCircle<Content: View>: View {
                     .haTextStyle(.primary, unless: iconColor)
                 if let iconText {
                     Text(iconText)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haTextStyle(.primary)
                         .lineLimit(1)
                 }
             }
             .padding(.bottom, DesignSystem.Spaces.micro)
             content
-                .font(.system(size: 12))
+                .haFont(.system(size: 12))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
                 .haTextStyle(.primary)

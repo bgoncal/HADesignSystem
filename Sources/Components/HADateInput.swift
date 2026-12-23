@@ -7,6 +7,7 @@ import SwiftUI
 /// The field itself is never typed into — the frontend's is read-only too, and opens a dialog. The
 /// sheet is a plain graphical `DatePicker`, which is the platform's calendar dialog.
 public struct HADateInput: View {
+    @Environment(\.haRadii) private var radii
     @Environment(\.haTextColors) private var textColors
 
     private static let fieldHeight: CGFloat = 56
@@ -74,7 +75,7 @@ public struct HADateInput: View {
             field
             if let helper {
                 Text(helper)
-                    .font(.system(size: 12))
+                    .haFont(.system(size: 12))
                     .haTextStyle(.secondary, unless: disabled ? Color.haDisabled : nil)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -116,7 +117,7 @@ public struct HADateInput: View {
         .frame(height: Self.fieldHeight)
         .frame(maxWidth: .infinity)
         .background(Color.haFormBackground)
-        .clipShape(TopRoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half))
+        .clipShape(TopRoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half)))
         .overlay(alignment: .bottom) {
             Rectangle()
                 .fill(Color.haBorderNeutralLoud)
@@ -129,12 +130,12 @@ public struct HADateInput: View {
             VStack(alignment: .leading, spacing: .zero) {
                 if let label {
                     Text(required ? "\(label) *" : label)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haSecondaryText()
                 }
                 // `--ha-font-size-m`, as the frontend's field writes its value.
                 Text(formattedValue)
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
                     .foregroundStyle(textColors.primary)
             }
             Spacer(minLength: DesignSystem.Spaces.one)

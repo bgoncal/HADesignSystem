@@ -37,7 +37,7 @@ public struct HAEnergyGraphCard<Accessory: View, Content: View>: View {
                 if title != nil || !(accessory is EmptyView) {
                     HStack(alignment: .center, spacing: DesignSystem.Spaces.one) {
                         Text(title ?? "")
-                            .font(DesignSystem.Font.title2)
+                            .haFont(.cardHeader)
                             .haTextStyle(.primary)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         accessory
@@ -56,7 +56,7 @@ public struct HAEnergyGraphCard<Accessory: View, Content: View>: View {
                         if let noDataText {
                             GeometryReader { proxy in
                                 Text(noDataText)
-                                    .font(.system(size: 14))
+                                    .haFont(.system(size: 14))
                                     .haTextStyle(.primary)
                                     .multilineTextAlignment(.center)
                                     .padding(.horizontal, proxy.size.width * 0.2)

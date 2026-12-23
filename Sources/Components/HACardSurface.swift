@@ -21,12 +21,11 @@ struct HACardSurface {
 
     /// - Parameter palette: the theme of where the card is drawn; `nil` is the frontend's own.
     init(palette: HAThemePalette?, isDark: Bool) {
-        let radius = palette?.length("ha-card-border-radius", isDark: isDark)
         let width = palette?.length("ha-card-border-width", isDark: isDark)
         self.background = palette?.color("ha-card-background", isDark: isDark).map(Color.init) ?? .haCardBackground
         self.border = palette?.color("ha-card-border-color", isDark: isDark).map(Color.init) ?? .haDivider
-        // A negative radius or width is not valid CSS, and the browser falls back from it too.
-        self.cornerRadius = radius.flatMap { $0 >= 0 ? CGFloat($0) : nil } ?? DesignSystem.CornerRadius.oneAndHalf
+        self.cornerRadius = HARadii(palette: palette, isDark: isDark).card
+        // A negative width is not valid CSS, and the browser falls back from it too.
         self.borderWidth = width.flatMap { $0 >= 0 ? CGFloat($0) : nil } ?? DesignSystem.Border.Width.default
         self.shadows = palette?.shadows("ha-card-box-shadow", isDark: isDark)
         self.backdropFilter = palette?.filter("ha-card-backdrop-filter", isDark: isDark) ?? .none

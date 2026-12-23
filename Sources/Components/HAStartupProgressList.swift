@@ -28,7 +28,7 @@ public struct HAStartupProgressList<Icon: View>: View {
         VStack(alignment: .leading, spacing: .zero) {
             Text(title)
                 // `--ha-font-size-m` at medium weight.
-                .font(.system(size: 14, weight: .medium))
+                .haFont(.system(size: 14, weight: .medium))
                 .haTextStyle(.primary)
                 .accessibilityAddTraits(.isHeader)
             ForEach(items) { item in
@@ -38,7 +38,7 @@ public struct HAStartupProgressList<Icon: View>: View {
                     if let duration = item.duration {
                         Text(duration)
                             // `--ha-font-size-s`.
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .monospacedDigit()
                             .haSecondaryText()
                     } else {

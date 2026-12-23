@@ -54,7 +54,7 @@ public struct HAHistoryGraphCard<Charts: View>: View {
     private func header(_ title: String) -> some View {
         HStack(spacing: DesignSystem.Spaces.one) {
             Text(title)
-                .font(DesignSystem.Font.title2)
+                .haFont(.cardHeader)
                 .haTextStyle(.primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
@@ -97,7 +97,7 @@ private let sampleGraphStart = Date(timeIntervalSince1970: 1_787_961_600)
         }
         HAHistoryGraphCard {
             Text("No state history found.")
-                .font(.system(size: 14))
+                .haFont(.system(size: 14))
                 .frame(maxWidth: .infinity)
         }
     }

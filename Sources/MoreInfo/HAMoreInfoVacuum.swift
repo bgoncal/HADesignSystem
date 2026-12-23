@@ -6,6 +6,8 @@ import SwiftUI
 /// and the fan-speed picker, with an entry into cleaning by area. The SwiftUI counterpart of the
 /// frontend's `more-info-vacuum`.
 public struct HAMoreInfoVacuum: View {
+    @Environment(\.haRadii) private var radii
+
     private let state: String
     private let lastChanged: Date
     private let now: Date
@@ -67,9 +69,9 @@ public struct HAMoreInfoVacuum: View {
                                 MaterialDesignIconsImage(icon: .textureBoxIcon, size: 20)
                                 VStack(alignment: .leading, spacing: .zero) {
                                     Text(strings.vacuumCleaning)
-                                        .font(.system(size: 12))
+                                        .haFont(.system(size: 12))
                                     Text(strings.vacuumByArea)
-                                        .font(.system(size: 14))
+                                        .haFont(.system(size: 14))
                                 }
                                 .lineLimit(1)
                                 MaterialDesignIconsImage(icon: .chevronRightIcon, size: 20)
@@ -77,7 +79,7 @@ public struct HAMoreInfoVacuum: View {
                             .padding(.horizontal, DesignSystem.Spaces.oneAndMicro)
                             .frame(minWidth: 120, minHeight: 48, maxHeight: 48)
                             .background(Color.haDisabled.opacity(0.2))
-                            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf))
+                            .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.oneAndHalf)))
                         }
                         .buttonStyle(.plain)
                         .disabled(isUnavailable)

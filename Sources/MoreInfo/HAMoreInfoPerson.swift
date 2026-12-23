@@ -5,6 +5,8 @@ import SwiftUI
 /// it. The SwiftUI counterpart of the frontend's `more-info-person`.
 @available(iOS 17.0, *)
 public struct HAMoreInfoPerson: View {
+    @Environment(\.haRadii) private var radii
+
     private let places: [HAMapPlace]
     private let actions: [HAMoreInfoAction]
 
@@ -21,7 +23,7 @@ public struct HAMoreInfoPerson: View {
             if !places.isEmpty {
                 HAMap(places: places)
                     .frame(height: Self.mapHeight)
-                    .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf))
+                    .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.oneAndHalf)))
             }
             if !actions.isEmpty {
                 HAMoreInfoActionRow(actions: actions)

@@ -6,6 +6,8 @@ import SwiftUI
 /// button for locks that can open, and lock/unlock buttons when it reports itself jammed. The
 /// SwiftUI counterpart of the frontend's `more-info-lock`, with `ha-state-control-lock-toggle`.
 public struct HAMoreInfoLock: View {
+    @Environment(\.haRadii) private var radii
+
     private enum OpenStep {
         case ready
         case confirming
@@ -72,7 +74,7 @@ public struct HAMoreInfoLock: View {
         } controls: {
             if isJammed {
                 ZStack {
-                    RoundedRectangle(cornerRadius: DesignSystem.StateControl.cornerRadius)
+                    RoundedRectangle(cornerRadius: radii(DesignSystem.StateControl.cornerRadius))
                         .fill(color.opacity(0.2))
                     MaterialDesignIconsImage(icon: jammedIcon, size: 48)
                         .foregroundStyle(color)
@@ -99,7 +101,7 @@ public struct HAMoreInfoLock: View {
                         } icon: {
                             MaterialDesignIconsImage(icon: .checkIcon, size: 20)
                         }
-                        .font(.system(size: 14, weight: .medium))
+                        .haFont(.system(size: 14, weight: .medium))
                         .foregroundStyle(Color.haSuccessColor)
                     } else {
                         HAControlButton(

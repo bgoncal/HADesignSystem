@@ -41,12 +41,12 @@ public struct HADateCard: View {
         let content = VStack(spacing: size == .small ? 6 : DesignSystem.Spaces.oneAndHalf) {
             if let title {
                 Text(title)
-                    .font(.system(size: titleSize))
+                    .haFont(.system(size: titleSize))
                     .lineLimit(1)
                     .truncationMode(.tail)
             }
             Text(text)
-                .font(.system(size: textSize, weight: .medium))
+                .haFont(.system(size: textSize, weight: .medium))
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.5)
         }

@@ -24,11 +24,11 @@ public struct HAStartupProgressStatus: View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             Text(phase)
                 // `--ha-font-size-m` at medium weight.
-                .font(.system(size: 14, weight: .medium))
+                .haFont(.system(size: 14, weight: .medium))
                 .haTextStyle(.primary)
             Text(detail)
                 // `--ha-font-size-s`.
-                .font(.system(size: 12))
+                .haFont(.system(size: 12))
                 .monospacedDigit()
                 .haSecondaryText()
             HAProgressBar(value: value, label: phase)

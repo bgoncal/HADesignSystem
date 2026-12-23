@@ -43,7 +43,7 @@ public struct HAForecastGraph: View {
             if case let .message(text) = chart {
                 Text(text)
                     // `--ha-font-size-s`.
-                    .font(.system(size: 12))
+                    .haFont(.system(size: 12))
                     .haSecondaryText()
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             } else {
@@ -119,7 +119,7 @@ public struct HAForecastGraph: View {
                             }
                         }
                     }
-                    .font(.system(size: 9))
+                    .haFont(.system(size: 9))
                     .lineLimit(1)
                     .haSecondaryText()
                     .frame(height: Self.labelHeight)

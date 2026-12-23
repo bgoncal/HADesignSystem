@@ -37,7 +37,7 @@ public struct HALogbookCard: View {
         HACard(header: title) {
             if entries.isEmpty {
                 Text(emptyMessage ?? "")
-                    .font(DesignSystem.Font.body)
+                    .haFont(.body)
                     .haSecondaryText()
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(DesignSystem.Spaces.two)
@@ -55,7 +55,7 @@ public struct HALogbookCard: View {
     private func row(_ entry: HALogbookEntry, isLast: Bool) -> some View {
         HStack(alignment: .top, spacing: DesignSystem.Spaces.one) {
             Text(time(for: entry))
-                .font(.system(size: 12))
+                .haFont(.system(size: 12))
                 .haSecondaryText()
                 .frame(width: Self.timeColumnWidth, alignment: .trailing)
                 // The time sits on the first line of the message rather than at the top of the
@@ -64,10 +64,10 @@ public struct HALogbookCard: View {
             node(entry, isLast: isLast)
             VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
                 Text(entry.name)
-                    .font(DesignSystem.Font.body)
+                    .haFont(.body)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(entry.message)
-                    .font(.system(size: 13))
+                    .haFont(.system(size: 13))
                     .haSecondaryText()
                     .fixedSize(horizontal: false, vertical: true)
             }

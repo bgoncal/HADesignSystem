@@ -9,6 +9,7 @@ import SwiftUI
 /// that month, not a reading at its start, and a line between such points would imply values in
 /// between that nobody measured.
 public struct HAStatisticsChart: View {
+    @Environment(\.haFonts) private var fonts
     @Environment(\.locale) private var locale
     private let bars: [HAStatisticsBar]
     private let colors: [String: Color]
@@ -102,14 +103,14 @@ public struct HAStatisticsChart: View {
                 AxisMarks(position: .leading) { _ in
                     AxisGridLine()
                     AxisValueLabel()
-                        .font(.system(size: 12))
+                        .font(fonts.font(.system(size: 12)))
                 }
             }
             .padding(.top, valueUnit == nil ? 0 : DesignSystem.Spaces.two)
             .overlay(alignment: .topLeading) {
                 if let valueUnit {
                     Text(valueUnit)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haTextStyle(.primary)
                         .padding(.leading, DesignSystem.Spaces.three)
                 }
@@ -146,7 +147,7 @@ public struct HAStatisticsChart: View {
                                 .fill(color(for: name))
                                 .frame(width: 8, height: 8)
                             Text(name)
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .haSecondaryText()
                         }
                     }

@@ -5,6 +5,7 @@ import SwiftUI
 /// A header that reveals its content when tapped — the design system's counterpart of the frontend's
 /// `ha-expansion-panel`.
 public struct CollapsibleView<CollapsedContent: View, ExpandedContent: View>: View {
+    @Environment(\.haRadii) private var radii
     @State private var expanded = false
     @ViewBuilder public let collapsedContent: () -> CollapsedContent
     @ViewBuilder public let expandedContent: () -> ExpandedContent
@@ -78,7 +79,7 @@ public struct CollapsibleView<CollapsedContent: View, ExpandedContent: View>: Vi
                 view
                     .padding(DesignSystem.Spaces.one)
                     .overlay(
-                        RoundedRectangle(cornerRadius: HACornerRadius.standard)
+                        RoundedRectangle(cornerRadius: radii.card(otherwise: HACornerRadius.standard))
                             .strokeBorder(Color.haDivider, lineWidth: DesignSystem.Border.Width.default)
                     )
             } else {

@@ -77,7 +77,7 @@ public struct HAMoreInfoTimer: View {
             }
             .buttonStyle(.plain)
             .haHapticOnTap()
-            .font(.system(size: 14, weight: .medium))
+            .haFont(.system(size: 14, weight: .medium))
             .foregroundStyle(Color.haPrimary)
         }
     }

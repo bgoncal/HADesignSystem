@@ -45,7 +45,7 @@ public struct HALockOpenDoorButton: View {
                 MaterialDesignIconsImage(icon: .checkIcon, size: 20)
             }
             // `.open-done`: `--ha-font-size-m`, medium, in the success colour, where the button was.
-            .font(.system(size: 14, weight: .medium))
+            .haFont(.system(size: 14, weight: .medium))
             .foregroundStyle(Color.haSuccessColor)
             .frame(maxWidth: .infinity)
             .frame(height: thickness)

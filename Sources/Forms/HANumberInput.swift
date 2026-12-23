@@ -107,7 +107,7 @@ public struct HANumberInput: View {
                 )
             } else if let minimum, let maximum {
                 Text(isRequired ? "\(label)*" : label)
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
                     .haTextStyle(.primary)
                 HStack(spacing: DesignSystem.Spaces.two) {
                     HASlider(

@@ -6,6 +6,8 @@ import SwiftUI
 /// value. The SwiftUI counterpart of the frontend's `state-card-input_text`, which `state-card-text`
 /// shares; neither domain has a more-info control of its own.
 public struct HAMoreInfoText: View {
+    @Environment(\.haRadii) private var radii
+
     private let name: String
     private let icon: MaterialDesignIcons
     private let isPassword: Bool
@@ -41,7 +43,7 @@ public struct HAMoreInfoText: View {
         HAMoreInfoBadgeRow(icon: icon) {
             VStack(alignment: .leading, spacing: .zero) {
                 Text(name)
-                    .font(.system(size: 11))
+                    .haFont(.system(size: 11))
                     .haTextStyle(.secondary)
                     .lineLimit(1)
                 Group {
@@ -51,14 +53,14 @@ public struct HAMoreInfoText: View {
                         TextField("", text: $text)
                     }
                 }
-                .font(.system(size: 14))
+                .haFont(.system(size: 14))
                 .focused($isEditing)
                 .accessibilityLabel(Text(name))
             }
             .padding(.horizontal, DesignSystem.Spaces.two)
             .frame(height: Self.fieldHeight)
             .background(Color.haNeutralQuietFill)
-            .clipShape(TopRoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half))
+            .clipShape(TopRoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half)))
             .overlay(alignment: .bottom) {
                 Rectangle()
                     .fill(isEditing ? Color.haPrimary : Color.haDivider)

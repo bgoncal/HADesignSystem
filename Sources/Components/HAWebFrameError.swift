@@ -25,10 +25,10 @@ public struct HAWebFrameError: View {
                 .haTextStyle(.secondary)
                 .accessibilityHidden(true)
             Text(title)
-                .font(.system(size: 16, weight: .medium))
+                .haFont(.system(size: 16, weight: .medium))
                 .haTextStyle(.primary)
             Text(message)
-                .font(.system(size: 14))
+                .haFont(.system(size: 14))
                 .haTextStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let retryTitle {

@@ -20,9 +20,9 @@ public struct HACardPlaceholder: View {
                     .haSecondaryText()
                 VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
                     Text(title)
-                        .font(DesignSystem.Font.subheadline.weight(.medium))
+                        .haFont(.subheadline.weight(.medium))
                     Text(message)
-                        .font(DesignSystem.Font.footnote)
+                        .haFont(.footnote)
                         .haSecondaryText()
                         .fixedSize(horizontal: false, vertical: true)
                 }

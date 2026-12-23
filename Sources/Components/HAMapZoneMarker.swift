@@ -18,7 +18,7 @@ struct HAMapZoneMarker: View {
                     MaterialDesignIconsImage(icon: icon, size: 24)
                 } else {
                     Text(label)
-                        .font(.system(size: 12, weight: .medium))
+                        .haFont(.system(size: 12, weight: .medium))
                 }
             }
             .foregroundStyle(ColorContrast.contrastingForeground(on: color))

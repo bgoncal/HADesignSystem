@@ -95,11 +95,11 @@ public struct HAEnergyDateSelection: View {
                 Button(action: onPickPeriod) {
                     VStack(alignment: .leading, spacing: .zero) {
                         Text(title)
-                            .font(.system(size: isNarrow ? 14 : 20, weight: .medium))
+                            .haFont(.system(size: isNarrow ? 14 : 20, weight: .medium))
                             .haTextStyle(.primary)
                         if let subtitle {
                             Text(subtitle)
-                                .font(.system(size: isNarrow ? 12 : 14))
+                                .haFont(.system(size: isNarrow ? 12 : 14))
                                 .haTextStyle(.secondary)
                         }
                     }
@@ -124,7 +124,7 @@ public struct HAEnergyDateSelection: View {
                 if !isNarrow {
                     Button(action: onNow) {
                         Text(labels.now)
-                            .font(.system(size: 14, weight: .medium))
+                            .haFont(.system(size: 14, weight: .medium))
                             // `--ha-button-theme-color: currentColor`: the text colour fills it.
                             .foregroundStyle(Color.haCardBackground)
                             .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)

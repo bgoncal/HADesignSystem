@@ -7,6 +7,8 @@ import SwiftUI
 /// The value is clamped into `min...max` before it is turned into a proportion, so a reading that
 /// overshoots its range draws full rather than spilling past the track — the frontend's `normalize`.
 public struct HABar: View {
+    @Environment(\.haRadii) private var radii
+
     private let value: Double
     private let min: Double
     private let max: Double
@@ -57,7 +59,7 @@ public struct HABar: View {
             }
         }
         .frame(height: thickness)
-        .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+        .clipShape(RoundedRectangle(cornerRadius: radii(cornerRadius, for: "ha-bar-border-radius")))
         .accessibilityElement()
         .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0))))
     }

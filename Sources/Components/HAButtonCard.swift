@@ -44,12 +44,12 @@ public struct HAButtonCard: View {
                     }
                     if let name {
                         Text(name)
-                            .font(DesignSystem.Font.body)
+                            .haFont(.body)
                             .lineLimit(1)
                     }
                     if let state {
                         Text(state)
-                            .font(DesignSystem.Font.footnote)
+                            .haFont(.footnote)
                             .haSecondaryText()
                             .lineLimit(1)
                     }

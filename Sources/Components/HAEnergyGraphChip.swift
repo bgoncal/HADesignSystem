@@ -5,6 +5,8 @@ import SwiftUI
 /// hairline-bordered rounded box. The frontend's `hui-energy-graph-chip`: medium 14pt text,
 /// 4×8 padding, an 8pt radius, the divider colour as border, and a tooltip on tap.
 public struct HAEnergyGraphChip: View {
+    @Environment(\.haRadii) private var radii
+
     private let text: String
     private let tooltip: String?
 
@@ -16,13 +18,13 @@ public struct HAEnergyGraphChip: View {
 
     public var body: some View {
         Text(text)
-            .font(.system(size: 14, weight: .medium))
+            .haFont(.system(size: 14, weight: .medium))
             .haTextStyle(.primary)
             .lineLimit(1)
             .padding(.vertical, DesignSystem.Spaces.half)
             .padding(.horizontal, DesignSystem.Spaces.one)
             .overlay {
-                RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.one)
+                RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.one))
                     .strokeBorder(Color.haDivider, lineWidth: 1)
             }
             .haEnergyTooltip(tooltip)

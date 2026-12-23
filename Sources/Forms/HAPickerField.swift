@@ -75,19 +75,19 @@ public struct HAPickerField: View {
                     VStack(alignment: .leading, spacing: 1) {
                         if let picked {
                             Text(isRequired ? "\(label) *" : label)
-                                .font(.system(size: HAFormFieldMetrics.labelFontSize))
+                                .haFont(.system(size: HAFormFieldMetrics.labelFontSize))
                                 .foregroundStyle(HAFormLabelStyle())
                             Text(picked.primary)
-                                .font(.system(size: HAFormFieldMetrics.valueFontSize))
+                                .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
                                 .haTextStyle(.primary)
                             if let secondary = picked.secondary, !secondary.isEmpty {
                                 Text(secondary)
-                                    .font(.system(size: 12))
+                                    .haFont(.system(size: 12))
                                     .haTextStyle(.secondary)
                             }
                         } else {
                             Text((placeholder ?? label) + (isRequired ? " *" : ""))
-                                .font(.system(size: HAFormFieldMetrics.valueFontSize))
+                                .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
                                 .foregroundStyle(HAFormLabelStyle())
                         }
                     }

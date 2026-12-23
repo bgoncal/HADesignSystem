@@ -11,6 +11,7 @@ import SwiftUI
 /// only appears when there is more than one line to tell apart.
 public struct HAHistoryChart: View {
     @Environment(\.haTextColors) private var textColors
+    @Environment(\.haFonts) private var fonts
     @Environment(\.locale) private var locale
     private let series: [HAChartSeries]
     private let isStepped: Bool
@@ -187,7 +188,7 @@ public struct HAHistoryChart: View {
                             Text(number.formatted(.number.precision(.fractionLength(valueAxis.fractionDigits))))
                         }
                     }
-                    .font(.system(size: 12))
+                    .font(fonts.font(.system(size: 12)))
                     .foregroundStyle(textColors.primary)
                 }
             }
@@ -202,7 +203,7 @@ public struct HAHistoryChart: View {
                                     ?? date
                                     .formatted(Date.FormatStyle(locale: locale, timeZone: timeZone).hour().minute())
                             )
-                            .font(.system(size: 12, weight: isAxisLabelEmphasized?(date) == true ? .bold : .regular))
+                            .haFont(.system(size: 12, weight: isAxisLabelEmphasized?(date) == true ? .bold : .regular))
                             .haTextStyle(.primary)
                         }
                     }
@@ -224,7 +225,7 @@ public struct HAHistoryChart: View {
                 if let unit {
                     // Over the top of the value axis, where the frontend names the axis.
                     Text(unit)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haTextStyle(.primary)
                         .fixedSize()
                         .padding(.leading, DesignSystem.Spaces.three)
@@ -246,7 +247,7 @@ public struct HAHistoryChart: View {
                                 .fill(line.color)
                                 .frame(width: 8, height: 8)
                             Text(line.name)
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .haSecondaryText()
                         }
                     }
@@ -296,7 +297,7 @@ public struct HAHistoryChart: View {
                     .buttonStyle(.plain)
                     .disabled(onLegendLabel == nil)
                 }
-                .font(.system(size: 12))
+                .haFont(.system(size: 12))
                 .frame(minHeight: 40)
             }
         }

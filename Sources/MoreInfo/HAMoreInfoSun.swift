@@ -32,7 +32,7 @@ public struct HAMoreInfoSun: View {
                 .accessibilityElement(children: .combine)
             }
         }
-        .font(.system(size: 14))
+        .haFont(.system(size: 14))
         .haTextStyle(.primary)
     }
 }

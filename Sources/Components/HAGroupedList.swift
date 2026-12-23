@@ -8,6 +8,8 @@ import SwiftUI
 /// somewhere. The hairlines are the list's own colour showing between the rows, which is why a
 /// row paints its own background.
 public struct HAGroupedList<Content: View>: View {
+    @Environment(\.haRadii) private var radii
+
     private let header: String?
     private let content: Content
 
@@ -25,7 +27,7 @@ public struct HAGroupedList<Content: View>: View {
             if let header {
                 Text(header)
                     // `--ha-font-size-m` at medium weight, in the secondary colour.
-                    .font(.system(size: 14, weight: .medium))
+                    .haFont(.system(size: 14, weight: .medium))
                     .haSecondaryText()
                     // In line with the rows' text: their padding and the frame's border.
                     .padding(.leading, Self.rowPadding + Self.borderWidth)
@@ -35,9 +37,9 @@ public struct HAGroupedList<Content: View>: View {
                 content
             }
             .background(Color.haDivider)
-            .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf))
+            .clipShape(RoundedRectangle(cornerRadius: radii.card))
             .overlay {
-                RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf)
+                RoundedRectangle(cornerRadius: radii.card)
                     .strokeBorder(Color.haDivider, lineWidth: Self.borderWidth)
             }
         }

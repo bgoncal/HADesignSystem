@@ -51,7 +51,7 @@ public struct HAPictureCard<Footer: View>: View {
                                 Text(state)
                             }
                         }
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                         .foregroundStyle(.white)
                         .padding(DesignSystem.Spaces.one)
                         .frame(maxWidth: .infinity)

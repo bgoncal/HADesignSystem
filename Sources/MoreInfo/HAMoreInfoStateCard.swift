@@ -66,7 +66,7 @@ public struct HAMoreInfoStateCard<Trailing: View>: View {
             Spacer(minLength: DesignSystem.Spaces.two)
             trailing
         }
-        .font(.system(size: 14))
+        .haFont(.system(size: 14))
         .frame(minHeight: Self.badgeSize)
     }
 }

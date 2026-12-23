@@ -21,7 +21,7 @@ public struct HARadioGroup<ID: Hashable>: View {
         VStack(alignment: .leading, spacing: .zero) {
             if let label {
                 Text(label)
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
                     .haTextStyle(.primary)
                     .padding(.bottom, DesignSystem.Spaces.half)
             }
@@ -40,7 +40,7 @@ public struct HARadioGroup<ID: Hashable>: View {
                             }
                             .frame(width: 20, height: 20)
                         Text(option.label)
-                            .font(.system(size: 14))
+                            .haFont(.system(size: 14))
                             .haTextStyle(.primary)
                             .multilineTextAlignment(.leading)
                         Spacer(minLength: .zero)

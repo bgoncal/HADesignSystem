@@ -9,6 +9,7 @@ import SwiftUI
 /// as the frontend does with `getContrastedColorHex`. Without one it falls back to a wash of the
 /// text colour.
 public struct HALabel: View {
+    @Environment(\.haRadii) private var radii
     @Environment(\.haTextColors) private var textColors
 
     private let text: String
@@ -48,16 +49,16 @@ public struct HALabel: View {
             Text(text)
                 .lineLimit(1)
         }
-        .font(.system(size: 12, weight: .medium))
+        .haFont(.system(size: 12, weight: .medium))
         .foregroundStyle(foregroundColor)
         .padding(.horizontal, dense ? DesignSystem.Spaces.oneAndHalf : DesignSystem.Spaces.two)
         .frame(height: dense ? 20 : 32)
         .background(color ?? textColors.primary.opacity(0.15))
-        .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+        .clipShape(RoundedRectangle(cornerRadius: radii(cornerRadius)))
         .overlay(
             // `strokeBorder`, not `stroke`: a centred stroke would put half its width outside the
             // fill, which reads as a fringe against the surface behind the chip.
-            RoundedRectangle(cornerRadius: cornerRadius)
+            RoundedRectangle(cornerRadius: radii(cornerRadius))
                 .strokeBorder(Color.haDivider, lineWidth: DesignSystem.Border.Width.default)
         )
     }

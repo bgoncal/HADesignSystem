@@ -44,10 +44,10 @@ public struct HAAlarmPanelCard: View {
             VStack(spacing: DesignSystem.Spaces.two) {
                 VStack(spacing: DesignSystem.Spaces.micro) {
                     Text(name)
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                         .haSecondaryText()
                     Text(state)
-                        .font(DesignSystem.Font.title2)
+                        .haFont(.cardHeader)
                         .foregroundStyle(stateColor)
                 }
                 // The frontend's `.actions` wrap (`flex-wrap: wrap`, centred): a label is never
@@ -62,7 +62,7 @@ public struct HAAlarmPanelCard: View {
                 }
                 if showsKeypad {
                     Text(String(repeating: "•", count: code.count))
-                        .font(DesignSystem.Font.title3)
+                        .haFont(.title3)
                         .frame(height: 28)
                         .accessibilityLabel(Text("\(code.count)"))
                     LazyVGrid(

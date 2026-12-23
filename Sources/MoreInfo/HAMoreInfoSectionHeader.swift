@@ -30,7 +30,7 @@ public struct HAMoreInfoSectionHeader: View {
             VStack(alignment: .leading, spacing: .zero) {
                 // `h2`: `--ha-font-size-xl` at `--ha-font-weight-medium`.
                 Text(title)
-                    .font(.system(size: 20, weight: .medium))
+                    .haFont(.system(size: 20, weight: .medium))
                     .haTextStyle(.primary)
                     .lineLimit(1)
                     // `line-height: var(--ha-line-height-normal)`: one and a half times the size.
@@ -38,7 +38,7 @@ public struct HAMoreInfoSectionHeader: View {
                     .accessibilityAddTraits(.isHeader)
                 if let subtitle {
                     Text(subtitle)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haTextStyle(.secondary)
                 }
             }
@@ -46,7 +46,7 @@ public struct HAMoreInfoSectionHeader: View {
             if let linkTitle, let onOpenLink {
                 Button(action: onOpenLink) {
                     Text(linkTitle)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .underline()
                         .foregroundStyle(Color.haPrimary)
                 }

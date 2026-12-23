@@ -151,7 +151,7 @@ public struct HAEnergyGaugeCard: View {
         HACard {
             if case let .fallback(text) = kind {
                 Text(text)
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
                     .haTextStyle(.primary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -195,7 +195,7 @@ public struct HAEnergyGaugeCard: View {
                                     // Scaled to fill a box 55% wide and 40% tall, 10% above the
                                     // bottom: the SVG `ha-gauge` fits around its text.
                                     Text(valueText)
-                                        .font(.system(size: height * 0.4 / 1.17))
+                                        .haFont(.system(size: height * 0.4 / 1.17))
                                         .haTextStyle(.primary)
                                         .lineLimit(1)
                                         .minimumScaleFactor(0.05)
@@ -207,7 +207,7 @@ public struct HAEnergyGaugeCard: View {
                         }
                         .environment(\.layoutDirection, .leftToRight)
                     Text(name)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .haTextStyle(.primary)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)

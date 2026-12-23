@@ -53,7 +53,7 @@ public struct HATargetPicker: View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
             if let label {
                 Text(label)
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
                     .haTextStyle(.primary)
             }
             FlowLayout(spacing: DesignSystem.Spaces.one) {

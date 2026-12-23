@@ -45,7 +45,7 @@ public struct HAMoreInfoVacuumCleanAreas: View {
                         self.section(section)
                     }
                     Text(orderHint)
-                        .font(.system(size: 12))
+                        .haFont(.system(size: 12))
                         .haTextStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity)
@@ -70,7 +70,7 @@ public struct HAMoreInfoVacuumCleanAreas: View {
                         MaterialDesignIconsImage(icon: icon, size: 20)
                     }
                     Text(title)
-                        .font(.system(size: 14, weight: .medium))
+                        .haFont(.system(size: 14, weight: .medium))
                 }
                 .haTextStyle(.secondary)
                 .accessibilityElement(children: .combine)

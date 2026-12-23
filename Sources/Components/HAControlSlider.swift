@@ -7,6 +7,7 @@ import SwiftUI
 /// Dragging anywhere on the track moves the value — the whole bar is the control, not a thumb on it.
 /// The value maths lives in ``HASliderScale`` so it can be tested apart from the drawing.
 public struct HAControlSlider: View {
+    @Environment(\.haRadii) private var radii
     @Environment(\.haTextColors) private var textColors
 
     /// How the filled part of the track is drawn, the frontend's `SliderMode`.
@@ -123,7 +124,7 @@ public struct HAControlSlider: View {
             width: vertical ? thickness : nil,
             height: vertical ? nil : thickness
         )
-        .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+        .clipShape(RoundedRectangle(cornerRadius: radii(cornerRadius)))
         .opacity(isDisabled ? 0.5 : 1)
         .accessibilityElement()
         .accessibilityLabel(optional: label)
@@ -149,7 +150,7 @@ public struct HAControlSlider: View {
             let barLength = spacing + (length - spacing) * filled
             // `--slider-track-bar-border-radius`: the bar's own corners are small whatever the
             // track's are. Its far end is cut by the track's shape.
-            RoundedRectangle(cornerRadius: min(cornerRadius, DesignSystem.CornerRadius.one))
+            RoundedRectangle(cornerRadius: min(radii(cornerRadius), radii(DesignSystem.CornerRadius.one)))
                 .fill(tint)
                 // The grip belongs to the bar, so it is overlaid before the alignment frame below —
                 // on that frame it would land at the end of the whole track instead.

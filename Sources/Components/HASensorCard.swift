@@ -65,7 +65,7 @@ public struct HASensorCard: View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.two) {
             HStack(alignment: .top) {
                 Text(name)
-                    .font(DesignSystem.Font.body)
+                    .haFont(.body)
                     .haSecondaryText()
                     .lineLimit(1)
                 Spacer(minLength: DesignSystem.Spaces.one)
@@ -76,12 +76,12 @@ public struct HASensorCard: View {
             }
             HStack(alignment: .firstTextBaseline, spacing: DesignSystem.Spaces.half) {
                 Text(value)
-                    .font(DesignSystem.Font.largeTitle)
+                    .haFont(.largeTitle)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 if let unit {
                     Text(unit)
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                         .haSecondaryText()
                 }
             }

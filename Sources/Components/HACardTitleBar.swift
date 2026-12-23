@@ -19,7 +19,7 @@ public struct HACardTitleBar: View {
 
     public var body: some View {
         Text(title)
-            .font(DesignSystem.Font.body)
+            .haFont(.body)
             .lineLimit(1)
             // The name stays clear of the button, on both sides so that it stays centred.
             .padding(.horizontal, DesignSystem.Spaces.five)

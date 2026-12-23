@@ -43,13 +43,13 @@ public struct HAEmptyStateCard<Actions: View>: View {
             if let title {
                 // `--ha-font-size-xl` at weight 500.
                 Text(title)
-                    .font(.system(size: 20, weight: .medium))
+                    .haFont(.system(size: 20, weight: .medium))
                     .haTextStyle(.primary)
                     .accessibilityAddTraits(.isHeader)
             }
             if let content {
                 Text(content)
-                    .font(.system(size: 14))
+                    .haFont(.system(size: 14))
                     .haTextStyle(.secondary)
             }
             if hasActions {

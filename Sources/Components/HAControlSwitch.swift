@@ -8,6 +8,8 @@ import SwiftUI
 /// Unlike the platform toggle, this fills the space it is given — it is sized to sit in a tile
 /// beside a slider, not at the end of a settings row. For the latter, use SwiftUI's `Toggle`.
 public struct HAControlSwitch: View {
+    @Environment(\.haRadii) private var radii
+
     private let vertical: Bool
     private let reversed: Bool
     private let iconOn: MaterialDesignIcons?
@@ -79,9 +81,9 @@ public struct HAControlSwitch: View {
             let showsOn = dragOffset.map { isFarEnd(on: true) == ($0 > travel / 2) } ?? isOn
             let tint = showsOn ? onColor : offColor
             ZStack(alignment: .topLeading) {
-                RoundedRectangle(cornerRadius: cornerRadius)
+                RoundedRectangle(cornerRadius: radii(cornerRadius))
                     .fill(tint.opacity(0.2))
-                RoundedRectangle(cornerRadius: cornerRadius - padding)
+                RoundedRectangle(cornerRadius: radii(cornerRadius) - padding)
                     .fill(tint)
                     .overlay {
                         if let icon = showsOn ? iconOn : iconOff {

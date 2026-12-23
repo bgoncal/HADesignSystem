@@ -51,7 +51,7 @@ public struct HATimerList: View {
             if isDisabled || items?.isEmpty == true {
                 // `.empty`: centred, `--ha-space-4` above and below.
                 Text(emptyText)
-                    .font(DesignSystem.Font.body)
+                    .haFont(.body)
                     .haSecondaryText()
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, DesignSystem.Spaces.two)
@@ -68,13 +68,13 @@ public struct HATimerList: View {
             HStack(spacing: .zero) {
                 VStack(alignment: .leading, spacing: .zero) {
                     Text(item.remaining)
-                        .font(.system(size: 24).monospacedDigit())
+                        .haFont(.system(size: 24).monospacedDigit())
                         .foregroundStyle(
                             item.state == .finished ? Color.haErrorColor
                                 : item.state == .paused ? textColors.secondary : textColors.primary
                         )
                     Text(item.name)
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                         .haSecondaryText()
                         .lineLimit(1)
                 }
@@ -82,7 +82,7 @@ public struct HATimerList: View {
                 if let onAddMinute = item.onAddMinute {
                     Button(action: onAddMinute) {
                         Text(labels.addMinuteShort)
-                            .font(.system(size: 14, weight: .medium))
+                            .haFont(.system(size: 14, weight: .medium))
                             .foregroundStyle(Color.haPrimary)
                             .padding(.horizontal, DesignSystem.Spaces.oneAndHalf)
                             .frame(height: 32)

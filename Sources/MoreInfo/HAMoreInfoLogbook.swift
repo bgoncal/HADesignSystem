@@ -36,7 +36,7 @@ public struct HAMoreInfoLogbook: View {
     public var body: some View {
         if days.isEmpty {
             Text(emptyText)
-                .font(.system(size: 14))
+                .haFont(.system(size: 14))
                 .haTextStyle(.secondary)
                 .frame(maxWidth: .infinity)
                 .padding(.top, Self.topMargin)
@@ -44,7 +44,7 @@ public struct HAMoreInfoLogbook: View {
             VStack(alignment: .leading, spacing: .zero) {
                 ForEach(days) { day in
                     Text(day.title)
-                        .font(.system(size: 14, weight: .medium))
+                        .haFont(.system(size: 14, weight: .medium))
                         .padding(.top, Self.topMargin)
                         .accessibilityAddTraits(.isHeader)
                     ForEach(Array(day.entries.enumerated()), id: \.element.id) { index, entry in
@@ -71,7 +71,7 @@ public struct HAMoreInfoLogbook: View {
                     .frame(width: Self.railWidth)
                 }
             Text(entry.text)
-                .font(.system(size: 14))
+                .haFont(.system(size: 14))
                 .lineLimit(1)
             Spacer(minLength: DesignSystem.Spaces.one)
             if let cause = entry.cause {
@@ -79,7 +79,7 @@ public struct HAMoreInfoLogbook: View {
             }
             if let time = entry.time {
                 Text(time)
-                    .font(.system(size: 12))
+                    .haFont(.system(size: 12))
                     .haTextStyle(.secondary)
             }
             // `ha-icon-next`: a row leads to what the entry was caused by.

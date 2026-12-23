@@ -67,7 +67,7 @@ public struct HAGauge: View {
             ZStack(alignment: .bottom) {
                 dial
                 Text(valueText ?? value.formatted())
-                    .font(.system(size: diameter * 0.2))
+                    .haFont(.system(size: diameter * 0.2))
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                     .padding(.horizontal, lineWidth)
@@ -75,7 +75,7 @@ public struct HAGauge: View {
             .frame(width: diameter, height: diameter / 2)
             if let label {
                 Text(label)
-                    .font(DesignSystem.Font.footnote)
+                    .haFont(.footnote)
                     .haSecondaryText()
             }
         }

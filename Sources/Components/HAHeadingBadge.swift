@@ -32,7 +32,7 @@ public struct HAHeadingBadge: View {
                 HAStateGlyph(icon: icon, size: 14, color: color)
             }
             Text(text)
-                .font(.system(size: 14))
+                .haFont(.system(size: 14))
                 .haSecondaryText()
         }
 

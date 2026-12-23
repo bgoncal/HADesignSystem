@@ -15,7 +15,7 @@ public struct HAStatusLine: View {
             ProgressView()
                 .controlSize(.small)
             Text(text)
-                .font(DesignSystem.Font.footnote)
+                .haFont(.footnote)
                 .haSecondaryText()
         }
         .frame(maxWidth: .infinity)

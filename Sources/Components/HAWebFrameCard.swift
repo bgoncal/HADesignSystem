@@ -8,6 +8,7 @@ import SwiftUI
 /// Given a number of rows by a grid it fills them; left to itself it is as tall as its
 /// proportions make it for the width it gets.
 public struct HAWebFrameCard<Content: View>: View {
+    @Environment(\.haRadii) private var radii
     @Environment(\.haCardFillsHeight) private var fillsHeight
     private let title: String?
     private let heightOverWidth: CGFloat
@@ -36,7 +37,7 @@ public struct HAWebFrameCard<Content: View>: View {
             HACard(header: title) { frame }
         } else {
             frame
-                .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf))
+                .clipShape(RoundedRectangle(cornerRadius: radii.card))
         }
     }
 

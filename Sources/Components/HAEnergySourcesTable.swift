@@ -11,6 +11,8 @@ import SwiftUI
 /// grid, gas, water, then the total of costs — because which rows exist depends on the dashboard's
 /// preferences, which are the app's business.
 public struct HAEnergySourcesTable: View {
+    @Environment(\.haRadii) private var radii
+
     private let title: String?
     private let columns: HAEnergySourcesTableColumns?
     private let rows: [HAEnergySourcesTableRow]
@@ -92,7 +94,7 @@ public struct HAEnergySourcesTable: View {
                             Text(columns.energy)
                             if let previous = columns.previousEnergy {
                                 Text(previous)
-                                    .font(.system(size: 12))
+                                    .haFont(.system(size: 12))
                                     .haTextStyle(.secondary)
                                     .multilineTextAlignment(.trailing)
                             }
@@ -104,7 +106,7 @@ public struct HAEnergySourcesTable: View {
                                 Text(columns.cost ?? "")
                                 if let previous = columns.previousCost {
                                     Text(previous)
-                                        .font(.system(size: 12))
+                                        .haFont(.system(size: 12))
                                         .haTextStyle(.secondary)
                                         .multilineTextAlignment(.trailing)
                                 }
@@ -113,7 +115,7 @@ public struct HAEnergySourcesTable: View {
                             .gridColumnAlignment(.trailing)
                         }
                     }
-                    .font(.system(size: 14, weight: .medium))
+                    .haFont(.system(size: 14, weight: .medium))
                     .tracking(0.1)
                     .haTextStyle(.primary)
                 }
@@ -128,10 +130,10 @@ public struct HAEnergySourcesTable: View {
                     GridRow {
                         Group {
                             if let color = row.color {
-                                RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half)
+                                RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half))
                                     .fill(color.opacity(0.5))
                                     .overlay {
-                                        RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half)
+                                        RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half))
                                             .strokeBorder(color, lineWidth: 1)
                                     }
                                     .frame(width: 32, height: 16)
@@ -150,7 +152,7 @@ public struct HAEnergySourcesTable: View {
                             Text(row.energy ?? "")
                             if let compare = row.compareEnergy {
                                 Text(compare)
-                                    .font(.system(size: 12))
+                                    .haFont(.system(size: 12))
                                     .haTextStyle(.secondary)
                             }
                         }
@@ -163,7 +165,7 @@ public struct HAEnergySourcesTable: View {
                                 Text(row.cost ?? "")
                                 if let compare = row.compareCost {
                                     Text(compare)
-                                        .font(.system(size: 12))
+                                        .haFont(.system(size: 12))
                                         .haTextStyle(.secondary)
                                 }
                             }
@@ -173,7 +175,7 @@ public struct HAEnergySourcesTable: View {
                             .gridColumnAlignment(.trailing)
                         }
                     }
-                    .font(.system(size: 14, weight: row.isTotal ? .medium : .regular))
+                    .haFont(.system(size: 14, weight: row.isTotal ? .medium : .regular))
                     .tracking(0.25)
                     .haTextStyle(.primary)
                     .contentShape(Rectangle())

@@ -41,12 +41,12 @@ public struct HAFormField<Control: View>: View {
                 if controlLeading {
                     control
                     Text(label)
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: .zero)
                 } else {
                     Text(label)
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: DesignSystem.Spaces.one)
                     control
@@ -54,7 +54,7 @@ public struct HAFormField<Control: View>: View {
             }
             if let helperText {
                 Text(helperText)
-                    .font(.system(size: 12))
+                    .haFont(.system(size: 12))
                     .haTextStyle(.secondary, unless: isError ? Color.haErrorColor : nil)
                     .fixedSize(horizontal: false, vertical: true)
             }

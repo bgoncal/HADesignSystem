@@ -67,7 +67,7 @@ public struct HAEnergyChartLegend: View {
                             .padding(.leading, DesignSystem.Spaces.half)
                     }
                 }
-                .font(.system(size: 12))
+                .haFont(.system(size: 12))
                 .frame(maxWidth: items.count > 1 ? (item.value == nil ? 220 : 300) : nil, alignment: .leading)
                 .frame(height: 40)
             }

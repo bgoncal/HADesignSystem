@@ -172,7 +172,7 @@ public struct HAMapOverview: View {
             .padding(.vertical, DesignSystem.Spaces.one)
         } else if let tab = tabs.first {
             Text(tab.title)
-                .font(.title2.bold())
+                .haFont(.title2.bold())
                 .padding(.horizontal, DesignSystem.Spaces.two)
                 .padding(.vertical, DesignSystem.Spaces.one)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -184,10 +184,10 @@ public struct HAMapOverview: View {
             avatar(item.avatar, size: 44)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
-                    .font(.body.weight(.semibold))
+                    .haFont(.body.weight(.semibold))
                     .haTextStyle(item.isDimmed ? .secondary : .primary)
                 Text(item.supporting)
-                    .font(.subheadline)
+                    .haFont(.subheadline)
                     .haTextStyle(.secondary)
             }
             .lineLimit(1)
@@ -202,7 +202,7 @@ public struct HAMapOverview: View {
         switch avatar {
         case let .initials(text):
             Text(text)
-                .font(.system(size: size * 0.4, weight: .semibold, design: .rounded))
+                .haFont(.system(size: size * 0.4, weight: .semibold, design: .rounded))
                 .foregroundStyle(Color.white)
                 .frame(width: size, height: size)
                 .background(Color(uiColor: .systemGray2), in: Circle())
@@ -258,10 +258,10 @@ public struct HAMapOverview: View {
             avatar(detail.item.avatar, size: 44)
             VStack(alignment: .leading, spacing: 2) {
                 Text(detail.item.name)
-                    .font(.title2.bold())
+                    .haFont(.title2.bold())
                     .lineLimit(2)
                 Text(detail.item.supporting)
-                    .font(.subheadline)
+                    .haFont(.subheadline)
                     .haTextStyle(.secondary)
                     .lineLimit(1)
             }
@@ -352,7 +352,7 @@ public struct HAMapOverview: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(entry.title)
                             Text(entry.line)
-                                .font(.subheadline)
+                                .haFont(.subheadline)
                                 .haTextStyle(.secondary)
                         }
                     }

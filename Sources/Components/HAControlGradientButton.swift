@@ -7,6 +7,8 @@ import SwiftUI
 /// Frontend counterpart: the `ha-control-button` with a `.preview` that
 /// `hui-light-color-card-feature` draws for its folded axis.
 public struct HAControlGradientButton: View {
+    @Environment(\.haRadii) private var radii
+
     private let gradient: Gradient
     private let label: String
     private let isDisabled: Bool
@@ -44,7 +46,7 @@ public struct HAControlGradientButton: View {
         }
         .buttonStyle(.haControl)
         .frame(width: size, height: size)
-        .clipShape(RoundedRectangle(cornerRadius: containerCornerRadius ?? cornerRadius))
+        .clipShape(RoundedRectangle(cornerRadius: containerCornerRadius ?? radii(cornerRadius)))
         .disabled(isDisabled)
         .accessibilityLabel(Text(label))
     }

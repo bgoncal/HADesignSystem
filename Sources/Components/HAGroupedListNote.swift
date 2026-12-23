@@ -11,7 +11,7 @@ public struct HAGroupedListNote: View {
 
     public var body: some View {
         Text(text)
-            .font(.system(size: 14))
+            .haFont(.system(size: 14))
             .haSecondaryText()
             .padding(.vertical, DesignSystem.Spaces.oneAndHalf)
             .padding(.horizontal, DesignSystem.Spaces.two)

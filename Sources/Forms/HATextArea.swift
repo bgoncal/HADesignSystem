@@ -5,6 +5,8 @@ import SwiftUI
 /// there is something to read, the box growing with what is written. The SwiftUI counterpart of
 /// `ha-textarea`, which the frontend's text selector draws when it is `multiline`.
 public struct HATextArea: View {
+    @Environment(\.haRadii) private var radii
+
     @FocusState private var isFocused: Bool
     @Binding private var text: String
     private let label: String
@@ -40,7 +42,7 @@ public struct HATextArea: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             Text(isRequired ? "\(label)*" : label)
-                .font(.system(
+                .haFont(.system(
                     size: isLabelRaised ? HAFormFieldMetrics.labelFontSize : HAFormFieldMetrics.valueFontSize
                 ))
                 .foregroundStyle(HAFormLabelStyle(isActive: isFocused))
@@ -59,7 +61,7 @@ public struct HATextArea: View {
                     .autocorrectionDisabled()
                     .opacity(isFocused || text.isEmpty ? 1 : 0.02)
             }
-            .font(.system(size: HAFormFieldMetrics.valueFontSize))
+            .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
         }
         .padding(.horizontal, DesignSystem.Spaces.two)
         .padding(.top, HAFormFieldMetrics.labelTop)
@@ -73,7 +75,7 @@ public struct HATextArea: View {
                 .fill(isFocused ? Color.haPrimary : Color.haBorderNeutralLoud)
                 .frame(height: isFocused ? 2 : 1)
         }
-        .clipShape(TopRoundedRectangle(cornerRadius: DesignSystem.CornerRadius.half))
+        .clipShape(TopRoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.half)))
         .animation(.easeOut(duration: 0.15), value: isLabelRaised)
         .contentShape(Rectangle())
         .onTapGesture {

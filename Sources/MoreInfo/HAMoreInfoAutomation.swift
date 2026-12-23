@@ -46,7 +46,7 @@ public struct HAMoreInfoAutomation: View {
                     Text(strings.never)
                 }
             }
-            .font(.system(size: 14))
+            .haFont(.system(size: 14))
             .haTextStyle(.primary)
             .accessibilityElement(children: .combine)
             HAMoreInfoActionRow(actions: [

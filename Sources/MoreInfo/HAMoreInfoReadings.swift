@@ -18,10 +18,10 @@ public struct HAMoreInfoReadings: View {
             ForEach(readings) { reading in
                 VStack(spacing: DesignSystem.Spaces.half) {
                     Text(reading.label)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .opacity(0.8)
                     Text(reading.value)
-                        .font(.system(size: 20, weight: .medium))
+                        .haFont(.system(size: 20, weight: .medium))
                 }
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)

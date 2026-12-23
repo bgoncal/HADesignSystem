@@ -63,7 +63,7 @@ public struct HAMoreInfoScene: View {
             } else {
                 // `ha-button` in its plain appearance, small.
                 Button(actionLabel, action: onActivate)
-                    .font(.system(size: 14, weight: .medium))
+                    .haFont(.system(size: 14, weight: .medium))
                     .foregroundStyle(Color.haPrimary)
             }
         }

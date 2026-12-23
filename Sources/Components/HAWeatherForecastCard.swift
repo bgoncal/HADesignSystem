@@ -41,11 +41,11 @@ public struct HAWeatherForecastCard: View {
                     // the rendered `hui-weather-forecast-card`.
                     VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
                         Text(condition ?? temperature)
-                            .font(.system(size: 28))
+                            .haFont(.system(size: 28))
                             .lineLimit(1)
                             .minimumScaleFactor(0.6)
                         Text(name)
-                            .font(DesignSystem.Font.body)
+                            .haFont(.body)
                             .haSecondaryText()
                             .lineLimit(1)
                     }
@@ -53,12 +53,12 @@ public struct HAWeatherForecastCard: View {
                     VStack(alignment: .trailing, spacing: DesignSystem.Spaces.micro) {
                         if condition != nil {
                             Text(temperature)
-                                .font(.system(size: 28))
+                                .haFont(.system(size: 28))
                                 .lineLimit(1)
                         }
                         ForEach(attributes, id: \.self) { attribute in
                             Text(attribute)
-                                .font(.system(size: 12))
+                                .haFont(.system(size: 12))
                                 .haSecondaryText()
                         }
                     }
@@ -69,15 +69,15 @@ public struct HAWeatherForecastCard: View {
                         ForEach(forecast) { entry in
                             VStack(spacing: DesignSystem.Spaces.half) {
                                 Text(entry.label)
-                                    .font(.system(size: 12))
+                                    .haFont(.system(size: 12))
                                     .haSecondaryText()
                                 MaterialDesignIconsImage(icon: entry.icon, size: 24)
                                     .foregroundStyle(.haPrimary)
                                 Text(entry.high)
-                                    .font(.system(size: 12, weight: .medium))
+                                    .haFont(.system(size: 12, weight: .medium))
                                 if let low = entry.low {
                                     Text(low)
-                                        .font(.system(size: 12))
+                                        .haFont(.system(size: 12))
                                         .haSecondaryText()
                                 }
                             }

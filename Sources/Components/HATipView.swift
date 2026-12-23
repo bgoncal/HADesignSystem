@@ -29,7 +29,7 @@ public struct HATipView: View {
 
     public var body: some View {
         paragraph
-            .font(DesignSystem.Font.body)
+            .haFont(.body)
             .multilineTextAlignment(.center)
             // Without this the paragraph truncates instead of wrapping: text answers a short height
             // proposal by dropping to one line, and `sizeThatFits` offers exactly that.

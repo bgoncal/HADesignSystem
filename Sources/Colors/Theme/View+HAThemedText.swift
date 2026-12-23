@@ -2,7 +2,7 @@
 import SwiftUI
 
 public extension View {
-    /// Draws the text under it that has no colour of its own in the theme's text colours. For a
+    /// Draws the text under it that has no colour or font of its own in the theme's. For a
     /// surface that is itself drawn in the theme: a card, a badge, a page over the theme's
     /// background. ``HACard`` does it for what it holds.
     ///
@@ -51,12 +51,15 @@ private struct HAThemedTextModifier: ViewModifier {
         if let primary = HATextRole.primary.color(in: theme, isDark: colorScheme == .dark) {
             content
                 .foregroundStyle(primary)
+                .haThemedFont()
                 .buttonStyle(HAThemedButtonStyle())
                 .environment(\.haThemedTextPalette, theme)
         } else {
             // A part of the page with a theme of its own, which has nothing to say about text, or
             // no theme at all.
-            content.haSystemText()
+            content
+                .haSystemText()
+                .haThemedFont()
         }
     }
 }

@@ -8,6 +8,8 @@ import SwiftUI
 /// The four severities come from ``HAAlertType``, which supplies the icon and the colour. The strip
 /// is that colour at 12% — the frontend paints the same wash with an `::after` overlay.
 public struct HAAlertView<Content: View, Action: View>: View {
+    @Environment(\.haRadii) private var radii
+
     private let title: String?
     private let alertType: HAAlertType
     private let narrow: Bool
@@ -58,10 +60,10 @@ public struct HAAlertView<Content: View, Action: View>: View {
                 VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
                     if let title {
                         Text(title)
-                            .font(DesignSystem.Font.body.bold())
+                            .haFont(.body.bold())
                     }
                     content
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -84,7 +86,7 @@ public struct HAAlertView<Content: View, Action: View>: View {
         }
         .padding(DesignSystem.Spaces.two)
         .background(alertType.color.opacity(0.12))
-        .clipShape(RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.one))
+        .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.one)))
         .accessibilityElement(children: .contain)
     }
 }

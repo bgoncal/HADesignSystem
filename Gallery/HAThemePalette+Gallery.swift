@@ -107,6 +107,34 @@ extension HAThemePalette {
         )
     }()
 
+    /// The whole type scale a quarter larger, in a serif, and the radii doubled.
+    static let galleryScales = metrics(id: "gallery-scales", HAThemeMetrics(
+        lengths: [
+            "ha-border-radius-sm": 8,
+            "ha-border-radius-md": 16,
+            "ha-border-radius-lg": 24,
+            "ha-border-radius-xl": 32,
+        ],
+        numbers: ["ha-font-size-scale": 1.25, "ha-font-weight-normal": 500, "ha-font-weight-medium": 700],
+        fontFamilies: ["ha-font-family-body": ["A font nobody has", "serif"]]
+    ))
+
+    /// A font iOS comes with, a tenth smaller, and square corners for whatever was round.
+    static let gallerySquare = metrics(id: "gallery-square", HAThemeMetrics(
+        lengths: [
+            "ha-border-radius-sm": 0,
+            "ha-border-radius-md": 0,
+            "ha-border-radius-lg": 0,
+            "ha-border-radius-pill": 0,
+        ],
+        numbers: ["ha-font-size-scale": 0.9],
+        fontFamilies: ["ha-font-family-body": ["Avenir Next"], "ha-font-family-code": ["Courier New"]]
+    ))
+
+    private static func metrics(id: String, _ metrics: HAThemeMetrics) -> HAThemePalette {
+        HAThemePalette(id: id, light: [:], dark: [:], lightMetrics: metrics, darkMetrics: metrics)
+    }
+
     private static func list(id: String, colors: [String: HAThemeRGBA]) -> HAThemePalette {
         let own = Set(colors.keys)
         return HAThemePalette(id: id, light: colors, dark: colors, lightOwn: own, darkOwn: own)

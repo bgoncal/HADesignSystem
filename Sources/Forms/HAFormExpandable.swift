@@ -6,6 +6,7 @@ import SwiftUI
 /// title and what it is for, over its fields. The SwiftUI counterpart of the frontend's
 /// `ha-form-expandable`, an outlined `ha-expansion-panel`.
 public struct HAFormExpandable<Content: View>: View {
+    @Environment(\.haRadii) private var radii
     @State private var isExpanded: Bool
     private let title: String
     private let description: String?
@@ -41,11 +42,11 @@ public struct HAFormExpandable<Content: View>: View {
                     }
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title)
-                            .font(.system(size: 16, weight: .medium))
+                            .haFont(.system(size: 16, weight: .medium))
                             .haTextStyle(.primary)
                         if let description, !description.isEmpty {
                             Text(description)
-                                .font(.system(size: 14))
+                                .haFont(.system(size: 14))
                                 .haTextStyle(.secondary)
                         }
                     }
@@ -71,7 +72,7 @@ public struct HAFormExpandable<Content: View>: View {
             }
         }
         .overlay {
-            RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.oneAndHalf)
+            RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.oneAndHalf))
                 .strokeBorder(Color.haDivider, lineWidth: 1)
         }
     }

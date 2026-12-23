@@ -74,10 +74,10 @@ public struct HASettingsRow<Prefix: View, Content: View>: View {
                 prefix
                 VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
                     Text(heading)
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                     if let description {
                         Text(description)
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .haSecondaryText()
                             .fixedSize(horizontal: false, vertical: true)
                     }

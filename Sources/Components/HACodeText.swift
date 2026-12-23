@@ -15,7 +15,7 @@ public struct HACodeText: View {
 
     public var body: some View {
         Text(text)
-            .font(.system(size: 13, design: .monospaced))
+            .haFont(.system(size: 13, design: .monospaced))
             .textSelection(.enabled)
             .frame(maxWidth: .infinity, alignment: .leading)
     }

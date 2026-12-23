@@ -47,11 +47,11 @@ public struct HAEntityRow<Trailing: View>: View {
                 }
                 VStack(alignment: .leading, spacing: .zero) {
                     Text(name)
-                        .font(DesignSystem.Font.body)
+                        .haFont(.body)
                         .lineLimit(1)
                     if let secondary {
                         Text(secondary)
-                            .font(.system(size: 12))
+                            .haFont(.system(size: 12))
                             .haSecondaryText()
                             .lineLimit(1)
                     }

@@ -5,6 +5,8 @@ import SwiftUI
 /// and the point itself while it is selected. The SwiftUI counterpart of the frontend's floating
 /// `ha-entity-marker`.
 struct HAMapPin: View {
+    @Environment(\.haRadii) private var radii
+
     let label: String
     let isSelected: Bool
 
@@ -19,10 +21,10 @@ struct HAMapPin: View {
     var body: some View {
         VStack(spacing: .zero) {
             ZStack {
-                RoundedRectangle(cornerRadius: 12)
+                RoundedRectangle(cornerRadius: radii(12))
                     .fill(Color.haCardBackground)
                 Text(label)
-                    .font(.system(size: 20))
+                    .haFont(.system(size: 20))
                     .haTextStyle(.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)

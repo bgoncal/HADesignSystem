@@ -23,7 +23,7 @@ public struct HAEnergyTooltip: ViewModifier {
                 .accessibilityHint(Text(text))
                 .popover(isPresented: $isPresented) {
                     Text(text)
-                        .font(.system(size: 14))
+                        .haFont(.system(size: 14))
                         .haTextStyle(.primary)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
