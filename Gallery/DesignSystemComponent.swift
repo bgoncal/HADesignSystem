@@ -53,6 +53,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case filterChip
     case inputChip
     case buttonToggleGroup
+    case iconButton
     case iconButtonToggle
     case progressButton
     case controlSlider
@@ -299,6 +300,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .filterChip: HAFilterChip.frontendComponentName
         case .inputChip: HAInputChip.frontendComponentName
         case .buttonToggleGroup: HAButtonToggleGroup.frontendComponentName
+        case .iconButton: HAIconButton.frontendComponentName
         case .iconButtonToggle: HAIconButtonToggle.frontendComponentName
         case .progressButton: HAProgressButton.frontendComponentName
         case .controlSlider: HAControlSlider.frontendComponentName
@@ -540,6 +542,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .filterChip: HAFilterChip.frontendComponentVersion
         case .inputChip: HAInputChip.frontendComponentVersion
         case .buttonToggleGroup: HAButtonToggleGroup.frontendComponentVersion
+        case .iconButton: HAIconButton.frontendComponentVersion
         case .iconButtonToggle: HAIconButtonToggle.frontendComponentVersion
         case .progressButton: HAProgressButton.frontendComponentVersion
         case .controlSlider: HAControlSlider.frontendComponentVersion
@@ -782,6 +785,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .filterChip: "Filter Chip"
         case .inputChip: "Input Chip"
         case .buttonToggleGroup: "Button Toggle Group"
+        case .iconButton: "Icon Button"
         case .iconButtonToggle: "Icon Button Toggle"
         case .progressButton: "Progress Button"
         case .controlSlider: "Control Slider"
@@ -1035,7 +1039,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .alert, .emptyState, .tip, .toast, .featurePlaceholder, .cardPlaceholder, .picturePlaceholder,
              .emptyStateCard:
             .feedback
-        case .assistChip, .filterChip, .inputChip, .buttonToggleGroup, .iconButtonToggle,
+        case .assistChip, .filterChip, .inputChip, .buttonToggleGroup, .iconButton, .iconButtonToggle,
              .progressButton, .tabGroup, .iconButtonGroup, .addChipButton, .dateRangeNav, .filterPaneChip,
              .addCardButton:
             .buttons
@@ -1441,6 +1445,16 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                         selection: .constant("a"),
                         isDisabled: true
                     )
+                },
+            ]
+        case .iconButton:
+            [
+                .init("Enabled") {
+                    HAIconButton(icon: .pencilIcon, label: "Edit") {}
+                },
+                .init("Disabled") {
+                    HAIconButton(icon: .pencilIcon, label: "Edit") {}
+                        .disabled(true)
                 },
             ]
         case .iconButtonToggle:
