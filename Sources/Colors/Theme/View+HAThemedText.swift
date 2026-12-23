@@ -31,6 +31,12 @@ public extension View {
     func haSecondaryText() -> some View {
         modifier(HATextStyleModifier(role: .secondary, color: nil, isHierarchical: true))
     }
+
+    /// Draws a button, or a menu, whose label is a row of a list rather than an action's name, in the
+    /// colour of primary text.
+    func haTextTint(opacity: Double = 1) -> some View {
+        modifier(HATextTintModifier(opacity: opacity))
+    }
 }
 
 /// Puts the theme's text colours under it, as the foreground style and in the environment for
@@ -67,6 +73,15 @@ private struct HASystemTextModifier: ViewModifier {
         } else {
             content
         }
+    }
+}
+
+private struct HATextTintModifier: ViewModifier {
+    @Environment(\.haTextColors) private var colors
+    let opacity: Double
+
+    func body(content: Content) -> some View {
+        content.tint(opacity == 1 ? colors.primary : colors.primary.opacity(opacity))
     }
 }
 

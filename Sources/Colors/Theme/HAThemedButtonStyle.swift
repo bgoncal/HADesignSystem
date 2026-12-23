@@ -5,11 +5,9 @@ import SwiftUI
 /// button's label as well, which would draw every text button as if it were text.
 struct HAThemedButtonStyle: PrimitiveButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        if configuration.role == .destructive {
-            Button(configuration).buttonStyle(.automatic).foregroundStyle(Color.red)
-        } else {
-            Button(configuration).buttonStyle(.automatic).foregroundStyle(.tint)
-        }
+        Button(configuration)
+            .buttonStyle(.automatic)
+            .modifier(HAThemedButtonColors(role: configuration.role))
     }
 }
 #endif

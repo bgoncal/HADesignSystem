@@ -21,6 +21,16 @@ struct InsetListExample: View {
                 Toggle("A switch", isOn: .constant(true))
                 Button("A button keeps the tint") {}
                 Button("Destructive", role: .destructive) {}
+                Button("Not now") {}
+                    .disabled(true)
+                Button("A button that is a row") {}
+                    .haTextTint()
+                HStack {
+                    Text("With a button in it")
+                    Spacer()
+                    Button("Edit") {}
+                        .buttonStyle(.haBorderless)
+                }
             } header: {
                 Text("Header")
             } footer: {
@@ -28,7 +38,7 @@ struct InsetListExample: View {
             }
         }
         .scrollDisabled(true)
-        .frame(height: 430)
+        .frame(height: 590)
         .environment(\.haThemePalette, palette)
     }
 }
