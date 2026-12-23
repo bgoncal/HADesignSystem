@@ -9,25 +9,24 @@ public struct HACardEditFrame<Content: View, Corner: View>: View {
     @Environment(\.haRadii) private var radii
 
     private let cornerRadius: CGFloat?
+    private let overhang: CGFloat
     private let onTap: (() -> Void)?
     private let content: Content
     private let corner: Corner
 
-    /// How far the control on the corner reaches outside the card.
-    public static var overhang: CGFloat {
-        6
-    }
-
     /// - Parameters:
     ///   - cornerRadius: the corners of what is outlined, those of a card unless given.
+    ///   - overhang: how far the control on the corner reaches outside the card.
     ///   - onTap: what a tap on the card does, `nil` for one that only its corner acts on.
     public init(
         cornerRadius: CGFloat? = nil,
+        overhang: CGFloat = 6,
         onTap: (() -> Void)?,
         @ViewBuilder content: () -> Content,
         @ViewBuilder corner: () -> Corner
     ) {
         self.cornerRadius = cornerRadius
+        self.overhang = overhang
         self.onTap = onTap
         self.content = content()
         self.corner = corner()
@@ -37,7 +36,7 @@ public struct HACardEditFrame<Content: View, Corner: View>: View {
         framed
             .overlay(alignment: .topTrailing) {
                 corner
-                    .offset(x: Self.overhang, y: -Self.overhang)
+                    .offset(x: overhang, y: -overhang)
             }
     }
 
@@ -72,7 +71,12 @@ public struct HACardEditFrame<Content: View, Corner: View>: View {
 }
 
 extension HACardEditFrame: FrontendComponent {
-    public static var frontendComponentName: String { "hui-card-edit-mode" }
-    public static var frontendComponentVersion: String { "2026-12-23" }
+    public static var frontendComponentName: String {
+        "hui-card-edit-mode"
+    }
+
+    public static var frontendComponentVersion: String {
+        "2026-12-23"
+    }
 }
 #endif
