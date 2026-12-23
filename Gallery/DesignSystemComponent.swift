@@ -25,6 +25,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case glassButton
     case closeButton
     case sheetCloseButton
+    case confirmButton
     case textField
     case card
     case floatingPanel
@@ -269,6 +270,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .glassButton: nil
         case .closeButton: CloseButton.frontendComponentName
         case .sheetCloseButton: SheetCloseButton.frontendComponentName
+        case .confirmButton: ConfirmButton.frontendComponentName
         case .textField: HATextField.frontendComponentName
         case .card: nil
         case .floatingPanel: nil
@@ -508,6 +510,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .glassButton: nil
         case .closeButton: CloseButton.frontendComponentVersion
         case .sheetCloseButton: SheetCloseButton.frontendComponentVersion
+        case .confirmButton: ConfirmButton.frontendComponentVersion
         case .textField: HATextField.frontendComponentVersion
         case .card: nil
         case .floatingPanel: nil
@@ -748,6 +751,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .glassButton: "Glass Button"
         case .closeButton: "Close Button"
         case .sheetCloseButton: "Sheet Close Button"
+        case .confirmButton: "Confirm Button"
         case .textField: "Text Field"
         case .card: "Card"
         case .floatingPanel: "Floating Panel"
@@ -991,7 +995,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .primaryButton, .secondaryButton, .outlinedButton, .neutralButton, .negativeButton,
              .secondaryNegativeButton, .criticalButton, .linkButton, .textButton, .glassButton:
             .buttons
-        case .closeButton, .sheetCloseButton, .controlSlider, .controlSwitch, .controlButton,
+        case .closeButton, .sheetCloseButton, .confirmButton, .controlSlider, .controlSwitch, .controlButton,
              .controlGradientButton, .favoriteColorButton, .controlButtonGroup, .gauge, .controlSelect,
              .controlNumberButtons,
              .controlCircularSlider, .hsColorPicker, .haSwitch:
@@ -1070,6 +1074,20 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
             ]
         case .sheetCloseButton:
             [.init("Default") { SheetCloseButton {} }]
+        case .confirmButton:
+            [
+                .init("In a toolbar") {
+                    NavigationStack {
+                        Color.clear
+                            .toolbar {
+                                ToolbarItem(placement: .confirmationAction) {
+                                    ConfirmButton("Done") {}
+                                }
+                            }
+                    }
+                    .frame(height: 100)
+                },
+            ]
         case .textField:
             [
                 .init("With value") { HATextField(placeholder: "Placeholder", text: .constant("Example")) },

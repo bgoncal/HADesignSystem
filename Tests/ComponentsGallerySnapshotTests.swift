@@ -43,12 +43,15 @@ struct ComponentsGallerySnapshotTests {
     /// `HAMap`, the map card and the person details, which embed one, draw their tiles from the network, after the
     /// capture. The month calendar is the system's, opened on the current month, so it changes with
     /// the date the test runs on.
+    ///
+    /// The confirm button is styled by the navigation bar it stands in, which comes back empty.
     private static let notCapturable: Set<DesignSystemComponent> = [
         .assistVoiceOrb,
         .map,
         .mapCard,
         .calendarMonth,
         .moreInfoPerson,
+        .confirmButton,
     ]
 
     @MainActor
