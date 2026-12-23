@@ -74,6 +74,8 @@ public struct HASelectBox: View {
                             )
                     )
                     .clipShape(RoundedRectangle(cornerRadius: radii.card(otherwise: HACornerRadius.standard)))
+                    // The empty part of a card that is not chosen has no colour, so it would not take a tap.
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .disabled(option.isDisabled)
