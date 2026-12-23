@@ -20,6 +20,7 @@ public struct HAAreaCard: View {
     private let controls: [HAAreaCardControl]
     private let onTap: (() -> Void)?
     private let features: AnyView?
+    @Environment(\.haCardFillsHeight) private var fillsHeight
 
     /// - Parameter features: the controls the card's configuration puts under its summary, drawn
     ///   by the caller: the frontend's `hui-card-features` in the card's `ha-tile-container`.
@@ -98,7 +99,13 @@ public struct HAAreaCard: View {
                 .padding(DesignSystem.Spaces.one)
             }
         }
-        .frame(height: Self.pictureHeight)
+        // In a card with a height of its own the picture takes what the rest leaves of it, as the
+        // frontend's `.header` with `flex: 1` does.
+        .frame(
+            minHeight: fillsHeight ? .zero : Self.pictureHeight,
+            idealHeight: Self.pictureHeight,
+            maxHeight: fillsHeight ? .infinity : Self.pictureHeight
+        )
         .frame(maxWidth: .infinity)
     }
 
