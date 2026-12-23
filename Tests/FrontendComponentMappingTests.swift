@@ -66,8 +66,8 @@ struct FrontendComponentMappingTests {
         // `ha-` and `hui-` are the frontend's two element prefixes; the chart modules under
         // `src/components/chart/` are imported directly and so have neither. The more-info controls
         // and the state cards are elements too, registered without a prefix of their own:
-        // `more-info-climate`, `state-card-scene`.
-        let isElement = ["ha-", "hui-", "more-info-", "state-card-", "dialog-", "entity-registry-"]
+        // `more-info-climate`, `state-card-scene`. So is `image-cropper-dialog`.
+        let isElement = ["ha-", "hui-", "more-info-", "state-card-", "dialog-", "entity-registry-", "image-cropper-"]
             .contains { name.hasPrefix($0) }
         let isChartModule = name.hasPrefix("state-history-chart-") || name == "statistics-chart"
         #expect(isElement || isChartModule, "\(name) is neither a frontend element nor a chart module")

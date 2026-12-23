@@ -120,6 +120,14 @@ extension DesignSystemComponent {
                     }
                     .frame(height: 300)
                 },
+                .init("In sections") {
+                    NavigationStack {
+                        HAPickerList(items: Self.sampleSectionedItems, onPick: { _ in })
+                            .navigationTitle("Path")
+                            .navigationBarTitleDisplayMode(.inline)
+                    }
+                    .frame(height: 400)
+                },
             ]
         case .pickerField:
             [
@@ -203,6 +211,42 @@ extension DesignSystemComponent {
                     HAIconPicker(label: "Icon", value: nil, placeholder: "mdi:fan", onChange: { _ in })
                 },
             ]
+        case .imageCropper:
+            [
+                .init("A square, drawn round") {
+                    HAImageCropper(
+                        image: .cropperSample,
+                        isRound: true,
+                        selection: .constant(HAImageCropperSelection(
+                            bounds: UIImage.cropperSample.size,
+                            aspectRatio: 1
+                        )),
+                        accessibilityLabel: "Picture to crop"
+                    )
+                    .frame(height: 220)
+                },
+                .init("Any shape, with the edges' handles") {
+                    HAImageCropper(
+                        image: .cropperSample,
+                        selection: .constant(HAImageCropperSelection(bounds: UIImage.cropperSample.size)),
+                        accessibilityLabel: "Picture to crop"
+                    )
+                    .frame(height: 220)
+                },
+                .init("In its dialog, where the original can be kept") {
+                    HAImageCropperDialog(
+                        image: .cropperSample,
+                        labels: HAImageCropperLabels(),
+                        onCrop: { _ in },
+                        onUseOriginal: {}
+                    )
+                    .frame(height: 420)
+                },
+                .init("A picture that could not be loaded") {
+                    HAImageCropperDialog(image: nil, labels: HAImageCropperLabels(), onCrop: { _ in })
+                        .frame(height: 200)
+                },
+            ]
         case .formExpandable:
             [
                 .init("Folded, with an icon and a description") {
@@ -231,6 +275,12 @@ extension DesignSystemComponent {
         HAChoiceOption(id: "manual", label: "Manual"),
         HAChoiceOption(id: "off", label: "Off"),
         HAChoiceOption(id: "eco", label: "Eco", isDisabled: true),
+    ]
+
+    private static let sampleSectionedItems = [
+        HAPickerItem(id: "/home", primary: "Overview", secondary: "/home", icon: .homeIcon, section: "Dashboards"),
+        HAPickerItem(id: "/map", primary: "Map", secondary: "/map", icon: .mapIcon, section: "Dashboards"),
+        HAPickerItem(id: "/todo", primary: "To-do lists", secondary: "/todo", section: "Other routes"),
     ]
 
     private static let samplePickerItems = [

@@ -4,6 +4,21 @@ import Testing
 import UIKit
 
 struct HAFormInputsTests {
+    @Test("A picker's items come under their headings, in the order the headings first come")
+    func pickerSections() {
+        let items = [
+            HAPickerItem(id: "/map", primary: "Map", section: "Dashboards"),
+            HAPickerItem(id: "/todo", primary: "To-do lists", section: "Other routes"),
+            HAPickerItem(id: "/home", primary: "Overview", section: "Dashboards"),
+            HAPickerItem(id: "/x", primary: "None"),
+        ]
+        let sections = HAPickerItem.sections(of: items)
+        #expect(sections.map(\.title) == ["Dashboards", "Other routes", nil])
+        #expect(sections.map { $0.items.map(\.id) } == [["/map", "/home"], ["/todo"], ["/x"]])
+        #expect(HAPickerItem.sections(of: []).isEmpty)
+        #expect(items[3] != HAPickerItem(id: "/x", primary: "None", section: "Dashboards"))
+    }
+
     @Test func inputTypesAreTheFrontendsWords() {
         #expect(HAInputType.allCases.map(\.rawValue) == ["text", "search", "tel", "url", "email", "password", "number"])
         #expect(HAInputType(rawValue: "datetime-local") == nil)

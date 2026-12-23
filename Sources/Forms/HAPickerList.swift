@@ -46,40 +46,52 @@ public struct HAPickerList: View {
                 Text(strings.noMatchingItems)
                     .haTextStyle(.secondary)
             }
-            ForEach(found) { item in
-                Button {
-                    onPick(item.id)
-                } label: {
-                    HStack(spacing: DesignSystem.Spaces.two) {
-                        if let icon = item.icon {
-                            MaterialDesignIconsImage(icon: icon, size: 24)
-                                .foregroundStyle(Color.haOnNeutralQuiet)
-                        }
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(item.primary)
-                                .haTextStyle(.primary)
-                            if let secondary = item.secondary, !secondary.isEmpty {
-                                Text(secondary)
-                                    .font(.subheadline)
-                                    .haTextStyle(.secondary)
-                            }
-                        }
-                        .lineLimit(2)
-                        Spacer(minLength: .zero)
-                        if selected.contains(item.id) {
-                            Image(systemSymbol: .checkmark)
-                                .foregroundStyle(Color.haPrimary)
-                        }
+            ForEach(HAPickerItem.sections(of: found), id: \.title) { section in
+                if let title = section.title {
+                    Section(title) {
+                        rows(section.items)
                     }
-                    .contentShape(Rectangle())
+                } else {
+                    rows(section.items)
                 }
-                .buttonStyle(.plain)
             }
         }
         .listStyle(.plain)
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: strings.search)
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)
+    }
+
+    private func rows(_ items: [HAPickerItem]) -> some View {
+        ForEach(items) { item in
+            Button {
+                onPick(item.id)
+            } label: {
+                HStack(spacing: DesignSystem.Spaces.two) {
+                    if let icon = item.icon {
+                        MaterialDesignIconsImage(icon: icon, size: 24)
+                            .foregroundStyle(Color.haOnNeutralQuiet)
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(item.primary)
+                            .haTextStyle(.primary)
+                        if let secondary = item.secondary, !secondary.isEmpty {
+                            Text(secondary)
+                                .font(.subheadline)
+                                .haTextStyle(.secondary)
+                        }
+                    }
+                    .lineLimit(2)
+                    Spacer(minLength: .zero)
+                    if selected.contains(item.id) {
+                        Image(systemSymbol: .checkmark)
+                            .foregroundStyle(Color.haPrimary)
+                    }
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
     }
 }
 

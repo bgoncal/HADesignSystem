@@ -11,19 +11,23 @@ public struct HAPickerItem: Identifiable, Equatable {
     public let icon: MaterialDesignIcons?
     /// More text the item is found by, besides what it shows: an entity's id, a device's model.
     public let searchTerms: [String]
+    /// The heading it is listed under, for a picker that keeps its items in sections.
+    public let section: String?
 
     public init(
         id: String,
         primary: String,
         secondary: String? = nil,
         icon: MaterialDesignIcons? = nil,
-        searchTerms: [String] = []
+        searchTerms: [String] = [],
+        section: String? = nil
     ) {
         self.id = id
         self.primary = primary
         self.secondary = secondary
         self.icon = icon
         self.searchTerms = searchTerms
+        self.section = section
     }
 
     /// Whether every word of a search is in what the item is called or found by, whatever their
@@ -52,8 +56,22 @@ public struct HAPickerItem: Identifiable, Equatable {
         return leading + found.filter { !leadingIds.contains($0.id) }
     }
 
+    /// The items by the heading they are under, the headings in the order their first item comes.
+    /// Those with none come together, under none.
+    public static func sections(of items: [HAPickerItem]) -> [(title: String?, items: [HAPickerItem])] {
+        var sections: [(title: String?, items: [HAPickerItem])] = []
+        for item in items {
+            if let index = sections.firstIndex(where: { $0.title == item.section }) {
+                sections[index].items.append(item)
+            } else {
+                sections.append((item.section, [item]))
+            }
+        }
+        return sections
+    }
+
     public static func == (lhs: HAPickerItem, rhs: HAPickerItem) -> Bool {
         lhs.id == rhs.id && lhs.primary == rhs.primary && lhs.secondary == rhs.secondary
-            && lhs.icon == rhs.icon && lhs.searchTerms == rhs.searchTerms
+            && lhs.icon == rhs.icon && lhs.searchTerms == rhs.searchTerms && lhs.section == rhs.section
     }
 }
