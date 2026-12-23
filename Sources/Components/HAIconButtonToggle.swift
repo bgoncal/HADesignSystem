@@ -82,7 +82,7 @@ public struct HAIconButtonToggle: View {
     /// Selected fills the circle with the text colour, so the glyph has to flip to the background
     /// colour to stay readable — the frontend's `--primary-background-color`.
     private var foreground: Color {
-        isSelected && !borderOnly ? Color(uiColor: .systemBackground) : textColors.primary
+        isSelected && !borderOnly ? textColors.onPrimary : textColors.primary
     }
 }
 

@@ -42,4 +42,20 @@ struct HATextRoleTests {
         #expect(HATextRole.primary.color(in: palette, isDark: false) == nil)
         #expect(HATextRole.secondary.color(in: palette, isDark: false) == Color(Self.violet))
     }
+
+    /// A light theme with white text has a dark page: a pressed toggle, filled with the text's
+    /// colour, needs the page's for its glyph, not the system's white.
+    @Test func whatIsDrawnOnTheTextColourTakesTheThemesPage() {
+        let colors = ["primary-text-color": Self.amber, "primary-background-color": Self.violet]
+        let own = Self.palette(own: ["primary-text-color"], colors: colors)
+        #expect(HATextColors(palette: own, isDark: false).onPrimary == Color(Self.violet))
+    }
+
+    @Test func whatIsDrawnOnTheSystemsTextColourStaysTheSystems() {
+        let system = Color(uiColor: .systemBackground)
+        let colors = ["primary-text-color": Self.amber, "primary-background-color": Self.violet]
+        #expect(HATextColors(palette: nil, isDark: false).onPrimary == system)
+        #expect(HATextColors(palette: Self.palette(own: [], colors: colors), isDark: false).onPrimary == system)
+        #expect(HATextColors(palette: Self.both, isDark: false).onPrimary == system)
+    }
 }
