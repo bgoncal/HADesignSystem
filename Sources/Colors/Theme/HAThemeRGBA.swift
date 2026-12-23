@@ -31,8 +31,10 @@ public struct HAThemeRGBA: Equatable, Hashable, Sendable {
         )
     }
 
+    #if !os(watchOS)
     /// How light it is, from 0 for black to 1 for white (WCAG's relative luminance).
     var luminance: Double {
         ColorContrast.relativeLuminance(red: red / 255, green: green / 255, blue: blue / 255)
     }
+    #endif
 }
