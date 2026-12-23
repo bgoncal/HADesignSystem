@@ -20,6 +20,16 @@ extension DesignSystemComponent {
                 },
                 .init("Disabled") { HATextArea(label: "Notes", text: .constant("Read only"), isDisabled: true) },
             ]
+        case .codeEditor:
+            [
+                .init("YAML") {
+                    HACodeEditor(
+                        label: "Configuration",
+                        text: .constant("title: Home\nviews:\n  - title: \"Living room\"\n    type: sections")
+                    )
+                    .frame(height: 120)
+                },
+            ]
         case .inputHelperText:
             [
                 .init("Description") { HAInputHelperText("The address you reach the device at.") },

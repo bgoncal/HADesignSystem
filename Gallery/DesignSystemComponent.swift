@@ -227,6 +227,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case moreInfoAlarmStatus
     case moreInfoCalendar
     case textArea
+    case codeEditor
     case inputHelperText
     case switchField
     case radioGroup
@@ -474,6 +475,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoAlarmStatus: HAMoreInfoAlarmStatus.frontendComponentName
         case .moreInfoCalendar: HAMoreInfoCalendar.frontendComponentName
         case .textArea: HATextArea.frontendComponentName
+        case .codeEditor: HACodeEditor.frontendComponentName
         case .inputHelperText: HAInputHelperText.frontendComponentName
         case .switchField: HASwitchField.frontendComponentName
         case .radioGroup: HARadioGroup<String>.frontendComponentName
@@ -716,6 +718,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoAlarmStatus: HAMoreInfoAlarmStatus.frontendComponentVersion
         case .moreInfoCalendar: HAMoreInfoCalendar.frontendComponentVersion
         case .textArea: HATextArea.frontendComponentVersion
+        case .codeEditor: HACodeEditor.frontendComponentVersion
         case .inputHelperText: HAInputHelperText.frontendComponentVersion
         case .switchField: HASwitchField.frontendComponentVersion
         case .radioGroup: HARadioGroup<String>.frontendComponentVersion
@@ -959,6 +962,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .moreInfoAlarmStatus: "Alarm Status"
         case .moreInfoCalendar: "Calendar"
         case .textArea: "Text Area"
+        case .codeEditor: "Code Editor"
         case .inputHelperText: "Input Helper Text"
         case .switchField: "Switch Field"
         case .radioGroup: "Radio Group"
@@ -1010,7 +1014,8 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
             .controls
         case .textField, .selectBox, .formField, .baseTimeInput, .timeInput, .durationInput,
              .dateInput, .qrScanner, .input, .select,
-             .textArea, .inputHelperText, .switchField, .radioGroup, .checkboxList, .numberInput, .dateTimeInput,
+             .textArea, .codeEditor, .inputHelperText, .switchField, .radioGroup, .checkboxList, .numberInput,
+             .dateTimeInput,
              .colorInput,
              .colorTemperatureInput, .pickerList, .pickerField, .multiPickerField, .targetPicker, .iconPicker,
              .formExpandable, .sortableRows, .imageCropper:
@@ -4231,7 +4236,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
              .moreInfoVacuumCleanAreas, .moreInfoSettingsButtons, .moreInfoSiren,
              .moreInfoAlarmStatus, .moreInfoCalendar:
             moreInfoVariants
-        case .textArea, .inputHelperText, .switchField, .radioGroup, .checkboxList, .numberInput,
+        case .textArea, .codeEditor, .inputHelperText, .switchField, .radioGroup, .checkboxList, .numberInput,
              .dateTimeInput, .colorInput, .colorTemperatureInput, .pickerList, .pickerField, .multiPickerField,
              .targetPicker, .iconPicker, .formExpandable, .sortableRows, .imageCropper:
             formVariants
