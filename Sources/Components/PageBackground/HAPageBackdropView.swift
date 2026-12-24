@@ -10,7 +10,9 @@ struct HAPageBackdropView: View {
     var body: some View {
         if let backdrop, !filter.isNone, backdrop.filter == filter {
             GeometryReader { proxy in
-                let surface = proxy.frame(in: .named(HAPageBackdrop.space))
+                let surface = proxy.frame(
+                    in: .named(backdrop.scrolls ? HAPageBackdrop.contentSpace : HAPageBackdrop.space)
+                )
                 Image(uiImage: backdrop.picture)
                     .resizable()
                     .frame(width: backdrop.frame.width, height: backdrop.frame.height)

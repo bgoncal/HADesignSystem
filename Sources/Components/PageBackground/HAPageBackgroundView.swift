@@ -4,8 +4,8 @@ import SwiftUI
 /// What is behind a page, from edge to edge: the SwiftUI counterpart of the frontend's
 /// `hui-view-background`. It takes no part in the page: it is not read out and takes no touches.
 ///
-/// It stays where it is while the page scrolls over it, the frontend's `fixed`. The frontend can
-/// also have the picture scroll away with the content; this does not.
+/// It stays where it is while the page scrolls over it, the frontend's `fixed`. For one that scrolls
+/// with the content there is `haPageBackground(_:)`, which knows where the content is.
 public struct HAPageBackgroundView: View {
     private let background: HAPageBackground
 
@@ -18,15 +18,20 @@ public struct HAPageBackgroundView: View {
             .overlay {
                 if !background.layers.isEmpty {
                     Canvas(opaque: false, rendersAsynchronously: false) { context, size in
-                        for layer in background.layers.reversed() {
-                            Self.draw(layer, in: context, size: size)
-                        }
+                        Self.draw(background.layers, in: context, size: size)
                     }
                     .opacity(background.opacity)
                 }
             }
             .allowsHitTesting(false)
             .accessibilityHidden(true)
+    }
+
+    /// Draws them over an area of this size, the one in front last.
+    static func draw(_ layers: [HAPageBackgroundLayer], in context: GraphicsContext, size: CGSize) {
+        for layer in layers.reversed() {
+            draw(layer, in: context, size: size)
+        }
     }
 
     private static func draw(_ layer: HAPageBackgroundLayer, in context: GraphicsContext, size: CGSize) {
