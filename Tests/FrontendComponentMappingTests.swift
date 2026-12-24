@@ -17,6 +17,8 @@ struct FrontendComponentMappingTests {
         .glassButton,
         .card,
         .floatingPanel,
+        // A page's own handle at the edge of the screen, over a web page without a bar.
+        .edgeHandle,
         .fullScreenLoader,
         .pill,
         // A capsule header over a card on the app's own onboarding pages; the frontend's group

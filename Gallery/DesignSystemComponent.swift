@@ -157,6 +157,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
     case statusLine
     case sectionPanel
     case addCardButton
+    case edgeHandle
     case cardEditFrame
     case sectionEditFrame
     case messageCard
@@ -405,6 +406,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .statusLine: nil
         case .sectionPanel: HASectionPanel<AnyView>.frontendComponentName
         case .addCardButton: HAAddCardButton.frontendComponentName
+        case .edgeHandle: nil
         case .cardEditFrame: HACardEditFrame<AnyView, AnyView>.frontendComponentName
         case .sectionEditFrame: HASectionEditFrame<AnyView, AnyView>.frontendComponentName
         case .messageCard: HAMessageCard.frontendComponentName
@@ -648,6 +650,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .statusLine: nil
         case .sectionPanel: HASectionPanel<AnyView>.frontendComponentVersion
         case .addCardButton: HAAddCardButton.frontendComponentVersion
+        case .edgeHandle: nil
         case .cardEditFrame: HACardEditFrame<AnyView, AnyView>.frontendComponentVersion
         case .sectionEditFrame: HASectionEditFrame<AnyView, AnyView>.frontendComponentVersion
         case .messageCard: HAMessageCard.frontendComponentVersion
@@ -892,6 +895,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
         case .statusLine: "Status Line"
         case .sectionPanel: "Section Panel"
         case .addCardButton: "Add Card Button"
+        case .edgeHandle: "Edge Handle"
         case .cardEditFrame: "Card Edit Frame"
         case .sectionEditFrame: "Section Edit Frame"
         case .messageCard: "Message Card"
@@ -1046,7 +1050,7 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
             .feedback
         case .assistChip, .filterChip, .inputChip, .buttonToggleGroup, .iconButton, .iconButtonToggle,
              .progressButton, .tabGroup, .iconButtonGroup, .addChipButton, .dateRangeNav, .filterPaneChip,
-             .addCardButton:
+             .addCardButton, .edgeHandle:
             .buttons
         case .metric, .label, .bigNumber, .treeIndicator, .badge, .segmentedBar, .marqueeText,
              .tileIcon, .tileBadge, .tileInfo, .historyChart, .historyTimeline, .statisticsChart,
@@ -3637,6 +3641,17 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                     HASectionPanel(fill: Color.haPrimary.opacity(0.2)) {
                         HATileCard(icon: .lightbulbIcon, primary: "Ceiling", secondary: "On")
                     }
+                },
+            ]
+        case .edgeHandle:
+            [
+                .init("With its title") {
+                    HAEdgeHandle("Use native editor", icon: Image(systemSymbol: .iphone), foldsAfter: nil) {}
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                },
+                .init("Folded") {
+                    HAEdgeHandle("Use native editor", icon: Image(systemSymbol: .iphone), showsTitle: false) {}
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 },
             ]
         case .addCardButton:
