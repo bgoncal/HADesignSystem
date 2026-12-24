@@ -14,6 +14,8 @@ public struct HAEntityToggle: View {
     private let turnOnLabel: String
     private let turnOffLabel: String
     private let onChange: (Bool) -> Void
+    /// The side the switch was just moved to, until the entity reports it.
+    @State private var optimistic = HAOptimisticState()
 
     private static let buttonSize: CGFloat = 40
     private static let iconSize: CGFloat = 24
@@ -52,11 +54,18 @@ public struct HAEntityToggle: View {
             .disabled(isDisabled)
         } else {
             // The switch's style draws its label beside it, and this one is only read out.
-            Toggle("", isOn: Binding(get: { isOn }, set: { onChange($0) }))
+            Toggle("", isOn: Binding(
+                get: { optimistic.shown(reported: isOn) },
+                set: {
+                    optimistic.choose($0)
+                    onChange($0)
+                }
+            ))
                 .labelsHidden()
                 .toggleStyle(.haEntitySwitch)
                 .disabled(isDisabled)
                 .accessibilityLabel(label)
+                .modifier(HAOptimisticStateModifier(state: $optimistic, reported: isOn))
         }
     }
 

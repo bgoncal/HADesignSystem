@@ -28,6 +28,8 @@ public struct HAControlSwitch: View {
     @State private var dragOffset: CGFloat?
     /// Where the block was when the finger came down.
     @State private var dragStart: CGFloat = .zero
+    /// The side it was just moved to, until `isOn` says the same.
+    @State private var optimistic = HAOptimisticState()
 
     /// A movement shorter than this is a tap, which toggles.
     private static let tapSlop: CGFloat = 4
@@ -64,6 +66,10 @@ public struct HAControlSwitch: View {
         self.iconSize = iconSize
     }
 
+    private var shownOn: Bool {
+        optimistic.shown(reported: isOn)
+    }
+
     /// Switching on moves the block to the far end; `reversed` swaps which end that is.
     private func isFarEnd(on: Bool) -> Bool {
         on != reversed
@@ -75,10 +81,10 @@ public struct HAControlSwitch: View {
             let length = max((vertical ? size.height : size.width) - padding * 2, .zero)
             // The block is half the track, as `.switch .button { width: 50% }` is — not a thumb.
             let travel = length / 2
-            let resting = isFarEnd(on: isOn) ? travel : .zero
+            let resting = isFarEnd(on: shownOn) ? travel : .zero
             let offset = dragOffset ?? resting
             // While dragged, the colours follow the side the block is on, as they will once let go.
-            let showsOn = dragOffset.map { isFarEnd(on: true) == ($0 > travel / 2) } ?? isOn
+            let showsOn = dragOffset.map { isFarEnd(on: true) == ($0 > travel / 2) } ?? shownOn
             let tint = showsOn ? onColor : offColor
             ZStack(alignment: .topLeading) {
                 RoundedRectangle(cornerRadius: radii(cornerRadius))
@@ -115,7 +121,7 @@ public struct HAControlSwitch: View {
                     .onEnded { gesture in
                         guard !isDisabled else { return }
                         guard dragOffset != nil else {
-                            set(!isOn)
+                            set(!shownOn)
                             return
                         }
                         let predicted = vertical
@@ -123,9 +129,16 @@ public struct HAControlSwitch: View {
                             : gesture.predictedEndTranslation.width
                         let end = min(max(dragStart + predicted, .zero), travel)
                         let on = isFarEnd(on: true) == (end > travel / 2)
-                        withAnimation(DesignSystem.Animation.easeInOutFaster) { dragOffset = nil }
-                        if on != isOn {
-                            set(on)
+                        let changes = on != shownOn
+                        withAnimation(DesignSystem.Animation.easeInOutFaster) {
+                            dragOffset = nil
+                            // Together with letting go, so the block never heads for the old side.
+                            if changes {
+                                optimistic.choose(on)
+                            }
+                        }
+                        if changes {
+                            commit(on)
                         }
                     }
             )
@@ -135,19 +148,25 @@ public struct HAControlSwitch: View {
             height: vertical ? nil : thickness
         )
         .opacity(isDisabled ? 0.5 : 1)
+        .modifier(HAOptimisticStateModifier(state: $optimistic, reported: isOn))
         .accessibilityElement()
         .accessibilityLabel(optional: label)
         // `.isToggle` is iOS 17; the package targets 16, and a button trait plus an on/off value
         // reads the same way to VoiceOver on both.
         .accessibilityAddTraits(.isButton)
-        .accessibilityValue(Text(isOn ? "1" : "0"))
+        .accessibilityValue(Text(shownOn ? "1" : "0"))
         .accessibilityAction {
             guard !isDisabled else { return }
-            set(!isOn)
+            set(!shownOn)
         }
     }
 
     private func set(_ on: Bool) {
+        withAnimation(DesignSystem.Animation.easeInOutFaster) { optimistic.choose(on) }
+        commit(on)
+    }
+
+    private func commit(_ on: Bool) {
         HADesignSystemEnvironment.current.playHaptic(.toggle)
         withAnimation(DesignSystem.Animation.easeInOutFaster) { isOn = on }
     }
