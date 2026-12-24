@@ -142,6 +142,7 @@ public struct HAMultiPickerField: View {
                 }
             }
         }
+        .haSoftTopEdge()
         .haSystemText()
     }
 

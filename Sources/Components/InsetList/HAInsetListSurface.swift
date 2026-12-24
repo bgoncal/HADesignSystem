@@ -1,7 +1,8 @@
 #if !os(watchOS)
 import SwiftUI
 
-/// What an inset list is drawn over, and the text on it. It changes nothing without a theme's colours.
+/// What an inset list is drawn over, and the text on it. Without a theme's colours it
+/// changes nothing but the edge under the top bar.
 struct HAInsetListSurface: ViewModifier {
     let colors: HAInsetListColors?
 
@@ -29,6 +30,7 @@ struct HAInsetListSurface: ViewModifier {
                 }
             }
             .haThemedNavigationTitle()
+            .haSoftTopEdge()
     }
 }
 #endif

@@ -2,10 +2,11 @@
 import SwiftUI
 
 /// The system's inset grouped list, in the theme's colours: its page colour behind it, its card
-/// colour under the sections and its text colours on both. Everything else about it is the system's.
+/// colour under the sections and its text colours on both. Its rows fade out softly under the top bar.
+/// Everything else about it is the system's.
 ///
 /// Without a theme, or with one that leaves pages, cards and text alone, it is `List` with the
-/// `insetGrouped` style and nothing more. A row that sets a background of its own keeps it.
+/// `insetGrouped` style and that soft edge. A row that sets a background of its own keeps it.
 public struct HAInsetList<SelectionValue: Hashable, Content: View>: View {
     @Environment(\.haThemePalette) private var palette
     @Environment(\.colorScheme) private var colorScheme

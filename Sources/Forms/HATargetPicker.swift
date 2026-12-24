@@ -149,6 +149,7 @@ public struct HATargetPicker: View {
                 }
             }
         }
+        .haSoftTopEdge()
         .haSystemText()
     }
 

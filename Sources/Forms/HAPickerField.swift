@@ -116,6 +116,7 @@ public struct HAPickerField: View {
                     }
                 }
             }
+            .haSoftTopEdge()
             .haSystemText()
         }
     }
