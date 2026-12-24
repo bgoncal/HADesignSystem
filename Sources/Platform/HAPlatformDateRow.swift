@@ -16,9 +16,22 @@ struct HAPlatformDateRow: View {
             HAPlatformFieldBox {
                 HStack(spacing: DesignSystem.Spaces.one) {
                     if let value {
-                        DatePicker(label ?? "", selection: picked(value), in: range, displayedComponents: components)
-                            .datePickerStyle(.compact)
-                            .labelsHidden(label == nil)
+                        if let label {
+                            // A date with its time leaves little of a phone's width: the label
+                            // then stands above them, not broken over lines.
+                            ViewThatFits(in: .horizontal) {
+                                picker(label, value)
+                                VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
+                                    Text(label)
+                                    picker(label, value)
+                                        .labelsHidden()
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                        } else {
+                            picker("", value)
+                                .labelsHidden()
+                        }
                         if canClear {
                             HAPlatformClearButton { self.value = nil }
                         }
@@ -40,6 +53,11 @@ struct HAPlatformDateRow: View {
         }
     }
 
+    private func picker(_ label: String, _ value: Date) -> some View {
+        DatePicker(label, selection: picked(value), in: range, displayedComponents: components)
+            .datePickerStyle(.compact)
+    }
+
     private func picked(_ value: Date) -> Binding<Date> {
         Binding(
             get: { Self.clamped(value, to: range) },
@@ -54,15 +72,6 @@ struct HAPlatformDateRow: View {
 }
 
 private extension View {
-    @ViewBuilder
-    func labelsHidden(_ isHidden: Bool) -> some View {
-        if isHidden {
-            labelsHidden()
-        } else {
-            self
-        }
-    }
-
     @ViewBuilder
     func accessibilityHint(optional hint: String?) -> some View {
         if let hint {

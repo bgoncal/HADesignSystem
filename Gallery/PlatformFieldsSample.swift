@@ -37,7 +37,17 @@ struct PlatformFieldsSample: View {
     let part: Part
     let isInForm: Bool
 
+    /// The system's time pickers follow the device's 24-hour setting unless the locale says how
+    /// hours are counted, and are not equally tall in both.
+    private static let locale = Locale(identifier: "en_US@hours=h12")
+
     var body: some View {
+        content
+            .environment(\.locale, Self.locale)
+    }
+
+    @ViewBuilder
+    private var content: some View {
         if isInForm {
             Form { fields }
                 .haComponentStyle(.platformRow)
