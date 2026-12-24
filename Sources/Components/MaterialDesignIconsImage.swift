@@ -41,13 +41,17 @@ public struct MaterialDesignIconsImage: View {
             .renderingMode(.template)
     }
 
-    private static func image(for icon: MaterialDesignIcons, size: CGFloat) -> UIImage {
+    /// The glyph's bitmap, itself a template and not only shown as one: a menu, a segmented control or
+    /// a bar is UIKit's, and takes the bitmap without SwiftUI's rendering mode. It would keep the
+    /// colour it was drawn with when the appearance changes.
+    static func image(for icon: MaterialDesignIcons, size: CGFloat) -> UIImage {
         let cacheKey = "\(icon.unicode)-\(size)" as NSString
         if let cached = renderedImageCache.object(forKey: cacheKey) {
             return cached
         }
         _ = fontRegistration
         let image = icon.image(ofSize: CGSize(width: size, height: size), color: .label)
+            .withRenderingMode(.alwaysTemplate)
         renderedImageCache.setObject(image, forKey: cacheKey)
         return image
     }
