@@ -56,6 +56,8 @@ public struct CloseButton: View {
             Button(role: .close) {
                 tapAction()
             }
+            // The system's mark is plain; a sheet or bar with a tint of its own would colour it.
+            .tint(.primary)
         } else {
             Button(action: {
                 tapAction()
