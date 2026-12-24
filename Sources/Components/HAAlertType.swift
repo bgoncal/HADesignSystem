@@ -1,5 +1,6 @@
 #if !os(watchOS)
 import HAIconicKit
+import SFSafeSymbols
 import SwiftUI
 
 /// The severity of an ``HAAlertView``, mirroring the frontend's `ha-alert` `alert-type`.
@@ -20,6 +21,16 @@ public enum HAAlertType: String, CaseIterable, Identifiable, Sendable {
         case .warning: .alertOutlineIcon
         case .error: .alertCircleOutlineIcon
         case .success: .checkboxMarkedCircleOutlineIcon
+        }
+    }
+
+    /// The symbol that says the same in the system's look.
+    var symbol: SFSymbol {
+        switch self {
+        case .info: .infoCircleFill
+        case .warning: .exclamationmarkTriangleFill
+        case .error: .xmarkOctagonFill
+        case .success: .checkmarkCircleFill
         }
     }
 

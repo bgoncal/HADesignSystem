@@ -1,3 +1,4 @@
+import Foundation
 @testable import HADesignSystemKit
 import Testing
 
@@ -85,5 +86,39 @@ struct HATimeComponentsTests {
         let result = HATimeComponents(hours: -1, minutes: -90).normalized()
         #expect(result.hours == 2)
         #expect(result.minutes == 30)
+    }
+
+    /// The system's picker works on moments; midnight and noon are the two hours a 12-hour clock
+    /// writes as 12.
+    @Test(arguments: [
+        (0, HATimeComponents(hours: 12, minutes: 5, period: .am)),
+        (1, HATimeComponents(hours: 1, minutes: 5, period: .am)),
+        (12, HATimeComponents(hours: 12, minutes: 5, period: .pm)),
+        (23, HATimeComponents(hours: 11, minutes: 5, period: .pm)),
+    ])
+    func twelveHourClockRoundTripsThroughAMoment(hour: Int, time: HATimeComponents) {
+        #expect(time.hourOfDay(on: .twelve) == hour)
+        let moment = time.date(on: day, calendar: calendar, format: .twelve)
+        #expect(calendar.dateComponents([.hour, .minute], from: moment) == DateComponents(hour: hour, minute: 5))
+        var picked = HATimeComponents()
+        picked.setTime(of: moment, calendar: calendar, format: .twelve)
+        #expect(picked == time)
+    }
+
+    @Test func pickingATimeKeepsWhatThePickerDoesNotShow() {
+        var time = HATimeComponents(days: 2, hours: 8, minutes: 5, seconds: 30, milliseconds: 250)
+        let moment = HATimeComponents(hours: 21, minutes: 45).date(on: day, calendar: calendar, format: .twentyFour)
+        time.setTime(of: moment, calendar: calendar, format: .twentyFour)
+        #expect(time == HATimeComponents(
+            days: 2, hours: 21, minutes: 45, seconds: 30, milliseconds: 250, period: .pm
+        ))
+    }
+
+    private let day = Date(timeIntervalSinceReferenceDate: .zero)
+
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        return calendar
     }
 }

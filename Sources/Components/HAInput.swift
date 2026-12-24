@@ -4,7 +4,12 @@ import SwiftUI
 /// A text field as the frontend's forms have it: a filled box with a line under it, and a label
 /// that sits in the box until there is something to read, then moves up over it. The SwiftUI
 /// counterpart of `ha-input` in its default, Material appearance.
+///
+/// In the system's look (``HAComponentStyle``) the label is the field's prompt until there is
+/// something to read, and small over it from then on; a number sits at the end of its label's line.
 public struct HAInput<Start: View, End: View>: View {
+    @Environment(\.haComponentStyle) private var style
+    @ScaledMetric private var platformHeight: CGFloat = 42
     @FocusState private var isFocused: Bool
     @State private var isRevealed = false
     @Binding private var text: String
@@ -62,7 +67,28 @@ public struct HAInput<Start: View, End: View>: View {
         isFocused || !text.isEmpty || prefix != nil || placeholder != nil
     }
 
+    private var markedLabel: String {
+        isRequired && !label.isEmpty ? "\(label)*" : label
+    }
+
     public var body: some View {
+        Group {
+            if style.isPlatform {
+                platformField
+            } else {
+                frontendField
+            }
+        }
+        .animation(.easeOut(duration: 0.15), value: isLabelRaised)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            isFocused = true
+        }
+        .disabled(isDisabled)
+        .opacity(isDisabled ? 0.5 : 1)
+    }
+
+    private var frontendField: some View {
         HAFormFieldBox(isFocused: isFocused) {
             HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
                 start
@@ -83,18 +109,7 @@ public struct HAInput<Start: View, End: View>: View {
                             Text(prefix)
                                 .haSecondaryText()
                         }
-                        Group {
-                            if type.isSecure, !isRevealed {
-                                SecureField(isLabelRaised ? (placeholder ?? "") : "", text: $text)
-                            } else {
-                                TextField(isLabelRaised ? (placeholder ?? "") : "", text: $text)
-                            }
-                        }
-                        .focused($isFocused)
-                        .keyboardType(type.keyboardType)
-                        .textContentType(type.textContentType)
-                        .textInputAutocapitalization(keepsCase ? .never : .sentences)
-                        .autocorrectionDisabled(keepsCase)
+                        editableText(prompt: isLabelRaised ? (placeholder ?? "") : "")
                         if let suffix {
                             Text(suffix)
                                 .haSecondaryText()
@@ -106,30 +121,89 @@ public struct HAInput<Start: View, End: View>: View {
                     .padding(.top, HAFormFieldMetrics.valueTop)
                 }
                 if type.isSecure {
-                    Button {
-                        isRevealed.toggle()
-                    } label: {
-                        MaterialDesignIconsImage(icon: isRevealed ? .eyeOffIcon : .eyeIcon, size: 24)
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(HAFormLabelStyle())
-                    .accessibilityLabel(
-                        isRevealed
-                            ? HADesignSystemEnvironment.current.strings.hidePassword
-                            : HADesignSystemEnvironment.current.strings.showPassword
-                    )
+                    revealButton
+                        .foregroundStyle(HAFormLabelStyle())
                 }
                 end
                     .foregroundStyle(HAFormLabelStyle())
             }
         }
-        .animation(.easeOut(duration: 0.15), value: isLabelRaised)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            isFocused = true
+    }
+
+    private var platformField: some View {
+        HAPlatformFieldBox {
+            HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
+                start
+                    .foregroundStyle(.secondary)
+                if type == .number, !label.isEmpty {
+                    Text(markedLabel)
+                        .foregroundStyle(.primary)
+                    platformValue(prompt: placeholder ?? "")
+                        .multilineTextAlignment(.trailing)
+                } else {
+                    VStack(alignment: .leading, spacing: 2) {
+                        if isLabelRaised, !label.isEmpty {
+                            HAPlatformLabel(text: markedLabel)
+                                .accessibilityHidden(true)
+                        }
+                        platformValue(prompt: isLabelRaised ? (placeholder ?? "") : markedLabel)
+                    }
+                    // As tall empty as with its label up, so that nothing moves when it is filled in.
+                    .frame(minHeight: label.isEmpty ? nil : platformHeight)
+                }
+                if type.isSecure {
+                    revealButton
+                        .foregroundStyle(.secondary)
+                }
+                end
+                    .foregroundStyle(.secondary)
+            }
         }
-        .disabled(isDisabled)
-        .opacity(isDisabled ? 0.5 : 1)
+    }
+
+    private func platformValue(prompt: String) -> some View {
+        HStack(spacing: .zero) {
+            if let prefix {
+                Text(prefix)
+                    .foregroundStyle(.secondary)
+            }
+            editableText(prompt: prompt)
+                .accessibilityLabel(label)
+            if let suffix {
+                Text(suffix)
+                    .foregroundStyle(.secondary)
+                    .padding(.leading, DesignSystem.Spaces.half)
+            }
+        }
+    }
+
+    private func editableText(prompt: String) -> some View {
+        Group {
+            if type.isSecure, !isRevealed {
+                SecureField(prompt, text: $text)
+            } else {
+                TextField(prompt, text: $text)
+            }
+        }
+        .focused($isFocused)
+        .keyboardType(type.keyboardType)
+        .textContentType(type.textContentType)
+        .textInputAutocapitalization(keepsCase ? .never : .sentences)
+        .autocorrectionDisabled(keepsCase)
+    }
+
+    private var revealButton: some View {
+        Button {
+            isRevealed.toggle()
+        } label: {
+            MaterialDesignIconsImage(icon: isRevealed ? .eyeOffIcon : .eyeIcon, size: 24)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(
+            isRevealed
+                ? HADesignSystemEnvironment.current.strings.hidePassword
+                : HADesignSystemEnvironment.current.strings.showPassword
+        )
     }
 }
 
@@ -184,6 +258,16 @@ public extension HAInput where Start == EmptyView {
             end: end
         )
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HAInput(label: "Name", text: .constant(""))
+        HAInput(label: "Name", text: .constant("Kitchen Lights"))
+        HAInput(label: "Entity ID", text: .constant("kitchen_lights"), prefix: "light.", isRequired: true)
+        HAInput(label: "Port", text: .constant("8123"), suffix: "port", type: .number)
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

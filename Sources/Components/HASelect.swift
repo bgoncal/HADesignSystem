@@ -6,6 +6,7 @@ import SwiftUI
 /// over the option chosen, and an arrow that opens the list. The SwiftUI counterpart of
 /// `ha-select`; the list itself is the system's menu.
 public struct HASelect<ID: Hashable>: View {
+    @Environment(\.haComponentStyle) private var style
     private let label: String
     private let options: [HASelectOption<ID>]
     private let icon: MaterialDesignIcons?
@@ -36,39 +37,64 @@ public struct HASelect<ID: Hashable>: View {
                 }
             }
         } label: {
-            HAFormFieldBox {
-                HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
-                    if let icon {
-                        MaterialDesignIconsImage(icon: icon, size: 24)
-                            .foregroundStyle(HAFormLabelStyle())
-                    }
-                    ZStack(alignment: .topLeading) {
-                        Text(label)
-                            .haFont(.system(
-                                size: selectedTitle == nil
-                                    ? HAFormFieldMetrics.valueFontSize
-                                    : HAFormFieldMetrics.labelFontSize
-                            ))
-                            .foregroundStyle(HAFormLabelStyle())
-                            .frame(maxHeight: .infinity, alignment: selectedTitle == nil ? .center : .top)
-                            .padding(.top, selectedTitle == nil ? .zero : HAFormFieldMetrics.labelTop)
-                        if let selectedTitle {
-                            Text(selectedTitle)
-                                .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
-                                .haTextStyle(.primary)
-                                .padding(.top, HAFormFieldMetrics.valueTop)
-                        }
-                    }
-                    .lineLimit(1)
-                    Spacer(minLength: .zero)
-                    MaterialDesignIconsImage(icon: .menuDownIcon, size: 24)
-                        .foregroundStyle(HAFormLabelStyle())
-                }
+            if style.isPlatform {
+                platformField
+            } else {
+                frontendField
             }
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
         .accessibilityValue(selectedTitle ?? "")
+    }
+
+    private var platformField: some View {
+        HAPlatformFieldBox {
+            HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
+                if let icon {
+                    MaterialDesignIconsImage(icon: icon, size: 24)
+                        .foregroundStyle(.secondary)
+                }
+                HAPlatformLabeledValue(label: label) { _ in
+                    Text(selectedTitle ?? "")
+                        .foregroundStyle(.secondary)
+                }
+                HAPlatformMenuIndicator()
+            }
+            .contentShape(Rectangle())
+        }
+    }
+
+    private var frontendField: some View {
+        HAFormFieldBox {
+            HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
+                if let icon {
+                    MaterialDesignIconsImage(icon: icon, size: 24)
+                        .foregroundStyle(HAFormLabelStyle())
+                }
+                ZStack(alignment: .topLeading) {
+                    Text(label)
+                        .haFont(.system(
+                            size: selectedTitle == nil
+                                ? HAFormFieldMetrics.valueFontSize
+                                : HAFormFieldMetrics.labelFontSize
+                        ))
+                        .foregroundStyle(HAFormLabelStyle())
+                        .frame(maxHeight: .infinity, alignment: selectedTitle == nil ? .center : .top)
+                        .padding(.top, selectedTitle == nil ? .zero : HAFormFieldMetrics.labelTop)
+                    if let selectedTitle {
+                        Text(selectedTitle)
+                            .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
+                            .haTextStyle(.primary)
+                            .padding(.top, HAFormFieldMetrics.valueTop)
+                    }
+                }
+                .lineLimit(1)
+                Spacer(minLength: .zero)
+                MaterialDesignIconsImage(icon: .menuDownIcon, size: 24)
+                    .foregroundStyle(HAFormLabelStyle())
+            }
+        }
     }
 }
 

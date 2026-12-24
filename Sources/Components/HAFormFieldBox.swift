@@ -6,6 +6,7 @@ import SwiftUI
 /// What `ha-input` and `ha-select` share in their Material appearance.
 public struct HAFormFieldBox<Content: View>: View {
     @Environment(\.haRadii) private var radii
+    @Environment(\.haComponentStyle) private var style
 
     private let isFocused: Bool
     private let content: Content
@@ -19,6 +20,14 @@ public struct HAFormFieldBox<Content: View>: View {
     public static var height: CGFloat { 56 }
 
     public var body: some View {
+        if style.isPlatform {
+            HAPlatformFieldBox { content }
+        } else {
+            frontendBox
+        }
+    }
+
+    private var frontendBox: some View {
         content
             .padding(.horizontal, DesignSystem.Spaces.two)
             .frame(maxWidth: .infinity, minHeight: Self.height, maxHeight: Self.height, alignment: .leading)

@@ -1,5 +1,6 @@
 #if !os(watchOS)
 import HAIconicKit
+import SFSafeSymbols
 import SwiftUI
 
 /// An inline alert: a tinted strip carrying an icon, an optional bold title, a message and an
@@ -7,8 +8,11 @@ import SwiftUI
 ///
 /// The four severities come from ``HAAlertType``, which supplies the icon and the colour. The strip
 /// is that colour at 12% — the frontend paints the same wash with an `::after` overlay.
+///
+/// In the system's look the icon is a symbol, and inside a `Form` the row is the strip.
 public struct HAAlertView<Content: View, Action: View>: View {
     @Environment(\.haRadii) private var radii
+    @Environment(\.haComponentStyle) private var style
 
     private let title: String?
     private let alertType: HAAlertType
@@ -54,8 +58,17 @@ public struct HAAlertView<Content: View, Action: View>: View {
 
     public var body: some View {
         HStack(alignment: .top, spacing: DesignSystem.Spaces.one) {
-            MaterialDesignIconsImage(icon: icon ?? alertType.icon, size: 24)
-                .foregroundStyle(alertType.color)
+            Group {
+                if style.isPlatform, icon == nil {
+                    Image(systemSymbol: alertType.symbol)
+                        .font(.body)
+                        .imageScale(.large)
+                } else {
+                    MaterialDesignIconsImage(icon: icon ?? alertType.icon, size: 24)
+                }
+            }
+            .foregroundStyle(alertType.color)
+            .accessibilityHidden(true)
             messageAndActionLayout {
                 VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
                     if let title {
@@ -84,8 +97,8 @@ public struct HAAlertView<Content: View, Action: View>: View {
                 }
             }
         }
-        .padding(DesignSystem.Spaces.two)
-        .background(alertType.color.opacity(0.12))
+        .padding(style == .platformRow ? .zero : DesignSystem.Spaces.two)
+        .background(style == .platformRow ? .clear : alertType.color.opacity(0.12))
         .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.one)))
         .accessibilityElement(children: .contain)
     }

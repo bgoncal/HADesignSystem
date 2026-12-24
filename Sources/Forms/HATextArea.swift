@@ -4,8 +4,11 @@ import SwiftUI
 /// Text over several lines, in the box the frontend's forms give a field: the label over it once
 /// there is something to read, the box growing with what is written. The SwiftUI counterpart of
 /// `ha-textarea`, which the frontend's text selector draws when it is `multiline`.
+///
+/// In the system's look (``HAComponentStyle``) it is a field of the system that grows, under its label.
 public struct HATextArea: View {
     @Environment(\.haRadii) private var radii
+    @Environment(\.haComponentStyle) private var style
 
     @FocusState private var isFocused: Bool
     @Binding private var text: String
@@ -40,6 +43,32 @@ public struct HATextArea: View {
     }
 
     public var body: some View {
+        Group {
+            if style.isPlatform {
+                platformField
+            } else {
+                frontendField
+            }
+        }
+        .disabled(isDisabled)
+        .opacity(isDisabled ? 0.5 : 1)
+    }
+
+    private var platformField: some View {
+        HAPlatformFieldBox {
+            VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
+                HAPlatformLabel(text: isRequired ? "\(label)*" : label)
+                TextField(placeholder ?? "", text: $text, axis: .vertical)
+                    .lineLimit(3...)
+                    .focused($isFocused)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .accessibilityLabel(label)
+            }
+        }
+    }
+
+    private var frontendField: some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             Text(isRequired ? "\(label)*" : label)
                 .haFont(.system(
@@ -81,9 +110,14 @@ public struct HATextArea: View {
         .onTapGesture {
             isFocused = true
         }
-        .disabled(isDisabled)
-        .opacity(isDisabled ? 0.5 : 1)
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HATextArea(label: "Description", text: .constant("The front door was left open."))
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

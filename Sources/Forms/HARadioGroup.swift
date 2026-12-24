@@ -4,7 +4,10 @@ import SwiftUI
 /// One choice among a few, each with its radio button ahead of what it is called, all in sight. The
 /// SwiftUI counterpart of the frontend's `ha-radio-group` with its `ha-radio-option`s, which a
 /// select selector draws in its `list` mode.
+///
+/// In the system's look (``HAComponentStyle``) each choice is a row, the one made with a check mark.
 public struct HARadioGroup<ID: Hashable>: View {
+    @Environment(\.haComponentStyle) private var style
     @Binding private var selection: ID?
     private let label: String?
     private let options: [HAChoiceOption<ID>]
@@ -18,6 +21,28 @@ public struct HARadioGroup<ID: Hashable>: View {
     }
 
     public var body: some View {
+        if style.isPlatform {
+            platformField
+        } else {
+            frontendField
+        }
+    }
+
+    private var platformField: some View {
+        HAPlatformRows(label: label) {
+            ForEach(options) { option in
+                HAPlatformChoiceRow(
+                    title: option.label,
+                    isSelected: selection == option.id,
+                    isDisabled: isDisabled || option.isDisabled
+                ) {
+                    selection = option.id
+                }
+            }
+        }
+    }
+
+    private var frontendField: some View {
         VStack(alignment: .leading, spacing: .zero) {
             if let label {
                 Text(label)
@@ -55,6 +80,17 @@ public struct HARadioGroup<ID: Hashable>: View {
             }
         }
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HARadioGroup(
+            label: "Mode",
+            options: [HAChoiceOption(id: "auto", label: "Automatic"), HAChoiceOption(id: "manual", label: "Manual")],
+            selection: .constant("auto")
+        )
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

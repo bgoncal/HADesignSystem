@@ -7,11 +7,12 @@ import SwiftUI
 /// Unlike ``HATimeInput`` the hours box has no ceiling: a duration of 40 hours is a sensible
 /// answer where a time of day is not. Overflow in any box carries into the next through
 /// ``HATimeComponents/normalized(enableDay:enableSecond:negative:)``, so typing 90 into minutes
-/// settles as 1 hour 30 minutes.
+/// settles as 1 hour 30 minutes. It takes the system's look (``HAComponentStyle``) from those boxes.
 public struct HADurationInput: View {
     private static let plusID = "+"
     private static let minusID = "-"
 
+    @Environment(\.haComponentStyle) private var style
     @Binding private var value: HATimeComponents
     @Binding private var isNegative: Bool
     private let label: String?
@@ -76,7 +77,7 @@ public struct HADurationInput: View {
     }
 
     public var body: some View {
-        HStack(alignment: .bottom, spacing: DesignSystem.Spaces.two) {
+        HStack(alignment: style.isPlatform ? .center : .bottom, spacing: DesignSystem.Spaces.two) {
             if allowNegative {
                 HAButtonToggleGroup(
                     buttons: [
@@ -103,6 +104,18 @@ public struct HADurationInput: View {
             )
         }
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HADurationInput(
+            value: .constant(HATimeComponents(minutes: 30)),
+            isNegative: .constant(true),
+            label: "Offset",
+            allowNegative: true
+        )
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

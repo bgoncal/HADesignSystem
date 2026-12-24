@@ -5,6 +5,7 @@ import SwiftUI
 /// entered. The SwiftUI counterpart of the frontend's `ha-input-helper-text`, and of a field's
 /// `hint` and validation message.
 public struct HAInputHelperText: View {
+    @Environment(\.haComponentStyle) private var style
     private let text: String
     private let isError: Bool
 
@@ -15,12 +16,21 @@ public struct HAInputHelperText: View {
     }
 
     public var body: some View {
-        Text(text)
-            .haFont(.system(size: 12))
-            .haTextStyle(.secondary, unless: isError ? Color.haErrorColor : nil)
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, DesignSystem.Spaces.two)
+        Group {
+            if style.isPlatform {
+                Text(text)
+                    .font(.footnote)
+                    .foregroundStyle(isError ? AnyShapeStyle(Color.haErrorColor) : AnyShapeStyle(.secondary))
+            } else {
+                Text(text)
+                    .haFont(.system(size: 12))
+                    .haTextStyle(.secondary, unless: isError ? Color.haErrorColor : nil)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // A row of a form has its own margins, and what it helps with is right over it.
+        .padding(.horizontal, style == .platformRow ? .zero : DesignSystem.Spaces.two)
     }
 }
 

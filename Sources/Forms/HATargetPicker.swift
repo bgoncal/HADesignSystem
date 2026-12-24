@@ -7,7 +7,10 @@ import SwiftUI
 ///
 /// It draws what it is handed: the things of each kind there are to pick, and what each kind is
 /// called.
+///
+/// In the system's look (``HAComponentStyle``) each thing picked is a row, and the last one adds.
 public struct HATargetPicker: View {
+    @Environment(\.haComponentStyle) private var style
     @State private var picking: HATargetKind?
     private let label: String?
     private let value: [HATargetKind: [String]]
@@ -49,8 +52,42 @@ public struct HATargetPicker: View {
     }
 
     public var body: some View {
+        if style.isPlatform {
+            platformField
+        } else {
+            frontendField
+                .sheet(item: presented) { list(of: $0.kind) }
+        }
+    }
+
+    private var platformField: some View {
+        HAPlatformRows(label: label, helper: helper) {
+            ForEach(HATargetKind.allCases, id: \.self) { kind in
+                ForEach(value[kind] ?? [], id: \.self) { id in
+                    let item = items[kind]?.first { $0.id == id }
+                    HAPlatformPickedRow(
+                        title: item?.primary ?? id,
+                        detail: item?.secondary,
+                        icon: item?.icon ?? kind.icon,
+                        onRemove: isDisabled ? nil : { onChange(removing(id, of: kind)) }
+                    )
+                }
+            }
+            Menu {
+                kindButtons
+            } label: {
+                HAPlatformAddLabel(title: HADesignSystemEnvironment.current.strings.add)
+            }
+            .disabled(isDisabled)
+            // On the one row there always is: a form would give each of several rows its own.
+            .sheet(item: presented) { list(of: $0.kind) }
+        }
+        .opacity(isDisabled ? 0.5 : 1)
+    }
+
+    private var frontendField: some View {
         let strings = HADesignSystemEnvironment.current.strings
-        VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
+        return VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
             if let label {
                 Text(label)
                     .haFont(.system(size: 14))
@@ -66,13 +103,7 @@ public struct HATargetPicker: View {
                     }
                 }
                 Menu {
-                    ForEach(HATargetKind.allCases.filter { items[$0]?.isEmpty == false }, id: \.self) { kind in
-                        Button {
-                            picking = kind
-                        } label: {
-                            Text(kindTitle(kind))
-                        }
-                    }
+                    kindButtons
                 } label: {
                     HAAddChipButton(strings.add, icon: .plusIcon) {}
                         .allowsHitTesting(false)
@@ -83,27 +114,42 @@ public struct HATargetPicker: View {
                 HAInputHelperText(helper)
             }
         }
-        .sheet(item: Binding(get: { picking.map(PickingKind.init) }, set: { picking = $0?.kind })) { picking in
-            NavigationStack {
-                HAPickerList(
-                    items: (items[picking.kind] ?? []).filter { !(value[picking.kind] ?? []).contains($0.id) },
-                    onPick: { id in
-                        var changed = value
-                        changed[picking.kind, default: []].append(id)
-                        onChange(changed)
-                        self.picking = nil
-                    }
-                )
-                .navigationTitle(kindTitle(picking.kind))
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        CloseButton()
-                    }
+    }
+
+    private var kindButtons: some View {
+        ForEach(HATargetKind.allCases.filter { items[$0]?.isEmpty == false }, id: \.self) { kind in
+            Button {
+                picking = kind
+            } label: {
+                Text(kindTitle(kind))
+            }
+        }
+    }
+
+    private var presented: Binding<PickingKind?> {
+        Binding(get: { picking.map(PickingKind.init) }, set: { picking = $0?.kind })
+    }
+
+    private func list(of kind: HATargetKind) -> some View {
+        NavigationStack {
+            HAPickerList(
+                items: (items[kind] ?? []).filter { !(value[kind] ?? []).contains($0.id) },
+                onPick: { id in
+                    var changed = value
+                    changed[kind, default: []].append(id)
+                    onChange(changed)
+                    picking = nil
+                }
+            )
+            .navigationTitle(kindTitle(kind))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    CloseButton()
                 }
             }
-            .haSystemText()
         }
+        .haSystemText()
     }
 
     /// The kind being picked, as the sheet that picks it is presented by.
@@ -111,6 +157,19 @@ public struct HATargetPicker: View {
         let kind: HATargetKind
         var id: String { kind.rawValue }
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HATargetPicker(
+            label: "Targets",
+            value: [.area: ["kitchen"]],
+            items: [.area: [HAPickerItem(id: "kitchen", primary: "Kitchen", icon: .stoveIcon)]],
+            kindTitle: { $0.rawValue.capitalized },
+            onChange: { _ in }
+        )
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

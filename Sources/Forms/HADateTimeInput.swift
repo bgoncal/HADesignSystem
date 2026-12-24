@@ -4,7 +4,10 @@ import SwiftUI
 /// A moment, as a date and a time of day: the date's field with the time's boxes beside it. The
 /// SwiftUI counterpart of the frontend's `ha-selector-datetime`, an `ha-date-input` and an
 /// `ha-time-input` side by side.
+///
+/// In the system's look (``HAComponentStyle``) it is the system's compact picker of both.
 public struct HADateTimeInput: View {
+    @Environment(\.haComponentStyle) private var style
     @Environment(\.calendar) private var calendar
     @Binding private var value: Date?
     private let label: String?
@@ -63,6 +66,24 @@ public struct HADateTimeInput: View {
     }
 
     public var body: some View {
+        if style.isPlatform {
+            platformField
+        } else {
+            frontendField
+        }
+    }
+
+    private var platformField: some View {
+        HAPlatformDateRow(
+            value: $value,
+            label: label.map { isRequired ? "\($0) *" : $0 },
+            helper: helper,
+            components: [.date, .hourAndMinute]
+        )
+        .disabled(isDisabled)
+    }
+
+    private var frontendField: some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .bottom, spacing: DesignSystem.Spaces.one) {
@@ -92,6 +113,13 @@ public struct HADateTimeInput: View {
             }
         }
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HADateTimeInput(value: .constant(Date(timeIntervalSince1970: 1_767_000_000)), label: "Start")
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

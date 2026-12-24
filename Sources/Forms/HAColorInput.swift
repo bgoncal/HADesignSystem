@@ -4,7 +4,10 @@ import SwiftUI
 /// A colour of a form, as red, green and blue: a swatch of it in the field's box, which opens the
 /// system's colour picker. The SwiftUI counterpart of the frontend's `ha-selector-color_rgb`, whose
 /// colour input opens the browser's own picker.
+///
+/// In the system's look (``HAComponentStyle``) it is the system's colour picker with its label.
 public struct HAColorInput: View {
+    @Environment(\.haComponentStyle) private var style
     @Binding private var value: [Int]?
     private let label: String
     private let helper: String?
@@ -48,6 +51,35 @@ public struct HAColorInput: View {
     }
 
     public var body: some View {
+        if style.isPlatform {
+            platformField
+        } else {
+            frontendField
+        }
+    }
+
+    private var platformField: some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
+            HAPlatformFieldBox {
+                ColorPicker(selection: color, supportsOpacity: false) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(label)
+                        if let value {
+                            Text(Self.hex(of: value))
+                                .font(.footnote.monospaced())
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            if let helper {
+                HAInputHelperText(helper)
+            }
+        }
+        .disabled(isDisabled)
+    }
+
+    private var frontendField: some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             HAFormFieldBox {
                 HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
@@ -71,6 +103,13 @@ public struct HAColorInput: View {
             }
         }
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HAColorInput(label: "Color", value: .constant([255, 160, 0]))
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

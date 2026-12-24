@@ -7,7 +7,10 @@ import SwiftUI
 ///
 /// Used where a plain picker would hide the differences between the choices — onboarding steps and
 /// setup flows, where each option needs a sentence explaining it.
+///
+/// In the system's look (``HAComponentStyle``) each card is a row, the one chosen with a check mark.
 public struct HASelectBox: View {
+    @Environment(\.haComponentStyle) private var style
     @Environment(\.haRadii) private var radii
 
     private let options: [HASelectBoxOption]
@@ -30,6 +33,30 @@ public struct HASelectBox: View {
     }
 
     public var body: some View {
+        if style.isPlatform {
+            platformField
+        } else {
+            frontendField
+        }
+    }
+
+    private var platformField: some View {
+        HAPlatformRows {
+            ForEach(options) { option in
+                HAPlatformChoiceRow(
+                    title: option.label,
+                    detail: option.description,
+                    image: option.image,
+                    isSelected: selection == option.id,
+                    isDisabled: isDisabled || option.isDisabled
+                ) {
+                    selection = option.id
+                }
+            }
+        }
+    }
+
+    private var frontendField: some View {
         LazyVGrid(
             columns: Array(
                 repeating: GridItem(.flexible(), spacing: DesignSystem.Spaces.one),
@@ -86,6 +113,19 @@ public struct HASelectBox: View {
         .disabled(isDisabled)
         .opacity(isDisabled ? 0.5 : 1)
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HASelectBox(
+            options: [
+                .init(id: "cloud", label: "Home Assistant Link", description: "The easiest way to connect."),
+                .init(id: "manual", label: "Manual"),
+            ],
+            selection: .constant("cloud")
+        )
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

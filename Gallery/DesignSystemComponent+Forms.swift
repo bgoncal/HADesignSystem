@@ -296,12 +296,19 @@ extension DesignSystemComponent {
                     }
                 },
             ]
+        case .platformFields:
+            PlatformFieldsSample.Part.allCases.flatMap { part in
+                [
+                    .init("\(part.title), on their own") { PlatformFieldsSample(part: part, isInForm: false) },
+                    .init("\(part.title), in a form") { PlatformFieldsSample(part: part, isInForm: true) },
+                ]
+            }
         default:
             []
         }
     }
 
-    private static let sampleChoices = [
+    static let sampleChoices = [
         HAChoiceOption(id: "auto", label: "Automatic"),
         HAChoiceOption(id: "manual", label: "Manual"),
         HAChoiceOption(id: "off", label: "Off"),
@@ -314,13 +321,13 @@ extension DesignSystemComponent {
         HAPickerItem(id: "/todo", primary: "To-do lists", secondary: "/todo", section: "Other routes"),
     ]
 
-    private static let samplePickerItems = [
+    static let samplePickerItems = [
         HAPickerItem(id: "light.kitchen", primary: "Kitchen", secondary: "Ceiling light", icon: .lightbulbIcon),
         HAPickerItem(id: "light.desk", primary: "Desk lamp", secondary: "Office", icon: .deskLampIcon),
         HAPickerItem(id: "switch.fan", primary: "Fan", secondary: "Bedroom", icon: .fanIcon),
     ]
 
     /// 21 December 2026, 18:30 UTC: the snapshots' time zone.
-    private static let sampleMoment = Date(timeIntervalSince1970: 1_797_877_800)
+    static let sampleMoment = Date(timeIntervalSince1970: 1_797_877_800)
 }
 #endif

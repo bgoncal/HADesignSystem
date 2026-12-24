@@ -6,8 +6,12 @@ import SwiftUI
 ///
 /// The slider needs both ends: without them the number is typed, whatever the mode asks, as the
 /// frontend does.
+///
+/// In the system's look (``HAComponentStyle``) the number is typed on the label's line, over the slider.
 public struct HANumberInput: View {
+    @Environment(\.haComponentStyle) private var style
     @Binding private var value: Double?
+    @ScaledMetric private var typedWidth: CGFloat = 72
     @State private var text: String
     private let label: String
     private let helper: String?
@@ -105,25 +109,32 @@ public struct HANumberInput: View {
                     type: .number,
                     isDisabled: isDisabled
                 )
+            } else if let minimum, let maximum, style.isPlatform {
+                HAPlatformFieldBox {
+                    VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
+                        HStack(spacing: DesignSystem.Spaces.half) {
+                            Text(isRequired ? "\(label)*" : label)
+                            Spacer(minLength: DesignSystem.Spaces.one)
+                            TextField(placeholder.map(Self.text(of:)) ?? "", text: textBinding)
+                                .keyboardType(HAInputType.number.keyboardType)
+                                .multilineTextAlignment(.trailing)
+                                .frame(width: typedWidth)
+                                .disabled(isDisabled)
+                                .accessibilityLabel(label)
+                            if let unit {
+                                Text(unit)
+                            }
+                        }
+                        .foregroundStyle(isDisabled ? .secondary : .primary)
+                        slider(minimum: minimum, maximum: maximum)
+                    }
+                }
             } else if let minimum, let maximum {
                 Text(isRequired ? "\(label)*" : label)
                     .haFont(.system(size: 14))
                     .haTextStyle(.primary)
                 HStack(spacing: DesignSystem.Spaces.two) {
-                    HASlider(
-                        value: value ?? placeholder ?? minimum,
-                        scale: HASliderScale(
-                            min: minimum,
-                            max: maximum,
-                            step: Self.sliderStep(minimum: minimum, maximum: maximum, step: step)
-                        ),
-                        isDisabled: isDisabled,
-                        label: label,
-                        onChange: { newValue in
-                            value = newValue
-                            text = Self.text(of: newValue)
-                        }
-                    )
+                    slider(minimum: minimum, maximum: maximum)
                     HAInput(label: "", text: textBinding, suffix: unit, type: .number, isDisabled: isDisabled)
                         .frame(width: unit == nil ? 80 : 110)
                 }
@@ -141,6 +152,31 @@ public struct HANumberInput: View {
             }
         }
     }
+
+    private func slider(minimum: Double, maximum: Double) -> some View {
+        HASlider(
+            value: value ?? placeholder ?? minimum,
+            scale: HASliderScale(
+                min: minimum,
+                max: maximum,
+                step: Self.sliderStep(minimum: minimum, maximum: maximum, step: step)
+            ),
+            isDisabled: isDisabled,
+            label: label,
+            onChange: { newValue in
+                value = newValue
+                text = Self.text(of: newValue)
+            }
+        )
+    }
+}
+
+#Preview("Platform") {
+    Form {
+        HANumberInput(label: "Port", value: .constant(8123), mode: .box)
+        HANumberInput(label: "Brightness", value: .constant(40), minimum: 0, maximum: 100, unit: "%")
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

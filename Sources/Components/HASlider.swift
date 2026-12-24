@@ -8,7 +8,10 @@ import SwiftUI
 /// The value belongs to the caller. While the thumb is dragged the slider shows where the finger
 /// is and says so through `onInput`; it reports the value to keep through `onChange` once, on
 /// release, as the frontend's `change` event does.
+///
+/// In the system's look (``HAComponentStyle``) it is the system's slider, reporting the same way.
 public struct HASlider: View {
+    @Environment(\.haComponentStyle) private var style
     private let value: Double
     private let scale: HASliderScale
     private let isDisabled: Bool
@@ -59,6 +62,51 @@ public struct HASlider: View {
     }
 
     public var body: some View {
+        Group {
+            if style.isPlatform {
+                platformSlider
+            } else {
+                frontendSlider
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(Text(label))
+        .accessibilityValue(Text(shown.formatted()))
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: onChange(scale.bounded(value + scale.step))
+            case .decrement: onChange(scale.bounded(value - scale.step))
+            @unknown default: break
+            }
+        }
+    }
+
+    /// Without the system's own steps, which draws a mark for each: the values it passes are
+    /// rounded to them here.
+    private var platformSlider: some View {
+        Slider(
+            value: Binding(get: { shown }, set: { drag(to: scale.stepped($0)) }),
+            in: scale.min ... Swift.max(scale.max, scale.min + scale.step)
+        ) { isEditing in
+            if !isEditing, let released = dragged {
+                dragged = nil
+                onChange(released)
+            }
+        }
+        .tint(.haPrimary)
+        .disabled(isDisabled)
+    }
+
+    private func drag(to new: Double) {
+        guard new != dragged else { return }
+        if let haptic = HASliderHaptics.haptic(from: dragged ?? value, to: new, scale: scale) {
+            HADesignSystemEnvironment.current.playHaptic(haptic)
+        }
+        dragged = new
+        onInput?(new)
+    }
+
+    private var frontendSlider: some View {
         GeometryReader { proxy in
             ZStack(alignment: .leading) {
                 Capsule()
@@ -80,14 +128,7 @@ public struct HASlider: View {
             .gesture(
                 DragGesture(minimumDistance: 0)
                     .onChanged { drag in
-                        let new = value(at: drag.location.x, width: proxy.size.width)
-                        if new != dragged {
-                            if let haptic = HASliderHaptics.haptic(from: dragged ?? value, to: new, scale: scale) {
-                                HADesignSystemEnvironment.current.playHaptic(haptic)
-                            }
-                            dragged = new
-                            onInput?(new)
-                        }
+                        self.drag(to: value(at: drag.location.x, width: proxy.size.width))
                     }
                     .onEnded { drag in
                         dragged = nil
@@ -100,17 +141,14 @@ public struct HASlider: View {
         // In its layout the slider is as tall as its track, as in the frontend, which takes the
         // touch target's height back with negative margins: the thumb overhangs.
         .padding(.vertical, -(Self.touchHeight - Self.trackHeight) / 2)
-        .accessibilityElement()
-        .accessibilityLabel(Text(label))
-        .accessibilityValue(Text(shown.formatted()))
-        .accessibilityAdjustableAction { direction in
-            switch direction {
-            case .increment: onChange(scale.bounded(value + scale.step))
-            case .decrement: onChange(scale.bounded(value - scale.step))
-            @unknown default: break
-            }
-        }
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HASlider(value: 40, label: "Volume") { _ in }
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

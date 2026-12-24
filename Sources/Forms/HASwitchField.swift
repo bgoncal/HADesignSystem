@@ -4,7 +4,10 @@ import SwiftUI
 /// A yes or no question of a form: what it asks on the start side, what it is for under it, and the
 /// switch at the end. The SwiftUI counterpart of the frontend's `ha-selector-boolean`, an
 /// `ha-switch` with its label turned to the start.
+///
+/// In the system's look (``HAComponentStyle``) it is the system's switch and its label.
 public struct HASwitchField: View {
+    @Environment(\.haComponentStyle) private var style
     @Binding private var isOn: Bool
     private let label: String
     private let helper: String?
@@ -18,6 +21,34 @@ public struct HASwitchField: View {
     }
 
     public var body: some View {
+        Group {
+            if style.isPlatform {
+                platformField
+            } else {
+                frontendField
+            }
+        }
+        .disabled(isDisabled)
+    }
+
+    private var platformField: some View {
+        HAPlatformFieldBox {
+            Toggle(isOn: $isOn) {
+                VStack(alignment: .leading, spacing: DesignSystem.Spaces.micro) {
+                    Text(label)
+                    if let helper {
+                        Text(helper)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            .toggleStyle(.switch)
+        }
+    }
+
+    private var frontendField: some View {
         Toggle(isOn: $isOn) {
             VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
                 Text(label)
@@ -35,8 +66,14 @@ public struct HASwitchField: View {
         }
         .toggleStyle(.haSwitch)
         .frame(minHeight: 56)
-        .disabled(isDisabled)
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HASwitchField(label: "Use SSL", helper: "For a device that asks for it.", isOn: .constant(true))
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

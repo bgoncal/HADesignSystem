@@ -6,7 +6,12 @@ import SwiftUI
 ///
 /// Thin by design: it picks the clock and bounds, and ``HABaseTimeInput`` draws the boxes — the
 /// same split the frontend makes.
+///
+/// In the system's look (``HAComponentStyle``) it is the system's compact picker, which has no seconds: a
+/// time with those keeps its boxes.
 public struct HATimeInput: View {
+    @Environment(\.haComponentStyle) private var style
+    @Environment(\.calendar) private var calendar
     @Environment(\.locale) private var locale
 
     @Binding private var value: HATimeComponents
@@ -55,6 +60,51 @@ public struct HATimeInput: View {
     }
 
     public var body: some View {
+        if style.isPlatform {
+            platformField
+        } else {
+            frontendField
+        }
+    }
+
+    @ViewBuilder
+    private var platformField: some View {
+        if enableSecond {
+            frontendField
+        } else {
+            VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
+                HAPlatformFieldBox {
+                    HStack(spacing: DesignSystem.Spaces.one) {
+                        if let label {
+                            Text(required ? "\(label) *" : label)
+                            Spacer(minLength: .zero)
+                        }
+                        DatePicker(label ?? "", selection: moment, displayedComponents: .hourAndMinute)
+                            .datePickerStyle(.compact)
+                            .labelsHidden()
+                        if clearable, !required, !disabled {
+                            HAPlatformClearButton { onClear?() }
+                        }
+                    }
+                }
+                if let helper {
+                    HAInputHelperText(helper)
+                }
+            }
+            .disabled(disabled)
+        }
+    }
+
+    /// The time on a day that has every hour, which today may not where clocks change.
+    private var moment: Binding<Date> {
+        let day = Date(timeIntervalSinceReferenceDate: .zero)
+        return Binding(
+            get: { value.date(on: day, calendar: calendar, format: resolvedFormat) },
+            set: { value.setTime(of: $0, calendar: calendar, format: resolvedFormat) }
+        )
+    }
+
+    private var frontendField: some View {
         HABaseTimeInput(
             value: $value,
             label: label,
@@ -67,6 +117,18 @@ public struct HATimeInput: View {
             onClear: onClear
         )
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HATimeInput(value: .constant(HATimeComponents(hours: 8, minutes: 5)), label: "Wake up", clearable: true)
+        HATimeInput(
+            value: .constant(HATimeComponents(hours: 22, minutes: 45, seconds: 30)),
+            label: "With seconds",
+            enableSecond: true
+        )
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

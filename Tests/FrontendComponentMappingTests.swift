@@ -19,6 +19,8 @@ struct FrontendComponentMappingTests {
         .floatingPanel,
         // A page's own handle at the edge of the screen, over a web page without a bar.
         .edgeHandle,
+        // The fields' other look, the system's: each field is mapped on its own.
+        .platformFields,
         .fullScreenLoader,
         .pill,
         // A capsule header over a card on the app's own onboarding pages; the frontend's group

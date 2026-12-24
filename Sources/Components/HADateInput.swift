@@ -6,7 +6,10 @@ import SwiftUI
 ///
 /// The field itself is never typed into — the frontend's is read-only too, and opens a dialog. The
 /// sheet is a plain graphical `DatePicker`, which is the platform's calendar dialog.
+///
+/// In the system's look (``HAComponentStyle``) it is the system's compact picker, which writes the date itself.
 public struct HADateInput: View {
+    @Environment(\.haComponentStyle) private var style
     @Environment(\.haRadii) private var radii
     @Environment(\.haTextColors) private var textColors
 
@@ -71,6 +74,25 @@ public struct HADateInput: View {
     }
 
     public var body: some View {
+        if style.isPlatform {
+            platformField
+        } else {
+            frontendField
+        }
+    }
+
+    private var platformField: some View {
+        HAPlatformDateRow(
+            value: $value,
+            label: label.map { required ? "\($0) *" : $0 },
+            helper: helper,
+            range: dateRange,
+            canClear: showsClearButton
+        )
+        .disabled(disabled)
+    }
+
+    private var frontendField: some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             field
             if let helper {
@@ -153,7 +175,7 @@ public struct HADateInput: View {
     /// otherwise hand `DatePicker` a selection outside the range it was given.
     private var calendarSheet: some View {
         let selection = Binding(
-            get: { (value ?? Date()).clamped(to: dateRange) },
+            get: { HAPlatformDateRow.clamped(value ?? Date(), to: dateRange) },
             set: { value = $0 }
         )
         return DatePicker(
@@ -175,6 +197,18 @@ public struct HADateInput: View {
     }
 }
 
+#Preview("Platform") {
+    Form {
+        HADateInput(
+            value: .constant(Date(timeIntervalSince1970: 1_787_996_467)),
+            label: "Start date",
+            canClear: true
+        )
+        HADateInput(value: .constant(nil), label: "End date")
+    }
+    .haComponentStyle(.platformRow)
+}
+
 #Preview {
     VStack(alignment: .leading, spacing: DesignSystem.Spaces.three) {
         HADateInput(value: .constant(Date(timeIntervalSince1970: 1_787_996_467)), label: "Start date")
@@ -186,12 +220,6 @@ public struct HADateInput: View {
         )
     }
     .padding()
-}
-
-private extension Date {
-    func clamped(to range: ClosedRange<Date>) -> Date {
-        Swift.min(Swift.max(self, range.lowerBound), range.upperBound)
-    }
 }
 
 extension HADateInput: FrontendComponent {

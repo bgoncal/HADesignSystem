@@ -10,7 +10,11 @@ import SwiftUI
 ///
 /// Which boxes appear is the caller's choice, because it is the wrapper's: `ha-duration-input`
 /// shows days and seconds for a script delay but hides both for a simple "wait 5 minutes".
+///
+/// In the system's look (``HAComponentStyle``) each number has a rounded box of its own with its unit under
+/// it, and the half of the day is a segmented control.
 public struct HABaseTimeInput: View {
+    @Environment(\.haComponentStyle) private var style
     @Environment(\.haRadii) private var radii
     @Environment(\.haTextColors) private var textColors
 
@@ -46,6 +50,7 @@ public struct HABaseTimeInput: View {
     /// The AM/PM select's share of the row.
     private static let periodWidth: CGFloat = 80
 
+    @ScaledMetric private var platformBoxWidth: CGFloat = 60
     @Binding private var value: HATimeComponents
     private let label: String?
     private let helper: String?
@@ -121,6 +126,96 @@ public struct HABaseTimeInput: View {
     }
 
     public var body: some View {
+        if style.isPlatform {
+            platformField
+        } else {
+            frontendField
+        }
+    }
+
+    private var platformField: some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
+            HAPlatformFieldBox {
+                VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
+                    if let label {
+                        HAPlatformLabel(text: required ? "\(label) *" : label)
+                    }
+                    platformBoxes
+                }
+            }
+            if let helper {
+                HAInputHelperText(helper)
+            }
+        }
+        .disabled(disabled)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(optional: label)
+    }
+
+    private var platformBoxes: some View {
+        HStack(alignment: .top, spacing: DesignSystem.Spaces.half) {
+            if enableDay {
+                platformBox(dayLabel, value: $value.days, max: nil, pad: 1)
+                platformSeparator
+            }
+            platformBox(hourLabel, value: $value.hours, max: hourMax, pad: 1)
+            platformSeparator
+            platformBox(minuteLabel, value: $value.minutes, max: 59, pad: 2)
+            if enableSecond {
+                platformSeparator
+                platformBox(secondLabel, value: $value.seconds, max: 59, pad: 2)
+            }
+            if enableMillisecond {
+                platformSeparator
+                platformBox(millisecondLabel, value: $value.milliseconds, max: 999, pad: 3)
+            }
+            if format == .twelve {
+                Picker("", selection: $value.period) {
+                    ForEach(HADayPeriod.allCases, id: \.self) { period in
+                        Text(period.rawValue).tag(period)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
+                .padding(.leading, DesignSystem.Spaces.one)
+            }
+            if showsClearButton {
+                HAPlatformClearButton { onClear?() }
+                    .padding(.vertical, DesignSystem.Spaces.one)
+            }
+        }
+    }
+
+    private var platformSeparator: some View {
+        Text(verbatim: ":")
+            .foregroundStyle(.secondary)
+            .padding(.vertical, DesignSystem.Spaces.half)
+            .accessibilityHidden(true)
+    }
+
+    private func platformBox(_ caption: String, value: Binding<Int>, max: Int?, pad: Int) -> some View {
+        VStack(spacing: 2) {
+            TextField("", text: Self.textBinding(for: value, max: max, pad: pad))
+                .monospacedDigit()
+                .multilineTextAlignment(.center)
+                .keyboardType(.numberPad)
+                .padding(.vertical, DesignSystem.Spaces.half)
+                .background(
+                    Color(uiColor: .tertiarySystemFill),
+                    in: RoundedRectangle(cornerRadius: DesignSystem.CornerRadius.one, style: .continuous)
+                )
+                .accessibilityLabel(caption)
+            Text(caption)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .accessibilityHidden(true)
+        }
+        .frame(minWidth: 36, maxWidth: platformBoxWidth)
+    }
+
+    private var frontendField: some View {
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
             if let label {
                 Text(required ? "\(label) *" : label)
@@ -289,6 +384,18 @@ private extension String {
     func leftPadded(to width: Int) -> String {
         count >= width ? self : String(repeating: "0", count: width - count) + self
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HABaseTimeInput(
+            value: .constant(HATimeComponents(hours: 2, minutes: 30, period: .pm)),
+            label: "12-hour",
+            format: .twelve,
+            enableSecond: true
+        )
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

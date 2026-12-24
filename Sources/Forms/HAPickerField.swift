@@ -6,7 +6,10 @@ import SwiftUI
 /// thing's icon, its name under the field's label and what is said about it, a button that clears
 /// it and an arrow. Tapping it opens the list, searchable, under the system's bar. The SwiftUI
 /// counterpart of the frontend's `ha-picker-field` and the `ha-generic-picker` it opens.
+///
+/// In the system's look (``HAComponentStyle``) it is a row with what is picked at its end.
 public struct HAPickerField: View {
+    @Environment(\.haComponentStyle) private var style
     @State private var isPicking = false
     private let label: String
     private let value: String?
@@ -82,61 +85,13 @@ public struct HAPickerField: View {
     public var body: some View {
         let picked = picked
         VStack(alignment: .leading, spacing: DesignSystem.Spaces.half) {
-            HAFormFieldBox(isFocused: isPicking) {
-                HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
-                    if let icon = picked?.icon ?? (picked == nil ? placeholderIcon : nil) {
-                        MaterialDesignIconsImage(icon: icon, size: 24)
-                            .foregroundStyle(HAFormLabelStyle())
-                    } else if let color = picked?.color {
-                        HAColorSwatch(color)
-                    }
-                    VStack(alignment: .leading, spacing: 1) {
-                        if let picked {
-                            smallLabel
-                            Text(picked.primary)
-                                .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
-                                .haTextStyle(.primary)
-                            if let secondary = picked.secondary, !secondary.isEmpty {
-                                Text(secondary)
-                                    .haFont(.system(size: 12))
-                                    .haTextStyle(.secondary)
-                            }
-                        } else if let placeholder, placeholder != label {
-                            smallLabel
-                            Text(placeholder)
-                                .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
-                                .haTextStyle(.secondary)
-                        } else {
-                            Text(marked(label))
-                                .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
-                                .foregroundStyle(HAFormLabelStyle())
-                        }
-                    }
-                    .lineLimit(1)
-                    Spacer(minLength: .zero)
-                    if picked != nil, isClearable, !isRequired, !isDisabled {
-                        Button {
-                            onChange(nil)
-                        } label: {
-                            MaterialDesignIconsImage(icon: .closeIcon, size: 20)
-                        }
-                        .buttonStyle(.plain)
-                        .foregroundStyle(HAFormLabelStyle())
-                        .accessibilityLabel(HADesignSystemEnvironment.current.strings.clearValue)
-                    }
-                    MaterialDesignIconsImage(icon: .menuDownIcon, size: 24)
-                        .foregroundStyle(HAFormLabelStyle())
+            Group {
+                if style.isPlatform {
+                    platformField(picked)
+                } else {
+                    frontendField(picked)
                 }
             }
-            .contentShape(Rectangle())
-            .onTapGesture {
-                guard !isDisabled else { return }
-                isPicking = true
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel(label)
-            .accessibilityValue(picked?.primary ?? (placeholder == label ? nil : placeholder) ?? "")
-            .accessibilityAddTraits(.isButton)
             .opacity(isDisabled ? 0.5 : 1)
             if let helper {
                 HAInputHelperText(helper)
@@ -164,6 +119,117 @@ public struct HAPickerField: View {
             .haSystemText()
         }
     }
+
+    private func canClear(_ picked: HAPickerItem?) -> Bool {
+        picked != nil && isClearable && !isRequired && !isDisabled
+    }
+
+    private func platformField(_ picked: HAPickerItem?) -> some View {
+        HAPlatformFieldBox {
+            HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
+                Button {
+                    isPicking = true
+                } label: {
+                    HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
+                        if let icon = picked?.icon ?? (picked == nil ? placeholderIcon : nil) {
+                            MaterialDesignIconsImage(icon: icon, size: 24)
+                                .foregroundStyle(.secondary)
+                        } else if let color = picked?.color {
+                            HAColorSwatch(color)
+                        }
+                        HAPlatformLabeledValue(label: marked(label)) { alignment in
+                            VStack(alignment: alignment, spacing: DesignSystem.Spaces.micro) {
+                                Text(picked?.primary ?? (placeholder == label ? nil : placeholder) ?? "")
+                                if let secondary = picked?.secondary, !secondary.isEmpty {
+                                    Text(secondary)
+                                        .font(.footnote)
+                                }
+                            }
+                            .foregroundStyle(.secondary)
+                        }
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(isDisabled)
+                if canClear(picked) {
+                    HAPlatformClearButton { onChange(nil) }
+                }
+                HAPlatformMenuIndicator()
+            }
+        }
+    }
+
+    private func frontendField(_ picked: HAPickerItem?) -> some View {
+        HAFormFieldBox(isFocused: isPicking) {
+            HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
+                if let icon = picked?.icon ?? (picked == nil ? placeholderIcon : nil) {
+                    MaterialDesignIconsImage(icon: icon, size: 24)
+                        .foregroundStyle(HAFormLabelStyle())
+                } else if let color = picked?.color {
+                    HAColorSwatch(color)
+                }
+                VStack(alignment: .leading, spacing: 1) {
+                    if let picked {
+                        smallLabel
+                        Text(picked.primary)
+                            .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
+                            .haTextStyle(.primary)
+                        if let secondary = picked.secondary, !secondary.isEmpty {
+                            Text(secondary)
+                                .haFont(.system(size: 12))
+                                .haTextStyle(.secondary)
+                        }
+                    } else if let placeholder, placeholder != label {
+                        smallLabel
+                        Text(placeholder)
+                            .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
+                            .haTextStyle(.secondary)
+                    } else {
+                        Text(marked(label))
+                            .haFont(.system(size: HAFormFieldMetrics.valueFontSize))
+                            .foregroundStyle(HAFormLabelStyle())
+                    }
+                }
+                .lineLimit(1)
+                Spacer(minLength: .zero)
+                if canClear(picked) {
+                    Button {
+                        onChange(nil)
+                    } label: {
+                        MaterialDesignIconsImage(icon: .closeIcon, size: 20)
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(HAFormLabelStyle())
+                    .accessibilityLabel(HADesignSystemEnvironment.current.strings.clearValue)
+                }
+                MaterialDesignIconsImage(icon: .menuDownIcon, size: 24)
+                    .foregroundStyle(HAFormLabelStyle())
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            guard !isDisabled else { return }
+            isPicking = true
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+        .accessibilityValue(picked?.primary ?? (placeholder == label ? nil : placeholder) ?? "")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+#Preview("Platform") {
+    Form {
+        HAPickerField(
+            label: "Entity",
+            value: "light.kitchen",
+            items: [HAPickerItem(id: "light.kitchen", primary: "Kitchen", secondary: "Ceiling light")],
+            onChange: { _ in }
+        )
+        HAPickerField(label: "Area", value: nil, items: [], helper: "Where the device is.", onChange: { _ in })
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

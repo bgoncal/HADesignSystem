@@ -3,8 +3,11 @@ import SwiftUI
 
 /// The frontend's switch: an outlined track with a thumb that slides across it, both in the
 /// primary colour while it is on. The SwiftUI counterpart of `ha-switch`, as a style for `Toggle`.
+///
+/// In the system's look (``HAComponentStyle``) it is the system's switch.
 public struct HASwitchToggleStyle: ToggleStyle {
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.haComponentStyle) private var style
     @Environment(\.accessibilityReduceMotion) private var reducesMotion
 
     private let width: CGFloat
@@ -24,6 +27,26 @@ public struct HASwitchToggleStyle: ToggleStyle {
     private static var borderWidth: CGFloat { 1.5 }
 
     public func makeBody(configuration: Configuration) -> some View {
+        Group {
+            if style.isPlatform {
+                HStack(spacing: DesignSystem.Spaces.two) {
+                    configuration.label
+                    Toggle(isOn: configuration.$isOn) { configuration.label }
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                }
+            } else {
+                frontendSwitch(configuration)
+            }
+        }
+        .accessibilityRepresentation {
+            // The system's own, or the representation would be made of this style again.
+            Toggle(isOn: configuration.$isOn) { configuration.label }
+                .toggleStyle(.switch)
+        }
+    }
+
+    private func frontendSwitch(_ configuration: Configuration) -> some View {
         HStack(spacing: DesignSystem.Spaces.two) {
             configuration.label
             Capsule()
@@ -49,9 +72,6 @@ public struct HASwitchToggleStyle: ToggleStyle {
             guard isEnabled else { return }
             HADesignSystemEnvironment.current.playHaptic(.toggle)
             configuration.isOn.toggle()
-        }
-        .accessibilityRepresentation {
-            Toggle(isOn: configuration.$isOn) { configuration.label }
         }
     }
 }

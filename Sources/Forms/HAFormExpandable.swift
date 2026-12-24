@@ -5,7 +5,11 @@ import SwiftUI
 /// A section of a form that folds away: an outlined panel whose header has the section's icon,
 /// title and what it is for, over its fields. The SwiftUI counterpart of the frontend's
 /// `ha-form-expandable`, an outlined `ha-expansion-panel`.
+///
+/// In the system's look (``HAComponentStyle``) it is the system's disclosure group, whose fields are rows of
+/// their own inside a `Form`.
 public struct HAFormExpandable<Content: View>: View {
+    @Environment(\.haComponentStyle) private var style
     @Environment(\.haRadii) private var radii
     @State private var isExpanded: Bool
     private let title: String
@@ -28,8 +32,60 @@ public struct HAFormExpandable<Content: View>: View {
     }
 
     public var body: some View {
+        if style.isPlatform {
+            platformField
+        } else {
+            frontendField
+        }
+    }
+
+    @ViewBuilder
+    private var platformField: some View {
+        if style == .platformRow {
+            DisclosureGroup(isExpanded: $isExpanded) {
+                content
+            } label: {
+                platformLabel
+            }
+        } else {
+            HAPlatformFieldBox {
+                DisclosureGroup(isExpanded: $isExpanded) {
+                    VStack(alignment: .leading, spacing: DesignSystem.Spaces.two) {
+                        content
+                    }
+                    .padding(.top, DesignSystem.Spaces.one)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } label: {
+                    platformLabel
+                }
+            }
+        }
+    }
+
+    private var platformLabel: some View {
+        HStack(spacing: DesignSystem.Spaces.oneAndHalf) {
+            if let icon {
+                MaterialDesignIconsImage(icon: icon, size: 24)
+                    .foregroundStyle(Color.haPrimary)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.body)
+                    // `.primary` is a shade of the tint inside the group's button.
+                    .foregroundStyle(Color.primary)
+                if let description, !description.isEmpty {
+                    Text(description)
+                        .font(.footnote)
+                        .foregroundStyle(Color.secondary)
+                }
+            }
+            .multilineTextAlignment(.leading)
+        }
+    }
+
+    private var frontendField: some View {
         let strings = HADesignSystemEnvironment.current.strings
-        VStack(alignment: .leading, spacing: .zero) {
+        return VStack(alignment: .leading, spacing: .zero) {
             Button {
                 withAnimation(.easeInOut(duration: 0.2)) {
                     isExpanded.toggle()
@@ -76,6 +132,16 @@ public struct HAFormExpandable<Content: View>: View {
                 .strokeBorder(Color.haDivider, lineWidth: 1)
         }
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HAFormExpandable(title: "Network", icon: .cogIcon, isExpanded: true) {
+            HAInput(label: "Host", text: .constant("192.168.1.20"), type: .url)
+            HASwitchField(label: "Use SSL", isOn: .constant(true))
+        }
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

@@ -5,7 +5,10 @@ import SwiftUI
 /// with a control that takes it back out, and a button that adds one more from the list. The
 /// SwiftUI counterpart of the frontend's `ha-generic-picker` as a selector that takes more than one
 /// value draws it, its chips in an `ha-chip-set`.
+///
+/// In the system's look (``HAComponentStyle``) each thing picked is a row, and the last one adds.
 public struct HAMultiPickerField: View {
+    @Environment(\.haComponentStyle) private var style
     @State private var isPicking = false
     @State private var listID = UUID().uuidString
     private let label: String?
@@ -43,8 +46,59 @@ public struct HAMultiPickerField: View {
     }
 
     public var body: some View {
+        if style.isPlatform {
+            platformField
+        } else {
+            frontendField
+                .sheet(isPresented: $isPicking) { list }
+        }
+    }
+
+    private var platformField: some View {
+        HAPlatformRows(label: label, helper: helper) {
+            ForEach(values, id: \.self) { value in
+                if style == .platform, canReorder {
+                    pickedRow(value)
+                        .haReorderable(values, value: value, listID: listID, onChange: onChange)
+                } else {
+                    pickedRow(value)
+                }
+            }
+            .onMove(perform: canReorder ? { from, to in
+                var moved = values
+                moved.move(fromOffsets: from, toOffset: to)
+                onChange(moved)
+            } : nil)
+            Button {
+                isPicking = true
+            } label: {
+                HAPlatformAddLabel(title: HADesignSystemEnvironment.current.strings.add)
+            }
+            .buttonStyle(.plain)
+            .disabled(isDisabled)
+            // On the one row there always is: a form would give each of several rows its own.
+            .sheet(isPresented: $isPicking) { list }
+        }
+        .opacity(isDisabled ? 0.5 : 1)
+    }
+
+    private var canReorder: Bool {
+        allowsReordering && !isDisabled
+    }
+
+    private func pickedRow(_ value: String) -> some View {
+        let item = items.first { $0.id == value }
+        return HAPlatformPickedRow(
+            title: item?.primary ?? value,
+            detail: item?.secondary,
+            icon: item?.icon,
+            onRemove: isDisabled ? nil : { onChange(values.filter { $0 != value }) }
+        )
+    }
+
+    private var frontendField: some View {
         let strings = HADesignSystemEnvironment.current.strings
-        VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
+        return VStack(alignment: .leading, spacing: DesignSystem.Spaces.one) {
             if let label {
                 Text(label)
                     .haFont(.system(size: 14))
@@ -52,7 +106,7 @@ public struct HAMultiPickerField: View {
             }
             FlowLayout(spacing: DesignSystem.Spaces.one) {
                 ForEach(values, id: \.self) { value in
-                    if allowsReordering, !isDisabled {
+                    if canReorder {
                         chip(value)
                             .haReorderable(values, value: value, listID: listID, onChange: onChange)
                     } else {
@@ -68,26 +122,27 @@ public struct HAMultiPickerField: View {
                 HAInputHelperText(helper)
             }
         }
-        .sheet(isPresented: $isPicking) {
-            NavigationStack {
-                HAPickerList(
-                    items: items.filter { !values.contains($0.id) },
-                    allowsCustomValue: allowsCustomValue,
-                    onPick: { id in
-                        onChange(values + [id])
-                        isPicking = false
-                    }
-                )
-                .navigationTitle(label ?? strings.add)
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        CloseButton()
-                    }
+    }
+
+    private var list: some View {
+        NavigationStack {
+            HAPickerList(
+                items: items.filter { !values.contains($0.id) },
+                allowsCustomValue: allowsCustomValue,
+                onPick: { id in
+                    onChange(values + [id])
+                    isPicking = false
+                }
+            )
+            .navigationTitle(label ?? HADesignSystemEnvironment.current.strings.add)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    CloseButton()
                 }
             }
-            .haSystemText()
         }
+        .haSystemText()
     }
 
     private func chip(_ value: String) -> some View {
@@ -96,6 +151,18 @@ public struct HAMultiPickerField: View {
             onChange(values.filter { $0 != value })
         })
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HAMultiPickerField(
+            label: "Lights",
+            values: ["light.kitchen"],
+            items: [HAPickerItem(id: "light.kitchen", primary: "Kitchen", icon: .lightbulbIcon)],
+            onChange: { _ in }
+        )
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {

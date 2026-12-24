@@ -6,7 +6,10 @@ import SwiftUI
 ///
 /// The selection is the caller's: this reports taps and draws whichever button matches `selection`,
 /// rather than owning the state, so it can be driven from a binding the rest of a screen shares.
+///
+/// In the system's look (``HAComponentStyle``) it is the system's segmented control.
 public struct HAButtonToggleGroup: View {
+    @Environment(\.haComponentStyle) private var style
     @Environment(\.haRadii) private var radii
 
     private let buttons: [HAToggleButton]
@@ -29,6 +32,34 @@ public struct HAButtonToggleGroup: View {
     }
 
     public var body: some View {
+        if style.isPlatform {
+            platformField
+        } else {
+            frontendField
+        }
+    }
+
+    private var platformField: some View {
+        Picker("", selection: $selection) {
+            ForEach(buttons) { button in
+                Group {
+                    if let icon = button.icon {
+                        MaterialDesignIconsImage.templateImage(icon: icon, size: 18)
+                            .accessibilityLabel(button.label)
+                    } else {
+                        Text(button.label)
+                    }
+                }
+                .tag(String?.some(button.id))
+            }
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+        .fixedSize(horizontal: !fullWidth, vertical: false)
+        .disabled(isDisabled)
+    }
+
+    private var frontendField: some View {
         HStack(spacing: .zero) {
             ForEach(buttons) { button in
                 let isActive = selection == button.id
@@ -71,6 +102,17 @@ public struct HAButtonToggleGroup: View {
         .disabled(isDisabled)
         .opacity(isDisabled ? 0.5 : 1)
     }
+}
+
+#Preview("Platform") {
+    Form {
+        HAButtonToggleGroup(
+            buttons: [.init(id: "day", label: "Day"), .init(id: "week", label: "Week")],
+            selection: .constant("week"),
+            fullWidth: true
+        )
+    }
+    .haComponentStyle(.platformRow)
 }
 
 #Preview {
