@@ -1134,7 +1134,17 @@ public enum DesignSystemComponent: String, CaseIterable, Identifiable {
                     }
             }]
         case .progressView:
-            [.init("Medium") { HAProgressView(style: .medium) }]
+            [
+                .init("Medium") { HAProgressView(style: .medium) },
+                .init("System spinner and bar in a tinted view") {
+                    VStack(spacing: DesignSystem.Spaces.two) {
+                        ProgressView()
+                        ProgressView(value: 0.4)
+                    }
+                    .haSystemSpinners()
+                    .tint(.orange)
+                },
+            ]
         case .fullScreenLoader:
             [.init("Default") {
                 ZStack {

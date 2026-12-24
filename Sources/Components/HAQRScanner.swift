@@ -59,7 +59,7 @@ public struct HAQRScanner: View {
             case .scanning:
                 viewfinder { HACameraPreview(onScan: onScan) }
             case .loading:
-                viewfinder { HAProgressView() }
+                viewfinder { ProgressView() }
             case let .failed(message):
                 errorAlert(message)
                 viewfinder { HACameraPreview(onScan: onScan) }
@@ -77,6 +77,8 @@ public struct HAQRScanner: View {
             Color.black
             content()
         }
+        // Black in both appearances, so what the system draws on it is the dark one's.
+        .environment(\.colorScheme, .dark)
         .frame(width: viewfinderSize, height: viewfinderSize)
         .clipShape(RoundedRectangle(cornerRadius: radii(DesignSystem.CornerRadius.one)))
     }

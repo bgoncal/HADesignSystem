@@ -40,7 +40,7 @@ public struct HAProgressButton: View {
                 case .idle:
                     EmptyView()
                 case .inProgress:
-                    HAProgressView(style: .small, colorType: .light)
+                    ProgressView()
                 case .success:
                     MaterialDesignIconsImage(icon: .checkBoldIcon, size: 20)
                 case .failure:

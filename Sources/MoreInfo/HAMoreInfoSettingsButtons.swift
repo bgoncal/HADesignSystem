@@ -58,7 +58,6 @@ public struct HAMoreInfoSettingsButtons: View {
             Button(action: onUpdate) {
                 if isSaving {
                     ProgressView()
-                        .tint(.white)
                 } else {
                     Text(updateTitle)
                 }

@@ -194,7 +194,6 @@ public struct HAMoreInfoUpdate: View {
                         HStack(spacing: DesignSystem.Spaces.one) {
                             if isInstalling {
                                 ProgressView()
-                                    .tint(.white)
                             }
                             Text(strings.updateInstall)
                         }
