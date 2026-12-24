@@ -100,7 +100,7 @@ public struct HAMarkdownText: View {
     /// Items are only counted when the source repeats the same ordinal — the common `1.`, `1.`, `1.`
     /// shorthand, which GFM renumbers. Counting is per indent level, so a nested bullet never pushes
     /// its parent's numbering along.
-    private static func number(of item: HAMarkdownListItem, at index: Int, in items: [HAMarkdownListItem]) -> Int {
+    static func number(of item: HAMarkdownListItem, at index: Int, in items: [HAMarkdownListItem]) -> Int {
         guard let number = item.number else {
             return 0
         }
@@ -113,7 +113,7 @@ public struct HAMarkdownText: View {
                 repeats += 1
             }
         }
-        return number + repeats - 1
+        return number + repeats
     }
 
     @ViewBuilder
