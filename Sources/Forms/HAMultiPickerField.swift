@@ -82,9 +82,7 @@ public struct HAMultiPickerField: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(strings.done) {
-                            isPicking = false
-                        }
+                        CloseButton()
                     }
                 }
             }

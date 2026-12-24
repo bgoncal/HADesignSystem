@@ -98,9 +98,7 @@ public struct HATargetPicker: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(strings.done) {
-                            self.picking = nil
-                        }
+                        CloseButton()
                     }
                 }
             }

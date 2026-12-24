@@ -200,8 +200,6 @@ public struct HADesignSystemEnvironment {
         public var moveDown = "Move down"
         /// The row of `HAPickerList` that takes what was typed as it is, `%@` being what was typed.
         public var useCustomValue = "Use \u{201C}%@\u{201D}"
-        /// The button that closes a picker's list.
-        public var done = "Done"
 
         public init() {}
     }
